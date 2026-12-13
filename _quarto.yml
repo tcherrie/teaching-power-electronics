@@ -1,8 +1,13 @@
 project:
-  type: default
+  type: website          # nécessaire pour « quarto publish gh-pages »
   output-dir: _site
   render:
+    - index.qmd
     - cours.qmd
     - presentation.qmd
     - presentation-en.qmd
     - animations_reserve.qmd
+
+website:
+  title: "Électronique de puissance"
+  site-url: "https://tcherrie.github.io/teaching-power-electronics/"

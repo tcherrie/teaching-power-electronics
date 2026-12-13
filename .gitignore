@@ -1,6 +1,9 @@
 # Rendu Quarto (publié sur la branche gh-pages par quarto publish)
 /_site/
 /.quarto/
+# Fichiers intermédiaires laissés par un rendu interrompu (quarto preview)
+/site_libs/
+*_files/
 _site.zip
 
 # Fichiers temporaires

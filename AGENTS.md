@@ -23,7 +23,8 @@ Tout le contenu source est en **français** ; la version anglaise est **génér�
 | `outils/trad/t1.py … t5.py` | Traductions ligne par ligne de `presentation.qmd` |
 | `outils/trad/source.qmd` | Copie de `presentation.qmd` au moment de la dernière traduction (référence pour les décalages de lignes) |
 | `outils/traduire_animations.py` | Génère `widgets/animations-en.html` (liste de paires fr → en) |
-| `_quarto.yml` | Projet Quarto ; sortie dans `_site/` |
+| `_quarto.yml` | Projet Quarto `type: website` (requis par `quarto publish`) ; sortie dans `_site/` |
+| `index.qmd` | Racine du site : redirige vers `presentation.html` (page de garde) |
 | `_site/` | Rendu HTML (ne pas éditer, ne pas versionner) |
 
 ## 2. Rendu

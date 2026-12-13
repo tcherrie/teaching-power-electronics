@@ -1,0 +1,12 @@
+---
+title: "Électronique de puissance"
+lang: fr
+format:
+  html:
+    include-in-header:
+      text: |
+        <meta http-equiv="refresh" content="0; url=presentation.html">
+        <link rel="canonical" href="presentation.html">
+---
+
+[Ouvrir la présentation](presentation.html)
