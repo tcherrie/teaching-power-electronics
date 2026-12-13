@@ -1,0 +1,150 @@
+/*
+ * Thème Quarto HTML — charte graphique CentraleSupélec (Brandbook 2025)
+ *
+ * Activation (YAML du document ou _quarto.yml) :
+ *   format:
+ *     html:
+ *       theme: [cosmo, charte/cs-html.scss]
+ *
+ * Typographies (web) : Aleo pour les titres, Open Sans pour le texte courant.
+ * Repli hors ligne : Times New Roman / Arial (versions « bureautique » de la charte).
+ */
+
+/*-- scss:defaults --*/
+
+// ---- Palette officielle -------------------------------------------------
+// Teintes principales
+$cs-rouge:        #B51227;  // Pantone 200
+$cs-prune:        #63003C;  // Pantone 2357
+$cs-lavande:      #967DAB;  // Pantone 2079
+// Teintes secondaires
+$cs-rose:         #F5B5D2;  // Pantone 1895
+$cs-mauve:        #BB7CB3;  // Pantone 2351
+$cs-turquoise-cl: #88CDD3;  // Pantone 6134
+$cs-turquoise:    #00ACA9;  // Pantone 326
+$cs-jaune:        #FBBC43;  // Pantone 136
+$cs-or:           #F7A600;  // Pantone 130
+$cs-orange-cl:    #F07F3C;  // Pantone 6018
+$cs-orange:       #E84E0F;  // Pantone 166
+
+// ---- Polices --------------------------------------------------------------
+@import url('https://fonts.googleapis.com/css2?family=Aleo:ital,wght@0,400;0,600;0,700;1,400&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+$font-family-sans-serif: "Open Sans", Arial, "Helvetica Neue", sans-serif;
+$headings-font-family:   "Aleo", "Times New Roman", Georgia, serif;
+$headings-font-weight:   700;
+$headings-color:         $cs-rouge;
+
+// ---- Couleurs Bootstrap ----------------------------------------------------
+$primary:   $cs-rouge;
+$secondary: $cs-prune;
+$info:      $cs-turquoise;
+$success:   $cs-turquoise;
+$warning:   $cs-or;
+$danger:    $cs-orange;
+
+$body-color:        #2b2b2b;
+$link-color:        $cs-prune;
+$link-hover-color:  $cs-rouge;
+
+// Barre de navigation / sommaire
+$navbar-bg:         $cs-rouge;
+$navbar-fg:         #ffffff;
+$toc-color:         $cs-prune;
+$toc-active-border: $cs-rouge;
+
+// Encadrés (callouts) : une teinte de la gamme par type
+$callout-color-note:      $cs-lavande;
+$callout-color-tip:       $cs-turquoise;
+$callout-color-important: $cs-rouge;
+$callout-color-warning:   $cs-or;
+$callout-color-caution:   $cs-orange;
+
+// Code
+$code-color: $cs-prune;
+
+/*-- scss:rules --*/
+
+:root {
+  --cs-rouge: #{$cs-rouge};
+  --cs-prune: #{$cs-prune};
+  --cs-lavande: #{$cs-lavande};
+  --cs-turquoise: #{$cs-turquoise};
+  --cs-or: #{$cs-or};
+  --cs-orange: #{$cs-orange};
+}
+
+// Titre du document
+#title-block-header {
+  border-bottom: 3px solid $cs-rouge;
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+
+  .title {
+    color: $cs-rouge;
+    font-family: $headings-font-family;
+  }
+  .subtitle {
+    color: $cs-prune;
+    font-family: $headings-font-family;
+    font-weight: 400;
+  }
+}
+
+// Titres de niveau 1 : pastille or, comme dans le brandbook
+h1:not(.title) {
+  position: relative;
+  padding-left: 0.85em;
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.42em;
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 50%;
+    background: $cs-or;
+  }
+}
+h2 { color: $cs-prune; }
+h3, h4, h5, h6 { color: $cs-prune; }
+
+// Numéros de section en lavande
+.header-section-number { color: $cs-lavande; }
+
+// Sommaire latéral
+#TOC, nav#TOC {
+  #toc-title { font-family: $headings-font-family; color: $cs-rouge; }
+  .nav-link.active { color: $cs-rouge !important; font-weight: 600; }
+}
+
+// Tableaux
+table {
+  thead th {
+    border-bottom: 2px solid $cs-rouge !important;
+    color: $cs-prune;
+  }
+}
+
+// Légendes des figures
+.figure-caption, figcaption { color: $cs-prune; }
+
+// Classes utilitaires partagées avec les diapos
+.alert, span.alert { color: $cs-rouge; font-weight: 600; }
+.result {
+  border-left: 6px solid $cs-rouge;
+  background: rgba($cs-lavande, 0.12);
+  padding: 0.3em 0.8em;
+  margin: 0.6em 0;
+  border-radius: 4px;
+}
+
+// Curseurs et formulaires des figures interactives (OJS)
+input[type="range"] { accent-color: $cs-rouge; }
+form label { min-width: 200px; }
+
+// Logo éventuel dans l'en-tête (voir README de la charte)
+.cs-logo { max-width: 5.6cm; min-width: 5.6cm; height: auto; }
+
+figure img, p > img { max-width: 100%; }
+.quarto-figure-center img { display: block; margin: auto; }

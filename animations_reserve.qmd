@@ -1,0 +1,44 @@
+---
+# Pour réutiliser une animation ailleurs : copier son bloc, et garder dans l'en-tête
+# le thème charte/cs-revealjs.scss et include-after-body: widgets/animations.html
+title: "Animations en réserve"
+subtitle: "À réutiliser dans d'autres présentations"
+author: "Théodore Cherrière"
+institute: "CentraleSupélec · 2A · SG6 · 2026-2027"
+lang: fr
+format:
+  revealjs:
+    theme: [default, charte/cs-revealjs.scss]
+    logo: charte/logo-cs-horizontal.png
+    width: 1280
+    height: 760
+    margin: 0.06
+    slide-number: c/t
+    transition: slide
+    transition-speed: fast
+    chalkboard: true
+    menu: true
+    toc: false
+    navigation-mode: linear
+    html-math-method: mathjax
+    fig-align: center
+    include-after-body: widgets/animations.html
+---
+
+## Machine à courant continu
+
+```{=html}
+<div class="mcc"></div>
+```
+
+::: {.notes}
+Le courant s'inverse dans un conducteur quand il passe la ligne neutre (verticale), grâce au collecteur et aux balais. Le couple garde donc toujours le même sens.
+:::
+
+## Changer une tension DC : le groupe tournant
+
+{{< include widgets/_groupe_dc.qmd >}}
+
+- Moteur et génératrice sur le **même arbre** : l'énergie passe par une **liaison mécanique**
+- $U_2$ se règle avec l'excitation de la génératrice
+- Aujourd'hui, ce rôle est tenu par le **hacheur**

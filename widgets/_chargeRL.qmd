@@ -1,0 +1,29 @@
+```{ojs}
+//| echo: false
+viewof wtau = Inputs.range([0.05, 10], {value: 1, step: 0.05, label: "ωτ = Lω/R"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const I0 = Math.tanh(PI / (2 * wtau));
+  const th0 = wtau * Math.log(1 + I0);           // passage par zéro du courant
+  const cur = (x) => { const y = wrap2pi(x); const s = y < PI ? 1 : -1; const h = y < PI ? y : y - PI;
+                       return s * (1 - (1 + I0) * Math.exp(-h / wtau)); };
+  const xs = linspace(0, 2 * PI, 1201);
+  const data = xs.map(x => ({t: x / PI, v: wrap2pi(x) < PI ? 1 : -1, i: cur(x)}));
+  const zones = [
+    {a: 0, b: th0 / PI, lab: "D₁D₂", c: colF}, {a: th0 / PI, b: 1, lab: "T₁T₂", c: colI},
+    {a: 1, b: 1 + th0 / PI, lab: "D₃D₄", c: colF}, {a: 1 + th0 / PI, b: 2, lab: "T₃T₄", c: colI}];
+  const phi = Math.atan(wtau) * 180 / PI;
+  return html`${Plot.plot({style: pstyle, width: Math.min(width, maxW), height: 280 * hs, marginLeft: 50 * (isSlides ? 1.4 : 1),
+    x: {label: "θ", ticks: piTicks, tickFormat: piFormat}, y: {domain: [-1.45, 1.45], label: "vₛ/E,  i/(E/R)", grid: true},
+    marks: [
+      Plot.rectY(zones, {x1: "a", x2: "b", y1: -1.45, y2: 1.45, fill: "c", fillOpacity: 0.08}),
+      Plot.text(zones, {x: d => (d.a + d.b) / 2, y: 1.32, text: "lab", fill: "c", fontSize: 13}),
+      Plot.ruleY([0]),
+      Plot.line(data, {x: "t", y: "v", stroke: colE, strokeWidth: 2.5}),
+      Plot.line(data, {x: "t", y: "i", stroke: colI, strokeWidth: 2.5})]})}
+  <div style="font-size:0.9em">I₀ = ${fmt(I0)} E/R &nbsp;·&nbsp; les diodes conduisent pendant ${fmt(th0 * 180 / PI, 0)}° par demi-période &nbsp;·&nbsp; déphasage du fondamental φ = ${fmt(phi, 0)}°</div>`;
+}
+```

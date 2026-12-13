@@ -1,0 +1,535 @@
+---
+title: "Électronique de puissance"
+subtitle: "Conversion DC ↔ AC : onduleurs et redresseurs"
+author:
+  - name: "Théodore Cherrière"
+    affiliation: "CentraleSupélec · 2A · SG6 · 2026-2027"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    toc-title: "Sommaire"
+    number-sections: true
+    number-depth: 3
+    html-math-method: mathjax
+    theme: [cosmo, charte/cs-html.scss]
+    fig-cap-location: bottom
+    css: style.css
+crossref:
+  fig-prefix: "figure"
+  sec-prefix: "section"
+---
+
+{{< include widgets/_helpers.qmd >}}
+
+::: {.callout-tip appearance="simple"}
+Cette page reprend le polycopié LaTeX et ajoute des **figures interactives** (encadrés « Expérimenter ») : déplacez les curseurs pour voir l'effet des paramètres.
+:::
+
+# Introduction {#introduction .unnumbered}
+
+L'électronique de puissance a pour fonction de *mettre en forme* l'énergie électrique entre une source et une charge, avec le meilleur rendement possible. Elle s'appuie sur des *convertisseurs statiques*, constitués d'interrupteurs à semi-conducteurs et d'éléments passifs (inductances, condensateurs), sans pièce en mouvement. On distingue quatre familles selon la nature des grandeurs d'entrée et de sortie :
+
+![](figures/conversions.svg){fig-align="center"}
+
+Ce cours traite des deux conversions entre continu et alternatif : l'**onduleur** (DC $\to$ AC, @sec-onduleurs) et le **redresseur** (AC $\to$ DC, @sec-redresseurs). Le hacheur (DC $\to$ DC) est supposé connu ; on verra que la MLI d'un onduleur lui est très proche.
+
+## Sources et interrupteurs {#sources-et-interrupteurs .unnumbered}
+
+**Sources.** On distingue deux natures de sources (ou de charges), selon la grandeur qui ne peut pas varier instantanément :
+
+-   une **source de tension** impose une tension continue dans le temps : batterie, condensateur de forte valeur, réseau vu à travers un condensateur. Elle *ne doit jamais être court-circuitée* ;
+
+-   une **source de courant** impose un courant continu dans le temps : inductance de forte valeur, charge très inductive (enroulement de machine). Elle *ne doit jamais être ouverte*.
+
+Un convertisseur direct ne relie que des sources de natures différentes (tension $\leftrightarrow$ courant). Une charge R-L alimentée par un onduleur se comporte, à l'échelle de la commutation, comme une source de courant.
+
+**Interrupteurs.** Un interrupteur idéal est soit *fermé* ($v_K = 0$, $i_K$ quelconque), soit *ouvert* ($i_K=0$, $v_K$ quelconque) ; il ne dissipe aucune puissance. Les composants réels se distinguent par :
+
+-   les *quadrants* de la caractéristique $(v_K,i_K)$ dans lesquels ils fonctionnent ;
+
+-   la nature des commutations : *spontanée* (imposée par le circuit) ou *commandée* (par une électrode de commande).
+
+  Composant                          Quadrants              Amorçage   Blocage
+  ---------------------------------- ---------------------- ---------- ----------
+  Diode                              $i>0$, $v<0$           spontané   spontané
+  Thyristor                          $i>0$, $v\gtrless 0$   commandé   spontané
+  Transistor (IGBT, MOSFET)          $i>0$, $v>0$           commandé   commandé
+  Transistor + diode antiparallèle   $i\gtrless 0$, $v>0$   commandé   commandé
+
+**Hypothèses d'étude.** Sauf mention contraire : sources parfaites, interrupteurs idéaux (commutations instantanées, sans pertes), régime permanent périodique. On note $T$ la période de la grandeur alternative, $\omega = 2\pi/T$ sa pulsation et $\theta=\omega t$.
+
+# Onduleurs {#sec-onduleurs}
+
+Un **onduleur** convertit une tension (ou un courant) continu(e) en une grandeur alternative, d'amplitude et de fréquence réglables. Associé à une machine électrique, on parle aussi de *variateur* (de vitesse).
+
+## Applications typiques
+
+### Applications embarquées : le véhicule électrique
+
+La chaîne de traction d'un véhicule électrique comporte une batterie haute tension (typiquement 400 V, voire 800 V sur les modèles récents), un éventuel hacheur élévateur (étage DC/DC), puis un onduleur triphasé qui alimente la machine de traction (synchrone ou asynchrone) à fréquence variable. Un second hacheur abaisseur alimente le réseau de bord basse tension (12--14 V) pour les équipements.
+
+![](figures/chaine_VE.svg){fig-align="center"}
+
+### Applications stationnaires
+
+**Énergies renouvelables.** Un panneau photovoltaïque produit un courant continu ; un hacheur réalise la recherche du point de puissance maximale (MPPT), puis un onduleur injecte la puissance sur le réseau alternatif.
+
+**Liaisons HVDC** (*High Voltage Direct Current*). Pour les grandes distances, et surtout pour les liaisons en câble (sous-marines ou souterraines, au-delà d'une centaine de kilomètres), le transport en continu est plus avantageux : pas de courant capacitif dans le câble, donc pas de pertes liées à la puissance réactive, et contrôle direct de la puissance transmise. Exemples : IFA 2000 (France--Angleterre, $\pm270\,\mathrm{kV}$, 2 GW), INELFE (France--Espagne, $\pm320\,\mathrm{kV}$). Les stations de conversion à chaque extrémité sont des onduleurs/redresseurs qui permettent de contrôler **indépendamment les puissances active $P$ et réactive $Q$** échangées avec chaque réseau.
+
+## Onduleur de tension monophasé
+
+### Structure en pont complet
+
+![Onduleur monophasé en pont complet (pont en H, *full bridge*) alimentant une charge R-L.](figures/pont_complet.svg){#fig-pontH}
+
+Le pont complet (@fig-pontH) comporte deux *bras* ($K_1$--$K_4$ et $K_3$--$K_2$) branchés aux bornes d'une source de tension continue $E$. La charge est connectée entre les points milieux A et B. Selon la nature de la source continue, on parle :
+
+-   d'**onduleur de tension** : source $E$ de tension (cas étudié ici, de loin le plus répandu) ; la charge doit alors se comporter comme une source de courant ;
+
+-   d'**onduleur de courant** : source de courant continu (inductance en série), la charge se comportant comme une source de tension.
+
+### Règles de conduction
+
+Les deux règles d'interconnexion des sources imposent :
+
+-   **ne pas court-circuiter la source de tension** : les deux interrupteurs d'un même bras ne sont jamais fermés simultanément ;
+
+-   **ne pas ouvrir la source de courant** (la charge inductive) : les deux interrupteurs d'un même bras ne sont jamais ouverts simultanément.
+
+Les interrupteurs d'un même bras fonctionnent donc de manière **complémentaire** :
+
+::: {.callout-important title="Règles de conduction du pont complet"}
+
+$$K_1 = \overline{K_4}, \qquad K_2 = \overline{K_3}.$$
+
+:::
+
+Seules quatre configurations sont possibles, qui donnent $v_s \in\{+E, -E, 0\}$ :
+
+   Interrupteurs fermés   $v_A$   $v_B$   $v_s$
+  ---------------------- ------- ------- -------
+        $K_1, K_2$         $E$     $0$    $+E$
+        $K_3, K_4$         $0$     $E$    $-E$
+        $K_1, K_3$         $E$     $E$     $0$
+        $K_4, K_2$         $0$     $0$     $0$
+
+(Les potentiels sont repérés par rapport à la borne négative de la source.)
+
+### Commande pleine onde
+
+La commande la plus simple consiste à fermer $K_1,K_2$ pendant la première demi-période, puis $K_3,K_4$ pendant la seconde (rapport cyclique $1/2$). La tension de sortie est un créneau d'amplitude $E$ (@fig-pleineonde).
+
+![Commande pleine onde : tension de sortie, son fondamental et courant (approximé par son fondamental) dans une charge inductive.](figures/pleine_onde.svg){#fig-pleineonde}
+
+**Formes d'onde selon la charge.** Approximons d'abord le courant par son fondamental, déphasé de $\varphi = (\underline{i}, \underline{v})$ par rapport au fondamental de la tension :
+
+-   charge **résistive** : $\varphi = 0$, le courant change de signe en même temps que la tension ;
+
+-   charge **inductive** : $\varphi > 0$, le courant est en retard sur la tension (cas le plus fréquent : moteurs, filtres) ;
+
+-   charge **capacitive** : $\varphi < 0$, le courant est en avance.
+
+Dès que $\varphi\neq 0$, il existe des intervalles où $v_s$ et $i$ sont de signes opposés : la puissance instantanée $p = v_s\, i$ est alors négative, et l'énergie retourne vers la source continue. Pendant ces intervalles, *le courant traverse les interrupteurs commandés à la fermeture dans le sens négatif*.
+
+**Choix des composants.** Considérons l'interrupteur $K_1$, fermé pendant $[0, T/2]$ : il voit $i_{K_1} = i$, positif ou négatif. Ouvert, il supporte $v_{K_1} = E > 0$. Il doit donc être **bidirectionnel en courant** et unidirectionnel en tension. On l'obtient en associant :
+
+-   un **transistor** (IGBT, MOSFET), commandé à la fermeture et à l'ouverture, qui conduit le courant positif ;
+
+-   une **diode en antiparallèle** (dite diode de roue libre), qui conduit le courant négatif.
+
+::: {#fig-interrupteur-bidir layout="[[1,1]]" layout-valign="center"}
+
+![](figures/interrupteur_bidir.svg)
+
+![](figures/caract_interrupteur.svg)
+
+Interrupteur bidirectionnel en courant : transistor et diode antiparallèle, et sa caractéristique statique.
+
+:::
+
+On peut préciser les commutations selon le signe de $\varphi$ :
+
+-   pour $\varphi > 0$ : à l'instant où l'on commande la fermeture de $K_1$, le courant est encore négatif : c'est la diode $D_1$ qui conduit d'abord. Le transistor $T_1$ prend le relais spontanément au passage par zéro du courant. Seule l'*ouverture* du transistor doit être commandée ;
+
+-   pour $\varphi < 0$ : c'est l'inverse, le transistor s'amorce sur commande et se bloque spontanément au zéro de courant (un thyristor suffirait) ;
+
+-   pour $\varphi = 0$ : les diodes ne conduisent jamais.
+
+**Vraie charge R-L.** Avec une charge R-L, le courant n'est pas sinusoïdal : sur chaque demi-période, il évolue de manière exponentielle (constante de temps $\tau = L/R$) vers $\pm E/R$. En régime permanent, par symétrie de demi-onde, $i(T/2) = -i(0) = I_0$ avec $$i(t) = \frac{E}{R} - \left(\frac{E}{R} + I_0\right) e^{-t/\tau} \quad\text{pour } 0<t<\frac{T}{2}, \qquad I_0 = \frac{E}{R}\tanh\!\left(\frac{T}{4\tau}\right).$$
+
+![Commande pleine onde sur charge R-L ($\omega\tau = 1$, courant normalisé par $E/R$) : séquence de conduction des composants.](figures/pleine_onde_RL.svg){#fig-RL}
+
+La décomposition en série de Fourier du créneau donne (voir [l'annexe](#sec-fourier)) : $$v_s(\theta) = \sum_{n \text{ impair}} \frac{4E}{n\pi}\sin(n\theta).$$ Le courant contient les *mêmes harmoniques*, mais filtrés par l'impédance $\underline{Z}_n = R + jn L\omega$ : $$\hat I_n = \frac{4E}{n\pi\sqrt{R^2 + (nL\omega)^2}} \underset{n\to\infty}{\sim} \frac{4E}{\pi L\omega}\,\frac{1}{n^2}.$$ Les harmoniques de courant décroissent en $1/n^2$ au lieu de $1/n$ : la charge inductive agit comme un **filtre passe-bas**. À la limite d'une charge purement inductive, le courant est triangulaire, intégrale du créneau (dont le spectre décroît effectivement en $1/n^2$).
+
+::: {.callout-note appearance="simple" icon=false title="Expérimenter : courant dans une charge R-L"}
+
+{{< include widgets/_chargeRL.qmd >}}
+
+:::
+
+### Harmoniques et taux de distorsion
+
+::: {.callout-note title="Définition THD"}
+
+Pour un signal périodique $s$ de valeur moyenne nulle, d'harmoniques de valeurs efficaces $S_n$, le *taux de distorsion harmonique* est $$\mathrm{THD}(s) = \frac{\sqrt{\sum_{n\geq 2} S_n^2}}{S_1}.$$
+
+:::
+
+D'après l'égalité de Parseval, $S_{\mathrm{eff}}^2 = \sum_{n\geq1} S_n^2$, d'où
+
+::: {.callout-important title="Valeur efficace et THD"}
+
+$$S_{\mathrm{eff}}^2 = \left(1+\mathrm{THD}^2(s)\right) S_1^2.$$
+
+:::
+
+Pour le créneau pleine onde : $V_{s,\mathrm{eff}} = E$ et $V_{1} = \frac{4E}{\pi\sqrt2}$, donc $\mathrm{THD}= \sqrt{\pi^2/8 - 1} \approx 48\,\%$.
+
+**Pourquoi limiter les harmoniques ?** -   Les **pertes** (Joule dans une ligne monophasée, dans les enroulements d'une machine) dépendent de la valeur efficace totale : $P_J = R I_{\mathrm{eff}}^2 = R\,(1+\mathrm{THD}_i^2)\, I_1^2$.
+
+-   La **puissance active** transmise à une source sinusoïdale (réseau, f.é.m. d'une machine) ne dépend que du fondamental : $P = V I_1 \cos\varphi_1$.
+
+Les harmoniques créent donc des pertes (et des ondulations de couple dans une machine) sans contribuer à la puissance utile : on cherche un **THD du courant le plus proche possible de zéro**. Deux leviers : le *filtrage* (inductances, filtres LC), et la *commande* de l'onduleur (commande décalée, MLI).
+
+### Autres commandes
+
+**Commande à trois niveaux (pleine onde décalée).** Les configurations $K_1K_3$ ou $K_4K_2$ donnent $v_s=0$ en respectant les règles de conduction. On peut donc décaler la commande des deux bras d'un angle $\beta$ : la tension de sortie prend trois niveaux $+E$, $0$, $-E$, avec un palier nul de largeur $\beta$ autour de chaque passage par zéro (@fig-decalee).
+
+![Commande décalée (trois niveaux) avec $\beta = \pi/3$ et son fondamental.](figures/commande_decalee.svg){#fig-decalee}
+
+Le développement en série de Fourier devient $$v_s(\theta) = \sum_{n \text{ impair}} \frac{4E}{n\pi}\cos\!\left(\frac{n\beta}{2}\right)\sin(n\theta).$$
+
+-   L'amplitude du fondamental $\frac{4E}{\pi}\cos\frac{\beta}{2}$ est **réglable** par $\beta$ ;
+
+-   l'harmonique $n$ est **supprimé** si $\cos(n\beta/2)=0$. En particulier, $\beta = \pi/3$ **supprime l'harmonique 3**, ce qui ramène le THD de 48 % à environ 31 %.
+
+::: {.callout-note appearance="simple" icon=false title="Expérimenter : commande décalée et spectre"}
+
+{{< include widgets/_decalee.qmd >}}
+
+:::
+
+**Modulation de largeur d'impulsion (MLI).** En commutant beaucoup plus vite que la période $T$, on repousse les harmoniques vers les hautes fréquences, où ils sont facilement filtrés par la charge inductive, tout en contrôlant l'amplitude du fondamental. C'est la commande utilisée en pratique, détaillée à la @sec-mli.
+
+### Autre structure : le demi-pont
+
+![Onduleur en demi-pont (*half bridge*) à point milieu capacitif.](figures/demi_pont.svg)
+
+Un seul bras commandé, l'autre étant remplacé par deux condensateurs qui créent un point milieu O. La tension de sortie vaut $\pm E/2$, d'amplitude fondamentale $\frac{2E}{\pi}$ en pleine onde. Les condensateurs fixent le potentiel du point milieu et bloquent toute composante continue dans la charge. On divise par deux le nombre d'interrupteurs, au prix d'une tension de sortie deux fois plus faible.
+
+## Onduleur de tension triphasé
+
+### Structure
+
+L'onduleur triphasé est formé de **trois bras** (trois demi-ponts) en parallèle sur la source continue. On note M le point milieu (fictif) de la source : les tensions de bras $v_{AM}, v_{BM}, v_{CM}$ valent $\pm E/2$. La charge triphasée équilibrée est couplée en étoile, de neutre N *non relié*.
+
+![Onduleur triphasé à trois bras et charge équilibrée couplée en étoile.](figures/onduleur_triphase.svg)
+
+Chaque bras obéit à la règle de complémentarité : $K_1=\overline{K_4}$, $K_3=\overline{K_6}$, $K_5=\overline{K_2}$.
+
+### Commande pleine onde et tensions composées
+
+En commande pleine onde, chaque bras est commandé en créneau de rapport cyclique $1/2$, les trois commandes étant **décalées de $2\pi/3$** (soit $T/3$). Les tensions composées $u_{AB} = v_{AM} - v_{BM}$, etc., prennent trois niveaux $\{-E, 0, E\}$ : ce sont des créneaux décalés avec un palier nul de largeur $\pi/3$ (@fig-tri).
+
+Le calcul du fondamental de $u_{AB}$ se fait en plaçant l'origine des angles de sorte que le palier positif occupe $[\pi/6, 5\pi/6]$ (symétrie de quart d'onde) : $$\hat U_1 = \frac{4}{\pi}\int_{\pi/6}^{\pi/2} E\sin\theta\,\mathrm{d}\theta = \frac{4E}{\pi}\Big[-\cos\theta\Big]_{\pi/6}^{\pi/2} = \frac{4E}{\pi}\cos\frac{\pi}{6} = \frac{2\sqrt3\,E}{\pi}.$$ On retrouve la commande décalée de $\beta=\pi/3$ : **l'harmonique 3 est absent** des tensions composées (et plus généralement tous les multiples de 3). Ne restent que les rangs $n = 6k\pm1$ (5, 7, 11, 13, ...), d'amplitude $\hat U_1/n$.
+
+::: {.callout-important title="Onduleur triphasé, pleine onde"}
+
+$$\hat U_1 = \frac{2\sqrt3\,E}{\pi}, \qquad U_{1,\mathrm{eff}} = \frac{\sqrt6\,E}{\pi} \approx 0{,}78\,E.$$
+
+:::
+
+### Tension du neutre
+
+La charge étant équilibrée, $v_{AN} + v_{BN} + v_{CN} = 0$. Le théorème de Millman appliqué au point N donne : $$v_{NM} = \frac{v_{AM}+v_{BM}+v_{CM}}{3}.$$ À chaque instant, deux bras sont dans un état et le troisième dans l'autre : $v_{NM} = \pm E/6$. C'est un créneau de fréquence $3f$ : **le neutre « contient » l'harmonique 3** (et ses multiples) des tensions de bras.
+
+### Tensions simples
+
+Les tensions aux bornes des phases de la charge se déduisent par $v_{AN} = v_{AM} - v_{NM}$. Elles prennent **quatre niveaux** $\pm E/3$, $\pm 2E/3$ (onde « en marches d'escalier » à six paliers par période). L'harmonique 3, parti dans le neutre, n'y figure plus.
+
+![Onduleur triphasé en commande pleine onde : tensions de bras (A en trait plein, B et C en pointillés), tension composée $u_{AB}$, tension du neutre $v_{NM}$, tension simple $v_{AN}$ (avec leurs fondamentaux en tirets) et chronogramme de commande.](figures/triphase_formes_onde.svg){#fig-tri}
+
+::: {.callout-important title="Bilan pleine onde triphasée"}
+
+-   tensions composées à **3 niveaux**, tensions simples à **4 niveaux** ;
+
+-   fondamental de $v_{AN}$ : $\hat V_1 = \frac{2E}{\pi} = \hat U_1/\sqrt3$ ;
+
+-   harmoniques de rangs $6k\pm1$ seulement, $\mathrm{THD}\approx 31\,\%$ ;
+
+-   amplitude non réglable (seulement la fréquence) : on lui préfère la MLI.
+
+:::
+
+::: {.callout-note appearance="simple" icon=false title="Expérimenter : onduleur triphasé en pleine onde"}
+
+{{< include widgets/_triphase.qmd >}}
+
+:::
+
+## Modulation de largeur d'impulsion (MLI) {#sec-mli}
+
+### Principe de la MLI intersective
+
+Chaque bras est commandé comme un hacheur, avec un rapport cyclique qui varie lentement au rythme de la sinusoïde souhaitée. En MLI *intersective*, on compare :
+
+-   une **modulante** (référence) sinusoïdale $m\sin(\omega t)$, de fréquence $f$, avec un *indice de modulation* $m\in[0,1]$ ;
+
+-   une **porteuse** triangulaire d'amplitude 1 et de fréquence $f_p \gg f$.
+
+Pour le bras A : $K_1$ est fermé (et donc $v_{AM}=+E/2$) quand la modulante est supérieure à la porteuse, $K_4$ sinon.
+
+![MLI intersective ($m=0{,}8$, $f_p = 15 f$) : porteuse et modulante (haut), tension de bras et sa valeur moyenne glissante (bas).](figures/mli_intersective.svg)
+
+**Analogie avec le hacheur.** Sur une période de porteuse $T_p$, le bras se comporte comme un hacheur de rapport cyclique $\alpha$ ; la comparaison avec une porteuse triangulaire donne $\alpha = \frac{1 + m\sin\omega t}{2}$, d'où $$\left\langle v_{AM} \right\rangle_{T_p} = (2\alpha-1)\frac{E}{2} = m\,\frac{E}{2}\sin\omega t.$$
+
+**Spectre.** Le fondamental a une amplitude **proportionnelle à $m$** ; les harmoniques sont rejetés autour de la fréquence de porteuse et de ses multiples ($f_p \pm 2f$, $2f_p\pm f$, ...). Ils sont d'autant plus faciles à filtrer que $f_p$ est élevée, au prix de pertes par commutation accrues.
+
+::: {.callout-note appearance="simple" icon=false title="Expérimenter : MLI intersective"}
+
+{{< include widgets/_mli.qmd >}}
+
+:::
+
+### Modèle moyen
+
+Pour le pont complet, on commande le bras B avec la modulante opposée : $$\left\langle v_{s} \right\rangle = \left\langle v_{AM} \right\rangle - \left\langle v_{BM} \right\rangle = m E \sin\omega t = \frac{mE}{\sqrt2}\,\sqrt2\sin\omega t,$$ soit une valeur efficace du fondamental $mE/\sqrt2$, réglable continûment. En triphasé, on obtient de même $\left\langle v_{AM} \right\rangle = m\frac{E}{2}\sin(\omega t - k\frac{2\pi}{3})$ pour chaque bras.
+
+::: {.callout-important title="Modèle moyen de l'onduleur MLI"}
+
+À l'échelle de la période de la grandeur alternative, l'onduleur MLI est équivalent à une **source de tension sinusoïdale** d'amplitude $mE$ (monophasé) ou $mE/2$ par phase (triphasé), de fréquence et de phase réglables. Sa composante continue est nulle.
+
+:::
+
+::: {.callout-tip collapse="true" title="Pour aller plus loin"}
+
+**MLI vectorielle, injection d'harmonique 3.** En triphasé, on peut ajouter à toutes les modulantes une même composante (par exemple un harmonique 3) : elle disparaît des tensions simples (elle « part dans le neutre », comme en pleine onde). On repousse ainsi la limite de linéarité de $m=1$ à $m = 2/\sqrt3$, soit 15 % de tension en plus. La *MLI vectorielle* (*space vector modulation*) aboutit au même résultat en raisonnant directement sur les huit états possibles des trois bras.
+
+:::
+
+### Échange de puissance avec le réseau
+
+Le modèle moyen permet de représenter un onduleur connecté au réseau par une source sinusoïdale $\underline V_{ac}$ reliée à la tension du réseau $\underline V_{\mathrm{grid}}$ à travers une réactance $X$ (inductance de filtrage ou de liaison). On note $\delta$ le déphasage de $\underline V_{ac}$ sur $\underline V_{\mathrm{grid}}$ et $\varphi$ celui du courant.
+
+::: {#fig-schema-reseau layout="[[1,1]]" layout-valign="center"}
+
+![](figures/schema_reseau.svg)
+
+![](figures/fresnel_reseau.svg)
+
+Onduleur connecté au réseau : schéma équivalent au fondamental et diagramme de Fresnel.
+
+:::
+
+La loi des mailles s'écrit $\underline V_{ac} = \underline V_{\mathrm{grid}} + jX\underline I$. En projetant sur la direction perpendiculaire à $\underline V_{\mathrm{grid}}$ : $V_{ac}\sin\delta = X I\cos\varphi$. La puissance active fournie au réseau est $P = V_{\mathrm{grid}} I \cos\varphi$ (par phase), d'où :
+
+::: {.callout-important title="Puissances échangées avec le réseau (par phase)"}
+
+$$P = \frac{V_{ac} V_{\mathrm{grid}}}{X}\sin\delta, \qquad Q = V_{\mathrm{grid}} I\sin\varphi = \frac{V_{\mathrm{grid}}\left(V_{ac}\cos\delta - V_{\mathrm{grid}}\right)}{X}.$$
+
+:::
+
+-   la puissance active est réglée par le **déphasage** $\delta$ ;
+
+-   la puissance réactive est réglée essentiellement par l'**amplitude** $V_{ac}$ (donc par $m$). Par exemple, si $\underline V_{ac}$ est en phase avec $\underline V_{\mathrm{grid}}$ ($\delta=0$) et plus grande, le courant est en quadrature : $P=0$ et $Q>0$ (l'onduleur fournit du réactif, comme une machine synchrone surexcitée).
+
+::: {.callout-note appearance="simple" icon=false title="Expérimenter : puissances échangées avec le réseau"}
+
+{{< include widgets/_fresnel.qmd >}}
+
+:::
+
+L'analogie avec la machine synchrone est complète : comme dans le repère de Park, où le couple $\Gamma = \frac{3}{2}p(\Phi_d i_q - \Phi_q i_d)$ est piloté par une composante du courant, on pilote $P$ et $Q$ de façon découplée en régulant les deux composantes du courant (en phase et en quadrature avec la tension du réseau). C'est ce principe qui est mis en œuvre dans les stations de conversion HVDC et les onduleurs photovoltaïques.
+
+# Redresseurs {#sec-redresseurs}
+
+Un **redresseur** convertit une tension alternative (en pratique, celle du réseau) en une tension ou un courant continu.
+
+## Applications
+
+-   Quasiment toute l'électronique fonctionne en continu : chargeurs, alimentations d'ordinateurs, éclairage LED... sont précédés d'un redresseur.
+
+-   Étage intermédiaire de conversion AC/DC/AC : variateurs de vitesse industriels, éoliennes (la machine synchrone tourne à vitesse variable, le réseau est à 50 Hz), recharge de véhicules électriques.
+
+-   Stations de conversion HVDC (côté émetteur).
+
+-   Traction ferroviaire : caténaires en 1500 V continu, alimentées par des sous-stations à redresseurs.
+
+Historiquement, ces conversions étaient réalisées par des *convertisseurs tournants* (groupe moteur alternatif + génératrice à courant continu). Elles sont aujourd'hui entièrement assurées par l'électronique de puissance.
+
+## Redressement non commandé
+
+### Composant : la diode
+
+![](figures/diode.svg)
+
+![](figures/caract_diode.svg)
+
+La diode idéale est **non commandable** : elle se ferme spontanément quand la tension $v_D$ tend à devenir positive, et s'ouvre spontanément quand le courant $i_D$ s'annule. Ainsi :
+
+::: {.callout-important title="Diode idéale"}
+
+-   fermée : $v_D = 0$ et $i_D \geq 0$ ;
+
+-   ouverte : $i_D = 0$ et $v_D \leq 0$.
+
+Le courant ne peut pas être négatif ; la tension ne peut pas être positive.
+
+:::
+
+### Redressement simple alternance
+
+Une diode en série entre une source sinusoïdale $v = \hat V\sin\theta$ et une charge.
+
+![Redresseur simple alternance sur charge résistive.](figures/simple_alternance.svg)
+
+**Charge résistive.** La diode conduit lorsque $v>0$ : $u = \max(v, 0)$, de valeur moyenne $\left\langle u \right\rangle = \hat V/\pi$.
+
+**Charge R-L.** L'inductance retarde l'annulation du courant : la diode reste passante au-delà de $\theta=\pi$, jusqu'à l'angle d'extinction $\theta_e$ où $i$ s'annule ; la tension $u$ devient négative sur $[\pi,\theta_e]$ et la valeur moyenne diminue. Une diode de roue libre en parallèle sur la charge supprime ces portions négatives.
+
+**Charge R-C (filtrage capacitif).** Le condensateur se charge au voisinage de la crête, puis se décharge dans la résistance quand la diode est bloquée : la tension est lissée, et d'autant plus que $RC\omega$ est grand. En contrepartie, le courant n'est prélevé que par impulsions brèves et intenses.
+
+![Redressement simple alternance : tension de sortie $u$ (bleu) et, pour la charge R-L, courant $i$ (rouge, normalisé par $\hat V/Z$).](figures/simple_alternance_formes.svg)
+
+### Redressement double alternance : pont de Graetz monophasé (PD2)
+
+![Pont de Graetz monophasé débitant un courant continu $I_{dc}$ (charge fortement inductive).](figures/pd2.svg){#fig-pd2}
+
+Le pont comporte un groupe de diodes à **cathode commune** ($D_1$, $D_3$) et un groupe à **anode commune** ($D_4$, $D_2$). Les règles de conduction se déduisent du comportement de la diode :
+
+::: {.callout-important title="Règles de conduction d'un pont de diodes"}
+
+-   dans le groupe à **cathode commune**, conduit la diode dont l'anode est au potentiel **le plus élevé** ;
+
+-   dans le groupe à **anode commune**, conduit la diode dont la cathode est au potentiel **le plus bas**.
+
+:::
+
+On en déduit $u = |v|$, de valeur moyenne $\left\langle u \right\rangle = 2\hat V/\pi$.
+
+**Courant absorbé et facteur de puissance.** On suppose la charge suffisamment inductive pour que $I_{dc}$ soit constant. Le courant prélevé sur le réseau est alors un créneau $\pm I_{dc}$ en phase avec $v$ : il n'est pas sinusoïdal ! On définit le **facteur de puissance** $$f_p = \frac{P}{S}, \qquad P = \left\langle v\,i \right\rangle, \qquad S = V_{\mathrm{eff}}\, I_{\mathrm{eff}}.$$ Ici $I_{\mathrm{eff}} = I_{dc}$, $V_{\mathrm{eff}} = \hat V/\sqrt2$ et $P = \left\langle u \right\rangle I_{dc} = \frac{2}{\pi}\hat V I_{dc}$, donc
+
+::: {.callout-important title="Facteur de puissance du PD2 (courant lissé)"}
+
+$$f_p = \frac{\frac{2}{\pi}\hat V I_{dc}}{\frac{\hat V}{\sqrt2} I_{dc}} = \frac{2\sqrt2}{\pi} \approx 0{,}90 < 1.$$
+
+:::
+
+Bien que le courant soit en phase avec la tension ($\cos\varphi_1 = 1$), le facteur de puissance est inférieur à 1 à cause des harmoniques de courant. On introduit pour cela la *puissance déformante* $D$ : $S^2 = P^2 + Q^2 + D^2$. En régime sinusoïdal $D=0$ ; plus généralement $f_p = \cos\varphi_1/\sqrt{1+\mathrm{THD}_i^2}$.
+
+### Redressement triphasé : pont PD3
+
+![Pont de Graetz triphasé (PD3).](figures/pd3.svg)
+
+Les règles de conduction sont les mêmes : la diode du haut conduit sur la phase de tension simple la plus élevée, celle du bas sur la phase la plus basse. La tension redressée est donc $$u = \max(v_A, v_B, v_C) - \min(v_A,v_B,v_C),$$ c'est-à-dire **l'enveloppe supérieure des six tensions composées** $\pm u_{AB}, \pm u_{BC}, \pm u_{CA}$. Chaque tension composée est « sélectionnée » pendant $\pi/3$, autour de sa crête.
+
+![PD3 à diodes : les six tensions composées (gris) et la tension redressée $u$ (bleu).](figures/pd3_formes_onde.svg){#fig-pd3}
+
+**Tension moyenne.** En notant $U$ la valeur efficace des tensions composées ($\hat U = U\sqrt2$), et en centrant l'origine sur une crête : $$\left\langle u \right\rangle = \frac{3}{\pi}\int_{-\pi/6}^{\pi/6}\hat U\cos\theta\,\mathrm{d}\theta = \frac{3\hat U}{\pi}\Big[\sin\theta\Big]_{-\pi/6}^{\pi/6} = \frac{3\hat U}{\pi}\cdot 2\sin\frac{\pi}{6}.$$
+
+::: {.callout-important title="PD3 à diodes"}
+
+$$\left\langle u \right\rangle = \frac{3\hat U}{\pi} = \frac{3\sqrt2}{\pi}U \approx 1{,}35\, U.$$
+
+:::
+
+L'ondulation est faible (six « bosses » par période, d'où l'appellation *redresseur hexaphasé*).
+
+**Contraintes sur les diodes.** -   tension inverse maximale : la tension composée maximale, $\hat U = U\sqrt2$ (à identifier sur le schéma : une diode bloquée du groupe haut est soumise à la différence entre son anode et la cathode commune) ;
+
+-   courant : chaque diode conduit $I_{dc}$ pendant **un tiers de la période**, soit un courant moyen $I_{dc}/3$ et efficace $I_{dc}/\sqrt3$.
+
+**Courants de ligne.** Le courant dans la phase A vaut $+I_{dc}$ quand $D_1$ conduit, $-I_{dc}$ quand $D_4$ conduit, 0 sinon : créneaux de largeur $2\pi/3$. On en déduit $I_{\mathrm{eff}} = I_{dc}\sqrt{2/3}$ et un facteur de puissance $f_p = 3/\pi \approx 0{,}955$.
+
+## Redressement commandé
+
+### Principe
+
+On remplace les diodes par des composants dont on peut **retarder la fermeture** par rapport à l'instant de conduction naturelle (celui où une diode s'amorcerait). Ce retard est l'**angle de retard à l'amorçage** $\psi$. On retrouve l'idée de la commande décalée des onduleurs : on décale le chronogramme de conduction pour régler la valeur moyenne.
+
+### Composant : le thyristor
+
+![](figures/thyristor.svg)
+
+![](figures/caract_thyristor.svg)
+
+Le thyristor est une « diode commandée à la fermeture » :
+
+-   il bloque les tensions positives et négatives ;
+
+-   il s'amorce lorsque $v_T > 0$ **et** qu'une impulsion de courant est envoyée sur sa gâchette ;
+
+-   il se bloque spontanément, comme une diode, lorsque son courant s'annule.
+
+::: {.callout-important title="Règle de conduction"}
+
+Un thyristor non commandé est un interrupteur ouvert. Une fois sa gâchette activée (et tant que $v_T>0$ à cet instant), il se comporte comme une diode : on applique les mêmes règles que pour les ponts de diodes.
+
+:::
+
+### Pont PD3 à thyristors
+
+On reprend le pont PD3 en remplaçant les six diodes par des thyristors $T_1$ à $T_6$, chacun amorcé avec le retard $\psi$ par rapport à sa commutation naturelle. Avec $I_{dc}$ constant, chaque tension composée reste appliquée pendant $\pi/3$, mais sur l'intervalle $[-\pi/6+\psi, \pi/6+\psi]$ (origine sur sa crête).
+
+![PD3 à thyristors, retard à l'amorçage $\psi = \pi/4$ : tension redressée et sa valeur moyenne.](figures/pd3_commande.svg){#fig-pd3c}
+
+**Tension moyenne.** $$\left\langle u \right\rangle = \frac{3}{\pi}\int_{-\pi/6+\psi}^{\pi/6+\psi}\hat U\cos\theta\,\mathrm{d}\theta = \frac{3\hat U}{\pi}\left[\sin\!\left(\frac{\pi}{6}+\psi\right) - \sin\!\left(-\frac{\pi}{6}+\psi\right)\right] = \frac{3\hat U}{\pi}\cdot 2\sin\frac{\pi}{6}\cos\psi,$$ en utilisant $\sin a - \sin b = 2\cos\frac{a+b}{2}\sin\frac{a-b}{2}$.
+
+::: {.callout-important title="PD3 à thyristors"}
+
+$$\left\langle u \right\rangle = \frac{3\hat U}{\pi}\cos\psi \approx 1{,}35\, U\cos\psi.$$
+
+:::
+
+::: {.callout-note appearance="simple" icon=false title="Expérimenter : pont PD3 à thyristors"}
+
+{{< include widgets/_pd3.qmd >}}
+
+:::
+
+**Fonctionnement en onduleur assisté.** Pour $\psi > \pi/2$, $\left\langle u \right\rangle < 0$ alors que $I_{dc} > 0$ : la puissance $P = \left\langle u \right\rangle I_{dc}$ est négative, l'énergie passe du côté continu vers le réseau alternatif. Ce fonctionnement exige une source continue capable de fournir de la puissance (machine à courant continu en freinage, autre station HVDC) ; il est dit « assisté » (ou « non autonome ») car les commutations restent imposées par les tensions du réseau. En pratique, on limite $\psi$ à environ 150° pour laisser aux thyristors le temps de se bloquer.
+
+::: {.callout-tip collapse="true" title="Pour aller plus loin"}
+
+**Puissance réactive et empiètement.** Le fondamental du courant de ligne est déphasé de $\psi$ par rapport à la tension simple correspondante : le redresseur commandé *consomme de la puissance réactive* $Q = P\tan\psi$, d'autant plus que $\psi$ est grand ; son facteur de puissance vaut $f_p = \frac{3}{\pi}\cos\psi$.
+
+Par ailleurs, les inductances de ligne $L$ empêchent le courant de passer instantanément d'un thyristor à l'autre : pendant un intervalle d'*empiètement*, deux thyristors d'un même groupe conduisent simultanément. Il en résulte une chute de tension moyenne $\Delta U = \frac{3L\omega}{\pi}I_{dc}$, qui s'ajoute à l'expression précédente.
+
+:::
+
+# Annexes {#annexes .unnumbered .appendix}
+
+## Rappels sur les séries de Fourier {#sec-fourier .unnumbered}
+
+Un signal $s(\theta)$ périodique de période $2\pi$ se décompose en $$s(\theta) = a_0 + \sum_{n\geq1}\left(a_n\cos n\theta + b_n\sin n\theta\right), \quad a_n = \frac{1}{\pi}\int_0^{2\pi}s\cos n\theta\,\mathrm{d}\theta,\quad b_n = \frac{1}{\pi}\int_0^{2\pi}s\sin n\theta\,\mathrm{d}\theta.$$
+
+**Symétries utiles.** -   signal impair : $a_n = 0$ ;
+
+-   symétrie de demi-onde, $s(\theta+\pi) = -s(\theta)$ : seuls les harmoniques **impairs** existent ;
+
+-   les deux à la fois (symétrie de quart d'onde) : $b_n = \frac{4}{\pi}\int_0^{\pi/2}s(\theta)\sin n\theta\,\mathrm{d}\theta$ pour $n$ impair.
+
+**Créneau d'amplitude $E$.** $$b_n = \frac{4}{\pi}\int_0^{\pi/2}E\sin n\theta\,\mathrm{d}\theta = \frac{4E}{n\pi}\quad (n\text{ impair}).$$
+
+**Créneau décalé (palier nul de largeur $\beta$).** $$b_n = \frac{4}{\pi}\int_{\beta/2}^{\pi/2}E\sin n\theta\,\mathrm{d}\theta = \frac{4E}{n\pi}\cos\frac{n\beta}{2}\quad (n\text{ impair}).$$
+
+![Spectres comparés du créneau pleine onde et du créneau décalé de $\beta=\pi/3$.](figures/spectres.svg)
+
+**Valeur efficace.** Égalité de Parseval : $S_{\mathrm{eff}}^2 = a_0^2 + \frac12\sum_{n\geq1}\left(a_n^2+b_n^2\right)$.
+
+## Formulaire {.unnumbered}
+
+  Grandeur                         Expression
+  -------------------------------- --------------------------------------------------------------------------------------------------------------------
+  Pont complet, pleine onde        $\hat V_1 = \frac{4E}{\pi}$, $\mathrm{THD}\approx48\,\%$
+  Pont complet, commande décalée   $\hat V_n = \frac{4E}{n\pi}\cos\frac{n\beta}{2}$
+  Demi-pont, pleine onde           $\hat V_1 = \frac{2E}{\pi}$
+  Triphasé pleine onde             $\hat U_1 = \frac{2\sqrt3E}{\pi}$, $\hat V_1 = \frac{2E}{\pi}$, $v_{NM} = \pm\frac{E}{6}$
+  MLI (monophasé / par bras)       $\left\langle v_s \right\rangle = mE\sin\omega t$ / $\left\langle v_{AM} \right\rangle = m\frac{E}{2}\sin\omega t$
+  Échange réseau                   $P = \frac{V_{ac}V_{\mathrm{grid}}}{X}\sin\delta$
+  THD                              $S_{\mathrm{eff}}^2 = (1+\mathrm{THD}^2)S_1^2$
+  PD2                              $\left\langle u \right\rangle = \frac{2\hat V}{\pi}$, $f_p = \frac{2\sqrt2}{\pi}$
+  PD3 à diodes                     $\left\langle u \right\rangle = \frac{3\sqrt2}{\pi}U\approx1{,}35\,U$, $f_p = \frac{3}{\pi}$
+  PD3 à thyristors                 $\left\langle u \right\rangle = 1{,}35\,U\cos\psi$

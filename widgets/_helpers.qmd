@@ -1,0 +1,17 @@
+```{ojs}
+//| echo: false
+PI = Math.PI
+linspace = (a, b, n) => Array.from({length: n}, (_, i) => a + (b - a) * i / (n - 1))
+wrap2pi = (x) => ((x % (2 * PI)) + 2 * PI) % (2 * PI)
+colE = "#1F5FA8"
+colI = "#C0392B"
+colF = "#2E8B57"
+colG = "#A0A0A0"
+fmt = (x, d = 2) => x.toLocaleString("fr-FR", {minimumFractionDigits: d, maximumFractionDigits: d})
+piTicks = [0, 0.5, 1, 1.5, 2]
+isSlides = document.querySelector(".reveal") !== null
+hs = isSlides ? 1.3 : 1
+maxW = isSlides ? 1180 : 900
+pstyle = isSlides ? {fontSize: "15px"} : {fontSize: "11px"}
+piFormat = (t) => ({0: "0", 0.5: "π/2", 1: "π", 1.5: "3π/2", 2: "2π"})[t] ?? ""
+```

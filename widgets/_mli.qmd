@@ -1,0 +1,37 @@
+```{ojs}
+//| echo: false
+viewof m_mli = Inputs.range([0, 1.2], {value: 0.8, step: 0.01, label: "Indice de modulation m"})
+viewof mf_mli = Inputs.range([3, 45], {value: 15, step: 1, label: "f_p / f"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const N = 4096;
+  const xs = d3.range(N).map(i => 2 * PI * i / N);
+  const carrier = (x) => 2 / PI * Math.asin(Math.sin(mf_mli * x + PI / 2));
+  const v = xs.map(x => (m_mli * Math.sin(x) > carrier(x) ? 0.5 : -0.5));
+  // valeur moyenne glissante sur une période de porteuse
+  const win = Math.round(N / mf_mli); const half = Math.floor(win / 2);
+  const pre = [0]; for (let i = 0; i < 3 * N; i++) pre.push(pre[i] + v[i % N]);
+  const avg = xs.map((x, i) => (pre[i + N + half] - pre[i + N - half]) / (2 * half));
+  const rows = xs.map((x, i) => ({t: x / PI, p: carrier(x), mod: m_mli * Math.sin(x), v: v[i], avg: avg[i]}));
+  // spectre (DFT directe sur les rangs utiles)
+  const Hmax = Math.min(3 * mf_mli + 6, 140);
+  const spec = d3.range(1, Hmax + 1).map(n => { let re = 0, im = 0;
+    for (let i = 0; i < N; i++) { re += v[i] * Math.cos(n * xs[i]); im += v[i] * Math.sin(n * xs[i]); }
+    return {n, a: 2 * Math.hypot(re, im) / N}; });
+  const w = Math.min(width, maxW);
+  const ax = {ticks: piTicks, tickFormat: piFormat, label: null};
+  const p1 = Plot.plot({style: pstyle, width: w, height: 150 * (isSlides ? 1.08 : 1), marginLeft: 50 * (isSlides ? 1.4 : 1), x: ax, y: {domain: [-1.25, 1.25], label: "porteuse, modulante"},
+    marks: [Plot.line(rows, {x: "t", y: "p", stroke: colG, strokeWidth: 1}), Plot.line(rows, {x: "t", y: "mod", stroke: colF, strokeWidth: 2.5})]});
+  const p2 = Plot.plot({style: pstyle, width: w, height: 150 * (isSlides ? 1.08 : 1), marginLeft: 50 * (isSlides ? 1.4 : 1), x: ax, y: {domain: [-0.65, 0.65], label: "v_AM / E"},
+    marks: [Plot.line(rows, {x: "t", y: "v", stroke: colE, strokeWidth: 1, curve: "step-after"}),
+            Plot.line(rows, {x: "t", y: "avg", stroke: colI, strokeWidth: 2.5})]});
+  const p3 = Plot.plot({style: pstyle, width: w, height: 150 * (isSlides ? 1.08 : 1), marginLeft: 50 * (isSlides ? 1.4 : 1), x: {label: "rang n (multiple de f)"}, y: {label: "V̂ₙ / E", domain: [0, 0.7]},
+    marks: [Plot.ruleX(spec, {x: "n", y: "a", stroke: d => d.n === 1 ? colF : colE, strokeWidth: 3}), Plot.ruleY([0])]});
+  const V1 = spec[0].a;
+  return html`${p1}${p2}${p3}<div style="font-size:0.9em">Fondamental : V̂₁ = ${fmt(V1, 3)} E &nbsp;(modèle moyen : m·E/2 = ${fmt(m_mli / 2, 3)} E)
+     ${m_mli > 1 ? html`&nbsp;·&nbsp;<span style="color:${colI}">surmodulation : relation non linéaire</span>` : ""}</div>`;
+}
+```

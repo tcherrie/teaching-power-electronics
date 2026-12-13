@@ -1,0 +1,30 @@
+```{ojs}
+//| echo: false
+viewof beta_deg = Inputs.range([0, 170], {value: 60, step: 1, label: "Décalage β (°)"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const b = beta_deg * PI / 180;
+  const v = (x) => { const y = wrap2pi(x); const h = y < PI ? y : y - PI; const s = y < PI ? 1 : -1;
+                     return (h > b / 2 && h < PI - b / 2) ? s : 0; };
+  const xs = linspace(0, 2 * PI, 1601);
+  const data = xs.map(x => ({t: x / PI, v: v(x), f: 4 / PI * Math.cos(b / 2) * Math.sin(x)}));
+  const harm = d3.range(1, 30, 2).map(n => ({n, a: Math.abs(4 / (n * PI) * Math.cos(n * b / 2))}));
+  const V1 = 4 / PI * Math.cos(b / 2);
+  const thd = Math.sqrt((1 - b / PI) / (V1 * V1 / 2) - 1);
+  const w = Math.min(width, maxW);
+  const p1 = Plot.plot({style: pstyle, width: w * 0.56, height: 240 * hs, marginLeft: 45 * (isSlides ? 1.4 : 1),
+    x: {label: "θ", ticks: piTicks, tickFormat: piFormat}, y: {domain: [-1.4, 1.4], label: "vₛ / E", grid: true},
+    marks: [Plot.ruleY([0]),
+      Plot.line(data, {x: "t", y: "v", stroke: colE, strokeWidth: 2.5}),
+      Plot.line(data, {x: "t", y: "f", stroke: colF, strokeWidth: 1.5, strokeDasharray: "6,4"})]});
+  const p2 = Plot.plot({style: pstyle, width: w * 0.38, height: 240 * hs, marginLeft: 45 * (isSlides ? 1.4 : 1),
+    x: {label: "rang n", type: "band"}, y: {domain: [0, 1.35], label: "V̂ₙ / E", grid: true},
+    marks: [Plot.barY(harm, {x: "n", y: "a", fill: d => d.n === 1 ? colF : colE}), Plot.ruleY([0])]});
+  return html`<div style="display:flex;flex-wrap:wrap;gap:0.5em;align-items:flex-end">${p1}${p2}</div>
+  <div style="font-size:0.9em">Fondamental : <b>V̂₁ = ${fmt(V1)} E</b> &nbsp;·&nbsp; THD = <b>${fmt(100 * thd, 1)} %</b>
+  ${Math.abs(beta_deg - 60) < 0.5 ? html`&nbsp;·&nbsp; <span style="color:${colI}">harmonique 3 supprimé !</span>` : ""}</div>`;
+}
+```

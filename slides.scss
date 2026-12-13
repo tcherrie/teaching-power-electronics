@@ -1,0 +1,20 @@
+/*-- scss:defaults --*/
+$presentation-heading-color: #1F5FA8;
+$link-color: #1F5FA8;
+$presentation-font-size-root: 32px;
+$presentation-h2-font-size: 1.45em;
+
+/*-- scss:rules --*/
+.reveal .alert { color: #C0392B; font-weight: 600; }
+.reveal .small { font-size: 0.75em; }
+.reveal table.small, .reveal .small table { font-size: 0.7em; }
+.reveal .result {
+  border-left: 6px solid #1F5FA8; background: #eef4fb;
+  padding: 0.3em 0.8em; margin: 0.4em 0; border-radius: 4px;
+}
+.reveal section.has-dark-background h1, .reveal section.has-dark-background p { color: white; }
+.reveal form { font-size: 20px; }
+.reveal form label { min-width: 280px; }
+.reveal .cell-output-display { font-size: 22px; }
+.reveal .callout { font-size: 0.8em; }
+.reveal form input[type="number"] { width: 4.5em !important; font-size: 18px; }

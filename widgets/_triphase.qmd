@@ -1,0 +1,58 @@
+```{ojs}
+//| echo: false
+viewof th3_deg = Inputs.range([0, 360], {value: 30, step: 1, label: "Angle θ (°)"})
+viewof play3 = Inputs.toggle({label: "Animer", value: false})
+```
+
+```{ojs}
+//| echo: false
+theta3 = {
+  let t = th3_deg * PI / 180;
+  if (!play3) { yield t; return; }
+  while (true) { t = (t + 0.015) % (2 * PI); yield t; await Promises.delay(30); }
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  const leg = (x, k) => wrap2pi(x - 2 * PI * k / 3) < PI ? 0.5 : -0.5;   // v_kM / E
+  const xs = linspace(0, 2 * PI, 1441);
+  const rows = xs.map(x => { const a = leg(x, 0), b = leg(x, 1), c = leg(x, 2); const n = (a + b + c) / 3;
+    return {t: x / PI, a, b, c, uab: a - b, vnm: n, van: a - n}; });
+  const cur = theta3 / PI;
+  const a = leg(theta3, 0), b = leg(theta3, 1), c = leg(theta3, 2);
+  const w = Math.min(width, maxW);
+  const common = (h, lab, dom) => ({width: w * 0.6, height: h, marginLeft: 50 * (isSlides ? 1.4 : 1), marginBottom: 22,
+    x: {ticks: piTicks, tickFormat: piFormat, label: null}, y: {label: lab, domain: dom, grid: true}});
+  const cursor = Plot.ruleX([cur], {stroke: "black", strokeDasharray: "3,3"});
+  const p1 = Plot.plot({style: pstyle, ...common(120, "v_kM / E", [-0.7, 0.7]), marks: [Plot.ruleY([0]),
+    Plot.line(rows, {x: "t", y: "c", stroke: colG, strokeDasharray: "2,3"}),
+    Plot.line(rows, {x: "t", y: "b", stroke: colG, strokeDasharray: "6,3"}),
+    Plot.line(rows, {x: "t", y: "a", stroke: colE, strokeWidth: 2}), cursor]});
+  const p2 = Plot.plot({style: pstyle, ...common(110, "u_AB / E", [-1.2, 1.2]), marks: [Plot.ruleY([0]),
+    Plot.line(rows, {x: "t", y: "uab", stroke: colE, strokeWidth: 2}), cursor]});
+  const p3 = Plot.plot({style: pstyle, ...common(90, "v_NM / E", [-0.3, 0.3]), y: {label: "v_NM / E", domain: [-0.3, 0.3], ticks: [-1/6, 0, 1/6], tickFormat: d => d === 0 ? "0" : (d > 0 ? "E/6" : "−E/6"), grid: true}, marks: [Plot.ruleY([0]),
+    Plot.line(rows, {x: "t", y: "vnm", stroke: colI, strokeWidth: 2}), cursor]});
+  const p4 = Plot.plot({style: pstyle, ...common(120, "v_AN / E", [-0.8, 0.8]), marks: [Plot.ruleY([0]),
+    Plot.line(rows, {x: "t", y: "van", stroke: colE, strokeWidth: 2}),
+    Plot.line(xs.map(x => ({t: x / PI, f: 2 / PI * Math.sin(x)})), {x: "t", y: "f", stroke: colF, strokeDasharray: "6,4"}), cursor]});
+  // schéma du pont avec l'état des interrupteurs
+  const on = [a > 0, b > 0, c > 0];
+  const names = [["K₁", "K₄"], ["K₃", "K₆"], ["K₅", "K₂"]];
+  const sw = (x, y, closed, name) => `<rect x="${x - 14}" y="${y}" width="28" height="44" rx="4"
+     fill="${closed ? colI : "white"}" stroke="#333"/><text x="${x}" y="${y + 27}" text-anchor="middle"
+     font-size="14" fill="${closed ? "white" : "#333"}">${name}</text>`;
+  let svg = `<svg width="${Math.min(w * 0.32, 280)}" viewBox="0 0 260 230" style="max-width:300px">
+     <line x1="30" y1="20" x2="230" y2="20" stroke="#333" stroke-width="2"/>
+     <line x1="30" y1="190" x2="230" y2="190" stroke="#333" stroke-width="2"/>
+     <text x="8" y="25" font-size="13">+</text><text x="8" y="195" font-size="13">−</text>`;
+  [0, 1, 2].forEach(k => { const x = 70 + 70 * k;
+    svg += `<line x1="${x}" y1="20" x2="${x}" y2="190" stroke="#333"/>` + sw(x, 35, on[k], names[k][0]) + sw(x, 131, !on[k], names[k][1]) +
+      `<circle cx="${x}" cy="105" r="4" fill="#333"/><text x="${x + 8}" y="110" font-size="14" font-weight="bold">${"ABC"[k]}</text>`; });
+  svg += `<text x="130" y="220" text-anchor="middle" font-size="13">θ = ${Math.round(theta3 * 180 / PI)}°</text></svg>`;
+  const right = html`<div style="text-align:center">${html([svg])}
+     <div style="font-size:0.85em">v<sub>NM</sub> = ${fmt((a + b + c) / 3, 3)} E<br>v<sub>AN</sub> = ${fmt(a - (a + b + c) / 3, 3)} E</div></div>`;
+  return html`<div style="display:flex;flex-wrap:wrap;gap:0.5em;align-items:center"><div>${p1}${p2}${p3}${p4}</div>${right}</div>`;
+}
+```

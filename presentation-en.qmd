@@ -1,0 +1,2344 @@
+---
+title: "Power electronics"
+subtitle: "DC-AC conversion: inverters, rectifiers"
+author:
+  - name: "Théodore Cherrière"
+    email: theodore.cherriere@centralesupelec.fr
+institute: "CentraleSupélec · 2A · SG6 · 2026-2027"
+lang: en
+format:
+  revealjs:
+    theme: [default, charte/cs-revealjs.scss]
+    logo: charte/logo-cs-horizontal.png
+    width: 1280
+    height: 760
+    margin: 0.06
+    slide-number: c/t
+    transition: slide
+    transition-speed: fast
+    chalkboard: true
+    menu: true
+    toc: false
+    navigation-mode: linear
+    html-math-method: mathjax
+    fig-align: center
+    include-after-body: widgets/animations-en.html
+---
+
+## Credits {.credits}
+
+- **Author**: T. Cherrière, with extensive help from **Claude** (Anthropic)
+- Based on **handwritten lecture notes** and on the course by **Marc Petit**
+- Animations and interactive widgets inspired by **Paul Falstad**'s simulators: [falstad.com](https://www.falstad.com/)
+
+<!-- Relecture : ajouter ici les relecteurs du cours, par exemple
+- **Relecture** : …
+-->
+
+## Outline {.plan-general}
+
+{{< include widgets/_helpers.qmd >}}
+
+```{=html}
+<!-- listes et liens remplis par widgets/animations.html, à partir des diapos d'annonce -->
+<div class="plan">
+  <div class="volet intro" data-nom="Introduction"><p>≈ 10 min</p></div>
+  <div class="volet ond fragment" data-nom="I. Inverters"><p>DC → AC · ≈ 1 h 30 + break</p></div>
+  <div class="volet red fragment" data-nom="II. Rectifiers"><p>AC → DC · ≈ 1 h 05</p></div>
+</div>
+```
+
+## Static converters {.annonce rubrique="Static converters"}
+
+## Static converters
+
+<!-- Figure dessinée en SVG : coordonnées modifiables ici.
+     data-fragment-index = ordre d'apparition ; ce qui n'est pas dans un <g class="fragment"> est visible dès le départ. -->
+
+```{=html}
+<svg id="fig-conversions" viewBox="40 5 800 370" role="img" aria-label="Conversion loop: DC-DC converter (DC to DC), inverter (DC to AC), AC voltage controller and cycloconverter (AC to AC), rectifier (AC to DC)">
+  <style>
+    #fig-conversions { display: block; width: 860px; margin: 0 auto; }
+    #fig-conversions rect { fill: #967DAB; stroke: #63003C; stroke-width: 1.5; }
+    #fig-conversions text { font-size: 21px; fill: #2b2b2b; }
+    #fig-conversions .boite { font-size: 27px; font-weight: 700; fill: #fff; text-anchor: middle; }
+    #fig-conversions .symbole { font-size: 36px; font-weight: 700; fill: #fff; text-anchor: middle; }
+    #fig-conversions .nom { font-size: 23px; font-weight: 600; fill: #B51227; }
+    #fig-conversions .petit { font-size: 17px; fill: #6b6b6b; }
+    #fig-conversions .milieu { text-anchor: middle; }
+    #fig-conversions .fin { text-anchor: end; }
+    #fig-conversions .var { font-style: italic; }
+    #fig-conversions .fleche { fill: none; stroke: #B51227; stroke-width: 5; }
+  </style>
+  <defs>
+    <marker id="fl-rouge" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B51227"/></marker>
+  </defs>
+
+  <!-- 0. DC -> DC : hacheur (cours précédent) -->
+  <g>
+    <rect x="130" y="10" width="190" height="100"/>
+    <text class="boite" x="225" y="52">DC</text><text class="symbole" x="225" y="90">=</text>
+    <text class="fin" x="116" y="67"><tspan class="var">U</tspan>₁</text>
+    <rect x="560" y="10" width="190" height="100"/>
+    <text class="boite" x="655" y="52">DC</text><text class="symbole" x="655" y="90">=</text>
+    <text x="764" y="67"><tspan class="var">U</tspan>₂ ≠ <tspan class="var">U</tspan>₁</text>
+    <path class="fleche" d="M338,62 H532" marker-end="url(#fl-rouge)"/>
+    <text class="nom milieu" x="440" y="46">DC-DC converter</text>
+    <text class="petit milieu" x="440" y="90">previous lecture</text>
+  </g>
+
+  <!-- 1. DC -> AC : onduleur -->
+  <g class="fragment" data-fragment-index="1">
+    <rect x="560" y="245" width="190" height="100"/>
+    <text class="boite" x="655" y="287">AC</text><text class="symbole" x="655" y="325">~</text>
+    <text class="milieu" x="655" y="368"><tspan class="var">V</tspan>₂, <tspan class="var">f</tspan>₂</text>
+    <path class="fleche" d="M655,124 V222" marker-end="url(#fl-rouge)"/>
+    <text class="nom" x="674" y="185">Inverter</text>
+  </g>
+
+  <!-- 2. AC -> DC : redresseur -->
+  <g class="fragment" data-fragment-index="2">
+    <rect x="130" y="245" width="190" height="100"/>
+    <text class="boite" x="225" y="287">AC</text><text class="symbole" x="225" y="325">~</text>
+    <text class="milieu" x="225" y="368"><tspan class="var">V</tspan>₁, <tspan class="var">f</tspan>₁</text>
+    <path class="fleche" d="M225,231 V133" marker-end="url(#fl-rouge)"/>
+    <text class="nom fin" x="206" y="185">Rectifier</text>
+  </g>
+
+  <!-- 3. AC -> AC : gradateur (même fréquence), cyclo-convertisseur (fréquence différente) -->
+  <g class="fragment" data-fragment-index="3">
+    <text class="milieu" x="440" y="257">AC controller: <tspan class="var">f</tspan>₁ = <tspan class="var">f</tspan>₂</text>
+    <path class="fleche" d="M338,277 H532" marker-end="url(#fl-rouge)"/>
+    <path class="fleche" d="M338,311 H532" marker-end="url(#fl-rouge)"/>
+    <text class="milieu" x="440" y="343">Cycloconverter:</text>
+    <text class="milieu" x="440" y="368"><tspan class="var">f</tspan>₁ ≠ <tspan class="var">f</tspan>₂</text>
+  </g>
+</svg>
+```
+
+::: {.fragment .espace-conv fragment-index=4}
+- Semiconductor switches + passive components, **no moving parts**
+
+::: {.result}
+**Goal**: shape the electrical energy with the **highest efficiency**
+:::
+:::
+
+::: {.notes}
+AC → AC at variable frequency: in practice we almost always go through a DC bus (rectifier + inverter), for example in variable speed drives. On the figure: the two bottom arrows (AC voltage controller, cycloconverter) and the rectifier-then-inverter path both go from the same grid 1 to the same grid 2; the latter therefore replaces the former.
+
+AC voltage controller: same frequency at input and output, only the RMS value changes. Still common for heating, lighting, soft starters and reactive power compensation.
+
+Cycloconverter: niche use, very high power at very low speed (gearless mining mills).
+:::
+
+## Sources {.annonce rubrique="Sources"}
+
+## Electrical sources
+
+::: {.columns}
+::: {.column width="60%"}
+**Voltage source** (DC or AC)
+
+```{=html}
+<svg id="src-v" class="schema" viewBox="0 0 540 235" role="img" aria-label="Voltage sources: ideal source, battery, capacitor, AC grid">
+  <defs>
+    <marker id="src-v-noir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+    <marker id="src-v-or" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E84E0F"/></marker>
+  </defs>
+  <g class="trait">
+    <!-- source idéale -->
+    <path d="M62,15 V185"/><circle cx="62" cy="100" r="28"/>
+    <!-- batterie -->
+    <path d="M198,15 V82 M172,82 H224 M185,94 H211 M172,106 H224 M185,118 H211 M198,118 V185"/>
+    <!-- condensateur -->
+    <path d="M334,15 V92 M306,92 H362 M306,108 H362 M334,108 V185"/>
+    <!-- réseau alternatif -->
+    <path d="M480,15 V72 M480,128 V185 M464,100 q8,-16 16,0 t16,0"/><circle cx="480" cy="100" r="28"/>
+  </g>
+  <path class="fin-trait" d="M18,150 V50" marker-end="url(#src-v-noir)"/><text class="var fin" x="12" y="75">v</text>
+  <path class="fin-trait" d="M154,150 V50" marker-end="url(#src-v-noir)"/><text class="var fin" x="148" y="75">v</text>
+  <path class="fin-trait" d="M290,150 V50" marker-end="url(#src-v-noir)"/><text class="var fin" x="284" y="75">v</text>
+  <path class="fin-trait" d="M436,150 V50" marker-end="url(#src-v-noir)"/><text class="var fin" x="430" y="75">v</text>
+  <text x="230" y="78">+</text><text class="var" x="368" y="107">C</text>
+  <text class="milieu" x="62" y="220">ideal</text><text class="milieu" x="198" y="220">battery</text><text class="milieu" x="334" y="220">capacitor</text><text class="milieu" x="480" y="220">grid (AC)</text>
+</svg>
+```
+
+- the **voltage** is imposed, whatever the current
+- in practice: **capacitor in parallel**
+- [never short-circuit it]{.alert}
+:::
+::: {.column width="40%"}
+::: {.fragment}
+**Current source**
+
+```{=html}
+<svg id="src-i" class="schema" viewBox="0 0 400 235" role="img" aria-label="Current sources: ideal source, inductor, R-L load">
+  <defs>
+    <marker id="src-i-noir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+    <marker id="src-i-or" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E84E0F"/></marker>
+  </defs>
+  <g class="trait">
+    <!-- source idéale -->
+    <path d="M45,15 V70 M45,130 V185 M15,100 H75"/><circle cx="45" cy="100" r="30"/>
+    <!-- inductance -->
+    <path d="M190,15 V64 M190,64 a9,9 0 0 1 0,18 a9,9 0 0 1 0,18 a9,9 0 0 1 0,18 a9,9 0 0 1 0,18 V185"/>
+    <!-- charge R-L -->
+    <path d="M330,15 V48 M330,90 V102 M330,102 a9,9 0 0 1 0,18 a9,9 0 0 1 0,18 a9,9 0 0 1 0,18 V185"/><rect x="319" y="48" width="22" height="42"/>
+  </g>
+  <path class="fin-trait" d="M45,58 V26" marker-end="url(#src-i-noir)"/><text class="var" x="57" y="42">i</text>
+  <path class="fin-trait" d="M190,24 V56" marker-end="url(#src-i-noir)"/><text class="var" x="202" y="42">i</text>
+  <path class="fin-trait" d="M330,17 V45" marker-end="url(#src-i-noir)"/><text class="var" x="342" y="36">i</text>
+  <text class="var" x="210" y="107">L</text><text class="var" x="352" y="76">R</text><text class="var" x="350" y="136">L</text>
+  <text class="milieu" x="45" y="220">ideal</text><text class="milieu" x="190" y="220">inductor</text><text class="milieu" x="330" y="220">machine (R-L)</text>
+</svg>
+```
+
+- the **current** cannot change abruptly
+- in practice: **inductor in series**
+- [never open it]{.alert}
+:::
+:::
+:::
+
+## Switches {.annonce rubrique="Switches"}
+
+## Switches: the diode
+
+::: {.columns}
+::: {.column width="45%"}
+```{=html}
+<div class="composant" data-composant="diode">
+<svg id="sw-diode" class="schema" viewBox="0 0 500 430" role="img" aria-label="Symbol and ideal characteristic of the diode">
+  <defs>
+    <marker id="sw-diode-noir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+    <marker id="sw-diode-or" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E84E0F"/></marker>
+  </defs>
+  <!-- symbole -->
+  <g class="trait">
+    <circle class="plein" cx="60" cy="70" r="5"/><circle class="plein" cx="440" cy="70" r="5"/>
+    <path d="M60,70 H440 M272,42 V98"/><path class="plein" d="M228,42 V98 L272,70 z"/>
+  </g>
+  <text class="borne fin" x="46" y="78">A</text><text class="borne" x="454" y="78">K</text>
+  <path class="fin-trait" d="M75,70 H125" marker-end="url(#sw-diode-noir)"/><text class="var milieu" x="105" y="58">i</text>
+  <path class="fin-trait" d="M425,122 H75" marker-end="url(#sw-diode-noir)"/><text class="var milieu" x="250" y="142">v</text>
+  <!-- trajets suivis par les flèches de courant -->
+  <path class="chemin" data-chemin="principal" d="M60,70 H440"/>
+  <text class="petit milieu" x="250" y="192">A: anode · K: cathode</text>
+  <!-- caractéristique : origine en (250, 325) -->
+  <path class="fin-trait" d="M30,325 H485" marker-end="url(#sw-diode-noir)"/><text class="var" x="472" y="313">v</text>
+  <path class="fin-trait" d="M250,425 V207" marker-end="url(#sw-diode-noir)"/><text class="var fin" x="238" y="222">i</text>
+  <path class="bloque" d="M250,325 H45"/>
+  <text class="t-bloque milieu" x="150" y="313">off</text>
+  <path class="passant" d="M250,325 V225"/><text class="t-passant" x="262" y="240">on</text>
+  <g class="fragment" data-fragment-index="2"><path class="fin-trait" d="M62,315 V335"/><text class="milieu" x="62" y="358">−<tspan class="var">V</tspan><tspan class="ind" dy="5">RRM</tspan></text></g>
+</svg>
+</div>
+```
+:::
+::: {.column width="55%"}
+**Control: none**
+
+- turns on by itself as soon as $v$ tends to become positive
+- turns off by itself when $i$ falls to zero
+
+::: {.fragment fragment-index=2}
+**Maximum ratings**
+
+```{=html}
+<table class="limites">
+<thead><tr><th>Quantity</th><th>Symbol</th><th>Definition</th></tr></thead>
+<tbody>
+<tr><td>Reverse voltage</td><td><i>V</i><sub>R</sub>, <i>V</i><sub>RRM</sub></td><td>maximum between cathode and anode</td></tr>
+<tr><td rowspan="2">Forward current</td><td><i>I</i><sub>F</sub></td><td>maximum continuous</td></tr>
+<tr><td><i>I</i><sub>F(pulse)</sub>, <i>I</i><sub>FSM</sub></td><td>maximum pulsed</td></tr>
+<tr><td>Thermal resistance</td><td><i>R</i><sub>th(j-c)</sub></td><td>junction to case</td></tr>
+<tr><td>Junction temperature</td><td><i>T</i><sub>j</sub></td><td>maximum in operation</td></tr>
+<tr><td>Storage temperature</td><td><i>T</i><sub>stg</sub></td><td>allowed range, unpowered</td></tr>
+</tbody>
+</table>
+```
+:::
+:::
+:::
+
+## Switches: the thyristor
+
+::: {.columns}
+::: {.column width="50%"}
+```{=html}
+<div class="composant" data-composant="thyristor">
+<svg id="sw-thyristor" class="schema" viewBox="0 0 500 430" role="img" aria-label="Symbol and ideal characteristic of the thyristor">
+  <defs>
+    <marker id="sw-thyristor-noir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+    <marker id="sw-thyristor-or" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E84E0F"/></marker>
+  </defs>
+  <!-- symbole -->
+  <g class="trait">
+    <circle class="plein" cx="60" cy="70" r="5"/><circle class="plein" cx="440" cy="70" r="5"/>
+    <path d="M60,70 H440 M272,42 V98"/><path class="grille" d="M272,70 L304,30 H330"/><path class="plein" d="M228,42 V98 L272,70 z"/>
+  </g>
+  <text class="borne fin" x="46" y="78">A</text><text class="borne" x="454" y="78">K</text>
+  <path class="fin-trait" d="M75,70 H125" marker-end="url(#sw-thyristor-noir)"/><text class="var milieu" x="105" y="58">i</text>
+  <path class="fin-trait" d="M425,122 H75" marker-end="url(#sw-thyristor-noir)"/><text class="var milieu" x="250" y="142">v</text>
+  <!-- trajets suivis par les flèches de courant -->
+  <path class="chemin" data-chemin="principal" d="M60,70 H440"/>
+  <text class="borne grille" x="338" y="38">G</text>
+  <text class="petit milieu" x="250" y="192">A: anode · K: cathode · G: gate</text>
+  <!-- caractéristique : origine en (250, 325) -->
+  <path class="fin-trait" d="M30,325 H485" marker-end="url(#sw-thyristor-noir)"/><text class="var" x="472" y="313">v</text>
+  <path class="fin-trait" d="M250,425 V207" marker-end="url(#sw-thyristor-noir)"/><text class="var fin" x="238" y="222">i</text>
+  <path class="bloque" d="M45,325 H455"/>
+  <text class="t-bloque milieu" x="150" y="313">off</text>
+  <path class="passant" d="M250,325 V225"/><text class="t-passant" x="262" y="240">on</text>
+  <!-- amorçage commandé -->
+  <g class="fragment" data-fragment-index="1">
+    <path class="transition tirets" d="M418,318 C330,313 272,313 258,262" marker-end="url(#sw-thyristor-or)"/>
+    <text class="t-transition" x="318" y="285">pulse <tspan class="var">i</tspan><tspan class="ind" dy="5">G</tspan></text>
+  </g>
+  <g class="fragment" data-fragment-index="2"><path class="fin-trait" d="M62,315 V335"/><text class="milieu" x="62" y="358">−<tspan class="var">V</tspan><tspan class="ind" dy="5">RRM</tspan></text></g>
+  <g class="fragment" data-fragment-index="2"><path class="fin-trait" d="M440,315 V335"/><text class="milieu" x="440" y="358"><tspan class="var">V</tspan><tspan class="ind" dy="5">DRM</tspan></text></g>
+</svg>
+</div>
+```
+:::
+::: {.column width="50%"}
+::: {.fragment fragment-index=1}
+**Control: turn-on only**
+
+- turn-on: $v>0$ **and** a current pulse $i_G$ on the gate
+- turn-off: spontaneous, when $i$ falls to zero
+:::
+
+::: {.fragment fragment-index=2}
+**Maximum ratings**
+
+```{=html}
+<table class="limites thyristor">
+<thead><tr><th>Quantity</th><th>Symbol</th><th>Definition</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td rowspan="2">Voltage</td><td class="sym"><i>V</i><sub>RRM</sub></td><td>repetitive reverse</td><td>—</td></tr>
+<tr><td class="sym"><i>V</i><sub>DRM</sub></td><td>repetitive forward (off-state)</td><td>—</td></tr>
+<tr><td rowspan="3">Forward current</td><td class="sym"><i>I</i><sub>T(AV)</sub></td><td>average (half-wave, R load)</td><td>1045 A</td></tr>
+<tr><td class="sym"><i>I</i><sub>T(RMS)</sub></td><td>RMS</td><td>1641 A</td></tr>
+<tr><td class="sym"><i>I</i><sub>T</sub></td><td>continuous DC</td><td>1450 A</td></tr>
+<tr><td>Temperature</td><td class="sym"><i>T</i><sub>j</sub></td><td>junction, in operation</td><td>—</td></tr>
+</tbody>
+</table>
+<p class="note-limites">Example: power thyristor, <i>T</i><sub>case</sub> = 60 °C, double-side cooled. Single-side cooled: 675 A, 1060 A and 862 A. Cooling sets the allowed current.</p>
+```
+:::
+:::
+:::
+
+## Switches: the IGBT
+
+::: {.columns}
+::: {.column width="45%"}
+```{=html}
+<div class="composant" data-composant="igbt">
+<svg id="sw-igbt" class="schema" viewBox="0 0 500 430" role="img" aria-label="Symbol and ideal characteristic of the IGBT">
+  <defs>
+    <marker id="sw-igbt-noir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+    <marker id="sw-igbt-or" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E84E0F"/></marker>
+  </defs>
+  <!-- symbole -->
+  <g class="trait">
+    <circle class="plein" cx="60" cy="85" r="5"/><circle class="plein" cx="440" cy="85" r="5"/>
+    <path d="M60,85 H200 L225,50 M275,50 L300,85 H440 M200,50 H300"/><path class="grille" d="M200,38 H300 M250,38 V10"/>
+    <path class="plein" d="M298,82 L283,73 L294,65 z"/>
+  </g>
+  <text class="borne fin" x="46" y="93">C</text><text class="borne" x="454" y="93">E</text>
+  <path class="fin-trait" d="M75,85 H125" marker-end="url(#sw-igbt-noir)"/><text class="var milieu" x="105" y="73">i</text>
+  <path class="fin-trait" d="M425,130 H75" marker-end="url(#sw-igbt-noir)"/><text class="var milieu" x="250" y="150">v</text>
+  <!-- trajets suivis par les flèches de courant -->
+  <path class="chemin" data-chemin="principal" d="M60,85 H200 L225,50 H275 L300,85 H440"/>
+  <text class="borne grille" x="260" y="22">G</text>
+  <text class="petit milieu" x="250" y="192">C: collector · E: emitter · G: gate</text>
+  <!-- caractéristique : origine en (250, 325) -->
+  <path class="fin-trait" d="M30,325 H485" marker-end="url(#sw-igbt-noir)"/><text class="var" x="472" y="313">v</text>
+  <path class="fin-trait" d="M250,425 V207" marker-end="url(#sw-igbt-noir)"/><text class="var fin" x="238" y="222">i</text>
+  <path class="bloque" d="M250,325 H455"/><text class="t-bloque milieu" x="335" y="352">off</text>
+  <path class="passant" d="M250,325 V225"/><text class="t-passant" x="262" y="240">on</text>
+  <!-- amorçage et blocage commandés -->
+  <g class="fragment" data-fragment-index="1">
+    <path class="transition" d="M400,316 C395,272 340,245 264,252" marker-end="url(#sw-igbt-or)"/>
+    <path class="transition" d="M258,275 C305,275 345,290 352,316" marker-end="url(#sw-igbt-or)"/>
+    <text class="t-transition" x="372" y="262">turn-on</text>
+    <text class="t-transition" x="262" y="304">turn-off</text>
+  </g>
+  <g class="fragment" data-fragment-index="2"><path class="fin-trait" d="M440,315 V335"/><text class="milieu" x="440" y="358"><tspan class="var">V</tspan><tspan class="ind" dy="5">CES</tspan></text></g>
+  <g class="fragment" data-fragment-index="3"><path class="bloque" d="M250,325 H239"/><polygon points="254.0,325.0 245.5,327.7 249.6,335.6 241.7,331.5 239.0,340.0 236.3,331.5 228.4,335.6 232.5,327.7 224.0,325.0 232.5,322.3 228.4,314.4 236.3,318.5 239.0,310.0 241.7,318.5 249.6,314.4 245.5,322.3" style="fill:#F7A600;stroke:#D4001A;stroke-width:2.5"/><text class="fin gras" x="226" y="364" style="fill:#D4001A">reverse breakdown</text></g>
+</svg>
+</div>
+```
+:::
+::: {.column width="55%"}
+::: {.fragment fragment-index=1}
+**Control: turn-on and turn-off**
+
+- insulated gate, **voltage**-controlled
+- on: $v_{GE} \approx 15$ V · off: $v_{GE} \leq 0$
+:::
+
+::: {.fragment fragment-index=2}
+**Maximum ratings**
+
+```{=html}
+<table class="limites thyristor">
+<thead><tr><th>Quantity</th><th>Symbol</th><th>Definition</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Voltage</td><td class="sym"><i>V</i><sub>CES</sub></td><td>collector-emitter, off-state</td><td>600 V</td></tr>
+<tr><td rowspan="2">Current</td><td class="sym"><i>I</i><sub>C</sub></td><td>continuous DC</td><td>250 A</td></tr>
+<tr><td class="sym"><i>I</i><sub>C(PK)</sub></td><td>peak</td><td>500 A</td></tr>
+<tr><td rowspan="2">Thermal resistance</td><td class="sym"><i>R</i><sub>th(j-c)</sub></td><td>junction to case (IGBT / diode)</td><td>108 / 203 °C/kW</td></tr>
+<tr><td class="sym"><i>R</i><sub>th(c-h)</sub></td><td>case to heatsink, with grease</td><td>15 °C/kW</td></tr>
+<tr><td>Temperature</td><td class="sym"><i>T</i><sub>j</sub></td><td>junction (IGBT / diode)</td><td>150 / 125 °C</td></tr>
+</tbody>
+</table>
+<p class="note-limites">Example: 600 V / 250 A IGBT module, with its diode. On-state voltage drop: <i>V</i><sub>CE(sat)</sub> ≈ 2.1 V.</p>
+```
+:::
+:::
+:::
+
+::: {.result .fragment fragment-index=3 style="margin-top: 0.1em; font-size: 0.78em;"}
+**If $v_{CE} < 0$**: no conduction, breakdown at **a few tens of volts** → **antiparallel diode**
+:::
+
+::: {.notes}
+Reverse voltage: the collector-side junction (P+ / N−) becomes reverse-biased. It is not designed to block: its withstand voltage is far below V_CES and is usually not given in datasheets. Beyond it, avalanche breakdown, destructive if the energy is not limited.
+
+Difference with the MOSFET (next slide): the MOSFET conducts in reverse, through its channel or its body diode. The IGBT has no body diode.
+
+Animation: moving the « Source » slider below −30 V (order of magnitude) blows up the IGBT. « Replace the IGBT » restores everything. The staging is deliberately exaggerated: in practice the device often ends up short-circuited, sometimes with a ruptured package. Reverse-blocking IGBTs (RB-IGBT) exist, designed to withstand voltage in both directions.
+:::
+
+## Switches: the MOSFET
+
+::: {.columns}
+::: {.column width="50%"}
+```{=html}
+<div class="composant" data-composant="mosfet">
+<svg id="sw-mosfet" class="schema" viewBox="0 0 500 430" role="img" aria-label="Symbol and ideal characteristic of the N-channel MOSFET">
+  <defs>
+    <marker id="sw-mosfet-noir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+    <marker id="sw-mosfet-or" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E84E0F"/></marker>
+  </defs>
+  <!-- symbole -->
+  <g class="trait">
+    <circle class="plein" cx="60" cy="85" r="5"/><circle class="plein" cx="440" cy="85" r="5"/>
+    <path d="M60,85 H211 V55 M289,55 V85 H440 M250,55 V85 H289 M198,55 H224 M237,55 H263 M276,55 H302"/>
+    <path class="grille" d="M198,43 H302 M250,43 V12"/><path class="plein" d="M250,58 L243,72 H257 z"/>
+    <!-- diode parasite -->
+    <path class="parasite" d="M170,85 V124 H330 V85 M236,110 V138"/><path class="plein parasite" d="M264,110 V138 L236,124 z"/>
+  </g>
+  <text class="borne fin" x="46" y="93">D</text><text class="borne" x="454" y="93">S</text>
+  <path class="fin-trait" d="M75,85 H125" marker-end="url(#sw-mosfet-noir)"/><text class="var milieu" x="105" y="73">i</text>
+  <path class="fin-trait" d="M425,150 H75" marker-end="url(#sw-mosfet-noir)"/><text class="var milieu" x="250" y="170">v</text>
+  <!-- trajets suivis par les flèches de courant -->
+  <path class="chemin" data-chemin="principal" d="M60,85 H211 V55 H289 V85 H440"/>
+  <path class="chemin" data-chemin="diode" d="M60,85 H170 V124 H330 V85 H440"/>
+  <text class="borne grille" x="260" y="22">G</text>
+  <text class="petit milieu" x="250" y="192">D: drain · S: source · G: gate</text><text class="t-parasite" x="338" y="128">body diode</text>
+  <!-- caractéristique : origine en (250, 325) -->
+  <path class="fin-trait" d="M30,325 H485" marker-end="url(#sw-mosfet-noir)"/><text class="var" x="472" y="313">v</text>
+  <path class="fin-trait" d="M250,425 V207" marker-end="url(#sw-mosfet-noir)"/><text class="var fin" x="238" y="222">i</text>
+  <path class="bloque" d="M250,325 H455"/><text class="t-bloque milieu" x="335" y="352">off</text>
+  <path class="passant" d="M250,420 V225"/><text class="t-passant" x="262" y="240">on</text>
+  <text class="petit fin" x="236" y="385">channel or</text><text class="petit fin" x="236" y="405">body diode</text>
+  <!-- amorçage et blocage commandés -->
+  <g class="fragment" data-fragment-index="1">
+    <path class="transition" d="M400,316 C395,272 340,245 264,252" marker-end="url(#sw-mosfet-or)"/>
+    <path class="transition" d="M258,275 C305,275 345,290 352,316" marker-end="url(#sw-mosfet-or)"/>
+    <text class="t-transition" x="372" y="262">turn-on</text>
+    <text class="t-transition" x="262" y="304">turn-off</text>
+  </g>
+  <g class="fragment" data-fragment-index="2"><path class="fin-trait" d="M440,315 V335"/><text class="milieu" x="440" y="358"><tspan class="var">V</tspan><tspan class="ind" dy="5">DSS</tspan></text></g>
+</svg>
+</div>
+```
+:::
+::: {.column width="50%"}
+::: {.fragment fragment-index=1}
+**Control: turn-on and turn-off**
+
+- insulated gate, **voltage**-controlled
+- on: $v_{GS} \approx 10$ to $15$ V · off: $v_{GS} = 0$
+- **parasitic** body diode, poor performance: high voltage drop, slow turn-off
+:::
+
+::: {.fragment fragment-index=2}
+**Key ratings**
+
+- [$V_{DSS}$]{.alert}: maximum drain-source voltage
+- [$I_D$]{.alert}: maximum continuous drain current
+- [$R_{DS(on)}$]{.alert}: on-state resistance
+:::
+:::
+:::
+
+## Switches: IGBT with antiparallel diode
+
+::: {.columns}
+::: {.column width="50%"}
+```{=html}
+<div class="composant" data-composant="igbt-diode">
+<svg id="sw-igbt-diode" class="schema" viewBox="0 0 500 430" role="img" aria-label="Symbol and ideal characteristic of the IGBT with antiparallel diode">
+  <defs>
+    <marker id="sw-igbt-diode-noir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+    <marker id="sw-igbt-diode-or" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E84E0F"/></marker>
+  </defs>
+  <!-- symbole -->
+  <g class="trait">
+    <circle class="plein" cx="60" cy="85" r="5"/><circle class="plein" cx="440" cy="85" r="5"/>
+    <path d="M60,85 H200 L225,50 M275,50 L300,85 H440 M200,50 H300"/><path class="grille" d="M200,38 H300 M250,38 V10"/>
+    <path class="plein" d="M298,82 L283,73 L294,65 z"/>
+    <path class="diode-ap" d="M170,85 V124 H330 V85 M236,110 V138"/><path class="plein diode-ap" d="M264,110 V138 L236,124 z"/>
+  </g>
+  <text class="borne fin" x="46" y="93">C</text><text class="borne" x="454" y="93">E</text>
+  <path class="fin-trait" d="M75,85 H125" marker-end="url(#sw-igbt-diode-noir)"/><text class="var milieu" x="105" y="73">i</text>
+  <path class="fin-trait" d="M425,150 H75" marker-end="url(#sw-igbt-diode-noir)"/><text class="var milieu" x="250" y="170">v</text>
+  <!-- trajets suivis par les flèches de courant -->
+  <path class="chemin" data-chemin="principal" d="M60,85 H200 L225,50 H275 L300,85 H440"/>
+  <path class="chemin" data-chemin="diode" d="M60,85 H170 V124 H330 V85 H440"/>
+  <text class="borne grille" x="260" y="22">G</text>
+  <text class="petit milieu" x="250" y="192">C: collector · E: emitter · G: gate</text>
+  <!-- caractéristique : origine en (250, 325) -->
+  <path class="fin-trait" d="M30,325 H485" marker-end="url(#sw-igbt-diode-noir)"/><text class="var" x="472" y="313">v</text>
+  <path class="fin-trait" d="M250,425 V207" marker-end="url(#sw-igbt-diode-noir)"/><text class="var fin" x="238" y="222">i</text>
+  <path class="bloque" d="M250,325 H455"/><text class="t-bloque milieu" x="335" y="352">off</text>
+  <path class="passant-diode" d="M250,325 V420"/><text class="t-diode" x="262" y="405">diode</text>
+  <path class="passant" d="M250,325 V225"/><text class="t-passant" x="262" y="240">IGBT</text>
+  <!-- amorçage et blocage commandés -->
+  <g class="fragment" data-fragment-index="1">
+    <path class="transition" d="M400,316 C395,272 340,245 264,252" marker-end="url(#sw-igbt-diode-or)"/>
+    <path class="transition" d="M258,275 C305,275 345,290 352,316" marker-end="url(#sw-igbt-diode-or)"/>
+    <text class="t-transition" x="372" y="262">turn-on</text>
+    <text class="t-transition" x="262" y="304">turn-off</text>
+  </g>
+  <g class="fragment" data-fragment-index="2"><path class="fin-trait" d="M440,315 V335"/><text class="milieu" x="440" y="358"><tspan class="var">V</tspan><tspan class="ind" dy="5">CES</tspan></text></g>
+</svg>
+</div>
+```
+:::
+::: {.column width="50%"}
+::: {.fragment fragment-index=1}
+**Control**
+
+- $i>0$: the **IGBT** conducts, controlled
+- $i<0$: the **diode** conducts by itself
+:::
+
+::: {.fragment fragment-index=2}
+**Key ratings**
+
+- IGBT: $V_{CES}$, $I_C$, $V_{CE(sat)}$
+- **fast** diode: $I_F$, low $Q_{rr}$
+
+::: {.result}
+$i\gtrless 0$, $v>0$: this is the switch of **voltage source inverters**
+:::
+:::
+:::
+:::
+
+## Switches: summary
+
+```{=html}
+<table class="synthese">
+<thead><tr><th>Device</th><th>Symbol</th><th>Quadrants</th><th>Turn-on</th><th>Turn-off</th></tr></thead>
+<tbody>
+<tr><td>Diode</td><td><svg class="symbole" viewBox="125 5 250 120" aria-hidden="true"><path d="M130,70 H370 M272,42 V98"/><path class="plein" d="M228,42 V98 L272,70 z"/></svg></td><td><i>i</i> &gt; 0, <i>v</i> &lt; 0</td><td class="spontane">spontaneous</td><td class="spontane">spontaneous</td></tr>
+<tr><td>Thyristor</td><td><svg class="symbole" viewBox="125 5 250 120" aria-hidden="true"><path d="M130,70 H370 M272,42 V98"/><path class="plein" d="M228,42 V98 L272,70 z"/><path d="M272,70 L304,30 H330"/></svg></td><td><i>i</i> &gt; 0, <i>v</i> ≷ 0</td><td class="commande">controlled</td><td class="spontane">spontaneous</td></tr>
+<tr><td>IGBT alone</td><td><svg class="symbole" viewBox="125 5 250 110" aria-hidden="true"><path d="M130,85 H200 L225,50 M275,50 L300,85 H370 M200,50 H300 M200,38 H300 M250,38 V10"/><path class="plein" d="M298,82 L283,73 L294,65 z"/></svg></td><td><i>i</i> &gt; 0, <i>v</i> &gt; 0</td><td class="commande">controlled</td><td class="commande">controlled</td></tr>
+<tr><td>MOSFET</td><td><svg class="symbole" viewBox="125 5 250 145" aria-hidden="true"><path d="M130,85 H211 V55 M289,55 V85 H370 M250,55 V85 H289 M198,55 H224 M237,55 H263 M276,55 H302 M198,43 H302 M250,43 V12"/><path class="plein" d="M250,58 L243,72 H257 z"/><path d="M170,85 V124 H330 V85 M236,110 V138"/><path class="plein" d="M264,110 V138 L236,124 z"/></svg></td><td><i>i</i> ≷ 0, <i>v</i> &gt; 0</td><td class="commande">controlled</td><td class="commande">controlled</td></tr>
+<tr><td>IGBT + antiparallel diode</td><td><svg class="symbole" viewBox="125 5 250 145" aria-hidden="true"><path d="M130,85 H200 L225,50 M275,50 L300,85 H370 M200,50 H300 M200,38 H300 M250,38 V10"/><path class="plein" d="M298,82 L283,73 L294,65 z"/><path d="M170,85 V124 H330 V85 M236,110 V138"/><path class="plein" d="M264,110 V138 L236,124 z"/></svg></td><td><i>i</i> ≷ 0, <i>v</i> &gt; 0</td><td class="commande">controlled</td><td class="commande">controlled</td></tr>
+</tbody>
+</table>
+```
+
+::: {.fragment .result}
+The choice of device follows from the **signs of $v$ and $i$** that the switch must handle.
+:::
+
+# I. Inverters {background-color="#B51227"}
+
+DC → AC, adjustable amplitude and frequency
+
+## Applications {.annonce rubrique="Applications"}
+
+## Embedded applications: the electric vehicle
+
+```{=html}
+<div class="vehicule">
+<div class="cote-a-cote">
+<svg id="ve-schema" class="schema" viewBox="0 0 730 215" style="width:65%" role="img" aria-label="Electric vehicle conversion chain: battery, DC-DC converter, three-phase inverter, machine">
+  <path class="fil" d="M145,95 H210 M330,95 H410 M530,95 H620 M562,105 l10,-20 M570,105 l10,-20 M578,105 l10,-20"/><text class="petit milieu" x="370" y="75">DC bus</text>
+  <rect class="bloc source" x="15" y="50" width="130" height="90"/><text class="blanc milieu" x="80" y="90">Battery</text><text class="blanc milieu" x="80" y="117">400 V</text>
+  <rect class="bloc" x="210" y="50" width="120" height="90"/><text class="blanc milieu" x="270" y="102">DC-DC</text>
+  <rect class="bloc" x="410" y="50" width="120" height="90"/><text class="blanc milieu" x="470" y="90">Three-phase</text><text class="blanc milieu" x="470" y="117">inverter</text>
+  <circle class="machine" cx="665" cy="95" r="45"/><text class="gras milieu" x="665" y="92">M</text><text class="milieu" x="665" y="117">3 ~</text>
+  <text class="etat-machine milieu" x="665" y="168"></text>
+  <g class="flux" data-role="traction" data-d="M145,95 H210 M330,95 H410 M530,95 H620" data-pas="32"></g>
+  <text class="etat-energie milieu" x="345" y="190"></text>
+</svg>
+<svg id="ve-voiture" class="schema" viewBox="0 0 420 300" style="width:34%" role="img" aria-label="Electric car: battery in the floor, inverter and machine at the front">
+  <path class="sol" d="M5,202 H415"/>
+  <path class="carrosserie" d="M16,160 C14,130 34,116 72,110 C100,84 130,55 200,53 C262,52 290,72 326,106 C372,110 400,122 404,146 L404,166 C404,172 400,175 394,175 H26 C20,175 16,170 16,160 z"/>
+  <path class="vitre" d="M100,108 C122,84 148,68 192,66 V108 z M204,66 C252,66 276,80 304,108 H204 z"/>
+  <path class="phare" d="M385,128 h14 l3,14 h-14 z"/>
+  <rect class="pack" x="132" y="146" width="150" height="20" rx="4"/>
+  <path class="fil" d="M282,154 H292 L318,130"/><circle class="moteur" cx="325" cy="124" r="13"/>
+  <g class="roue" data-sens="1"><circle class="pneu" cx="92" cy="170" r="27"/><path class="rayons" d="M92,154 V186 M76,170 H108"/></g>
+  <g class="roue" data-sens="1"><circle class="pneu" cx="325" cy="170" r="27"/><path class="rayons" d="M325,154 V186 M309,170 H341"/></g>
+  <g class="flux" data-role="traction" data-d="M140,156 H286 L318,130" data-pas="36" data-taille="0.8"></g>
+  <path class="fin-trait" d="M207,166 V224 M325,111 V36"/>
+  <text class="milieu" x="207" y="246">battery (floor)</text><text class="milieu" x="315" y="28">inverter + machine</text>
+</svg>
+</div>
+</div>
+```
+
+- **400 V** battery (or even 800 V), DC-DC converter, **three-phase inverter** → **synchronous** (common) or **induction** (rare) traction machine
+- **Reversible** converters: when braking, the machine recharges the battery
+
+## Stationary applications: photovoltaics
+
+```{=html}
+<svg id="pv" class="schema" viewBox="0 0 1140 290" role="img" aria-label="Photovoltaic panel, MPPT DC-DC converter, DC bus, inverter, grid">
+  <defs>
+    <marker id="pv-noir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+    <marker id="pv-or" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E84E0F"/></marker>
+  </defs>
+  <!-- 0. soleil et panneau -->
+  <circle class="soleil" cx="60" cy="50" r="26"/><path class="rayon" d="M94,50 L106,50 M84,74 L93,83 M60,84 L60,96 M36,74 L27,83 M26,50 L14,50 M36,26 L27,17 M60,16 L60,4 M84,26 L93,17"/>
+  <path class="fin-trait" d="M150,215 V250 M110,250 H190"/>
+  <path class="panneau" d="M60,215 L130,95 H270 L200,215 z"/><path class="cellules" d="M95,215 L165,95 M130,215 L200,95 M165,215 L235,95 M83,175 H223 M107,135 H247"/>
+  <text class="milieu" x="150" y="278">panels (DC)</text>
+  <!-- 1. hacheur MPPT -->
+  <g class="fragment" data-fragment-index="1">
+    <path class="fil" d="M235,155 H350"/>
+    <rect class="bloc" x="350" y="110" width="160" height="90"/><text class="blanc milieu" x="430" y="150">DC-DC</text><text class="blanc milieu" x="430" y="177">MPPT</text>
+    <path class="transition tirets" d="M300,145 V50 H430 V106" marker-end="url(#pv-or)"/><text class="t-transition" x="318" y="38">measure <tspan class="var">v</tspan> and <tspan class="var">i</tspan> → maximize <tspan class="var">P</tspan></text>
+    <g class="flux" data-d="M235,155 H350" data-vitesse="60" data-pas="36"></g>
+  </g>
+  <!-- 2. bus continu, onduleur, réseau -->
+  <g class="fragment" data-fragment-index="2">
+    <path class="fil" d="M510,155 H660 M585,155 V196 M565,196 H605 M565,208 H605 M585,208 V240 M570,240 H600"/><text class="petit milieu" x="585" y="265">DC bus</text>
+    <rect class="bloc" x="660" y="110" width="160" height="90"/><text class="blanc milieu" x="740" y="150">Inverter</text><text class="blanc milieu" x="740" y="177">DC → AC</text>
+    <path class="fil" d="M820,155 H940 C980,155 1000,100 1012,92"/>
+    <path class="fil" d="M1020,250 L1048,50 L1076,250 M1012,92 H1084 M1020,130 H1076 M1042,92 L1060,130 M1054,92 L1036,130 M1036,130 L1068,190 M1060,130 L1028,190 M1028,190 L1076,250 M1068,190 L1020,250"/>
+    <text class="milieu" x="1048" y="278">grid (AC)</text>
+    <g class="flux" data-d="M510,155 H660" data-vitesse="60" data-pas="36"></g>
+    <g class="flux" data-d="M820,155 H940 C980,155 1000,100 1012,92" data-vitesse="60" data-pas="36" data-couleur="#B51227"></g>
+  </g>
+  <!-- 3. asservissement côté réseau -->
+  <g class="fragment" data-fragment-index="3">
+    <circle class="point-mesure" cx="890" cy="155" r="5"/><circle class="point-mesure" cx="630" cy="155" r="5"/><path class="transition tirets" d="M630,160 V228 H740"/>
+    <path class="transition tirets" d="M890,160 V228 H740 V205" marker-end="url(#pv-or)"/>
+    <text class="t-transition milieu" x="815" y="250">measure grid <tspan class="var">v</tspan> and <tspan class="var">i</tspan></text><text class="t-transition milieu" x="815" y="274">→ controls <tspan class="var">Q</tspan> and the DC bus voltage</text>
+  </g>
+</svg>
+```
+
+- Panel: **direct** current, power varies with sunlight
+- **MPPT** DC-DC converter (*Maximum Power Point Tracking*): keeps the panel at its maximum power point
+- Inverter: injects a **sinusoidal** current synchronized with the grid; it **controls $Q$ and the DC bus voltage**
+
+## Stationary applications: HVDC links
+
+```{=html}
+<svg id="hvdc" class="schema" viewBox="0 0 1140 225" style="max-height:225px" role="img" aria-label="HVDC link: grid, transformer, thyristor bridge, DC cables, thyristor bridge, transformer, grid">
+  <defs><g id="hvdc-th"><path d="M-9,8 H9 L0,-8 z" fill="#B51227"/><path d="M-10,-8 H10 M3,-8 L13,-17" stroke="#B51227" stroke-width="2.2" fill="none"/></g></defs>
+  <path class="mer" d="M400,40 q20,-12 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 V185 H400 z"/>
+  <!-- réseau 1, transformateur, redresseur -->
+  <g>
+    <path class="fil" d="M76,112 H112 M180,112 H230"/><circle class="machine" cx="48" cy="112" r="28"/><path class="fil" d="M32,112 q8,-16 16,0 t16,0"/>
+    <circle class="transfo" cx="134" cy="112" r="22"/><circle class="transfo" cx="158" cy="112" r="22"/>
+    <text class="milieu" x="48" y="165">grid 1</text>
+    <rect class="bloc clair" x="230" y="45" width="150" height="135"/>
+    <path class="fin-trait" d="M265,57 H380 M265,168 H380 M265,57 V168 M305,57 V168 M345,57 V168"/><use href="#hvdc-th" transform="translate(265,80) "/><use href="#hvdc-th" transform="translate(265,145) "/><use href="#hvdc-th" transform="translate(305,80) "/><use href="#hvdc-th" transform="translate(305,145) "/><use href="#hvdc-th" transform="translate(345,80) "/><use href="#hvdc-th" transform="translate(345,145) "/>
+    <text class="milieu" x="305" y="30">rectifier</text><text class="petit milieu" x="305" y="205">thyristor bridge</text>
+  </g>
+  <!-- câbles continus -->
+  <path class="fil" d="M380,57 H760 M380,168 H760"/><text class="milieu" x="560" y="105">DC cables</text><text class="petit milieu" x="560" y="130">IFA 2000: ±270 kV</text>
+  <!-- onduleur assisté, transformateur, réseau 2 -->
+  <g>
+    <rect class="bloc clair" x="760" y="45" width="150" height="135"/>
+    <path class="fin-trait" d="M760,57 H875 M760,168 H875 M795,57 V168 M835,57 V168 M875,57 V168"/><use href="#hvdc-th" transform="translate(795,80) rotate(180)"/><use href="#hvdc-th" transform="translate(795,145) rotate(180)"/><use href="#hvdc-th" transform="translate(835,80) rotate(180)"/><use href="#hvdc-th" transform="translate(835,145) rotate(180)"/><use href="#hvdc-th" transform="translate(875,80) rotate(180)"/><use href="#hvdc-th" transform="translate(875,145) rotate(180)"/>
+    <text class="milieu" x="835" y="30">line-commutated inverter</text><text class="petit milieu" x="835" y="205">thyristor bridge</text>
+    <path class="fil" d="M910,112 H960 M1028,112 H1064"/><circle class="transfo" cx="982" cy="112" r="22"/><circle class="transfo" cx="1006" cy="112" r="22"/>
+    <circle class="machine" cx="1092" cy="112" r="28"/><path class="fil" d="M1076,112 q8,-16 16,0 t16,0"/><text class="milieu" x="1092" y="165">grid 2</text>
+  </g>
+  <g class="flux" data-d="M380,57 H760" data-vitesse="60" data-pas="42"></g><g class="flux" data-d="M760,168 H380" data-vitesse="60" data-pas="42"></g>
+</svg>
+```
+
+::: {.columns}
+::: {.column width="46%"}
+```{=html}
+<!-- allures : coût AC de y = 225 à 40, coût DC de y = 158 à 82 ; croisement en x = 318 -->
+<svg id="hvdc-cout" class="schema" viewBox="0 0 520 290" style="max-height:310px" role="img" aria-label="Cost of a link versus distance: DC becomes cheaper beyond a break-even distance">
+  <defs>
+    <marker id="hvdc-cout-noir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+    <marker id="hvdc-cout-or" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E84E0F"/></marker>
+  </defs>
+  <path class="zone" d="M318,20 H480 V250 H318 z"/>
+  <path class="fin-trait" d="M60,250 V12" marker-end="url(#hvdc-cout-noir)"/><path class="fin-trait" d="M60,250 H495" marker-end="url(#hvdc-cout-noir)"/>
+  <text x="70" y="22">cost</text><text class="fin" x="495" y="275">distance</text>
+  <path class="courbe-ac" d="M60,225 L480,40"/><path class="courbe-dc" d="M60,158 L480,82"/>
+  <text class="t-ac fin" x="425" y="45">AC</text><text class="t-dc" x="455" y="110">DC</text>
+  <path class="fin-trait tirets" d="M318,111 V250"/><text class="petit milieu" x="300" y="272">break-even distance</text>
+  <text class="petit" x="72" y="118">converter stations</text><path class="fin-trait" d="M78,126 L64,152"/>
+  <text class="petit milieu" x="399" y="225">DC cheaper</text>
+</svg>
+```
+:::
+::: {.column width="54%"}
+::: {.small}
+- More expensive stations, but **lower cost per km**: DC wins beyond ≈ 600 to 800 km for overhead lines, **≈ 50 to 100 km for cables**
+- No capacitive current in the cable, **asynchronous** grids
+- **IFA 2000** (France–England): 2 GW, 70 km including 45 km undersea, thyristors
+- **INELFE** (France–Spain): 2 × 1 GW, ±320 kV, 64.5 km underground, IGBT → [$Q$ adjustable independently of $P$]{.alert}
+:::
+:::
+:::
+
+::: {.sources}
+Sources: IFA 2000, [RTE](https://www.rte-france.com/projets/nos-projets/ifa-1) and [GE Vernova](https://www.gevernova.com/electrification/sites/default/files/case_studies_pdfs/case-study-ifa-2000-france-uk-hvdc-transmission-link.pdf) · INELFE, [REE](https://www.ree.es/sites/default/files/downloadable/spain_france_electrical_interconnection_eng.pdf) and [Siemens, T&D World 2015](https://www.tdworld.com/projects-progress/siemens-puts-converter-stations-hvdc-link-between-france-and-spain-operation) · break-even distances, [Alassi et al., 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6628792)
+:::
+
+::: {.notes}
+The chart shows the trend, not actual costs. Orders of magnitude of break-even distances: Alassi et al., *HVDC transmission technology review, market trends and future outlook*, Renewable and Sustainable Energy Reviews, 2019.
+
+IFA 2000: https://www.rte-france.com/projets/nos-projets/ifa-1
+
+With thyristor bridges, the DC current always keeps the same direction: to reverse the power flow, the voltage is reversed.
+:::
+
+## Single-phase inverter {.annonce rubrique="Single-phase inverter"}
+
+## Single-phase full-bridge inverter
+
+::: {.columns}
+::: {.column width="38%"}
+**Conduction rules**
+
+- voltage source $E$: never [short-circuit]{.alert} it
+- load, current source: never [open]{.alert} it
+
+::: {.fragment .result}
+In each leg, **one switch on, and only one**:
+$$K_1 = \overline{K_4}, \qquad K_2 = \overline{K_3}$$
+:::
+:::
+::: {.column width="62%"}
+```{=html}
+<div class="pont-h">
+<svg id="pont-h" class="schema" viewBox="0 0 660 430" role="img" aria-label="Interactive H bridge: click the switches to turn them on or off">
+  <defs>
+    <marker id="pont-h-noir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+    <marker id="pont-h-or" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E84E0F"/></marker>
+  </defs>
+  <!-- source E, rails -->
+  <path class="fil" d="M70,400 V40 H530 M70,400 H530"/><circle class="machine" cx="70" cy="220" r="32"/><path class="fil" d="M70,188 V252"/>
+  <path class="fin-trait" d="M24,275 V165" marker-end="url(#pont-h-noir)"/><text class="var fin" x="16" y="226">E</text>
+  <!-- bras -->
+  <path class="fil" d="M230,40 V75 M230,185 V255 M230,365 V400 M530,40 V75 M530,185 V255 M530,365 V400"/>
+  <circle class="noeud" cx="230" cy="220" r="5"/><circle class="noeud" cx="530" cy="220" r="5"/><text class="borne fin" x="218" y="228">A</text><text class="borne" x="544" y="228">B</text>
+  <!-- charge -->
+  <path class="fil" d="M230,220 H325 M435,220 H530"/><rect class="bloc clair" x="325" y="193" width="110" height="54"/><text class="milieu" x="380" y="227">load</text>
+  <path class="fin-trait" d="M455,172 H305" marker-end="url(#pont-h-noir)"/><text x="372" y="160"><tspan class="var">v</tspan><tspan class="ind" dy="5">s</tspan></text>
+  <path class="fin-trait" d="M245,238 H300" marker-end="url(#pont-h-noir)"/><text class="var" x="268" y="262">i</text>
+  <g class="couche-flux"></g>
+  <g class="interrupteur ferme" data-k="1" transform="translate(230,130)"><rect class="zone-clic" x="-72" y="-46" width="112" height="92"/><path class="fil" d="M0,-55 V-28 M0,28 V55"/><circle class="contact" cy="-28" r="5"/><circle class="contact" cy="28" r="5"/><path class="levier" d="M0,28 V-28"/><text class="gras" x="-60" y="8"><tspan class="var">K</tspan><tspan class="ind" dy="5">1</tspan></text></g>
+  <g class="interrupteur" data-k="4" transform="translate(230,310)"><rect class="zone-clic" x="-72" y="-46" width="112" height="92"/><path class="fil" d="M0,-55 V-28 M0,28 V55"/><circle class="contact" cy="-28" r="5"/><circle class="contact" cy="28" r="5"/><path class="levier" d="M0,28 V-28"/><text class="gras" x="-60" y="8"><tspan class="var">K</tspan><tspan class="ind" dy="5">4</tspan></text></g>
+  <g class="interrupteur" data-k="3" transform="translate(530,130)"><rect class="zone-clic" x="-48" y="-46" width="96" height="92"/><path class="fil" d="M0,-55 V-28 M0,28 V55"/><circle class="contact" cy="-28" r="5"/><circle class="contact" cy="28" r="5"/><path class="levier" d="M0,28 V-28"/><text class="gras" x="32" y="8"><tspan class="var">K</tspan><tspan class="ind" dy="5">3</tspan></text></g>
+  <g class="interrupteur ferme" data-k="2" transform="translate(530,310)"><rect class="zone-clic" x="-48" y="-46" width="96" height="92"/><path class="fil" d="M0,-55 V-28 M0,28 V55"/><circle class="contact" cy="-28" r="5"/><circle class="contact" cy="28" r="5"/><path class="levier" d="M0,28 V-28"/><text class="gras" x="32" y="8"><tspan class="var">K</tspan><tspan class="ind" dy="5">2</tspan></text></g>
+  <g class="message"><rect x="246" y="290" width="268" height="72" rx="6"/><text class="m1 milieu" x="380" y="320"></text><text class="m2 milieu" x="380" y="347"></text></g>
+</svg>
+</div>
+```
+
+::: {.fragment .etats}
+**3 possible states**: $v_s\in\{+E,\,-E,\,0\}$
+:::
+:::
+:::
+
+## Full-wave control
+
+```{=html}
+<div class="chronogramme" data-prevent-swipe></div>
+```
+
+::: {.columns .questions}
+::: {.column width="50%"}
+**Which switches?**
+
+::: {.fragment}
+In general: **IGBT + antiparallel diode** ($i\gtrless 0$, $v>0$)
+:::
+:::
+::: {.column width="50%"}
+**Which control?**
+
+::: {.fragment}
+$\beta = 0$ or $\beta\neq0$: the **harmonics** are not the same → computed below for $\beta=0$
+:::
+:::
+:::
+
+::: {.notes}
+Angle origin: zero crossing of the fundamental of $v_s$. Switching signals shifted by $\pm\beta/2$. The harmonic calculation for $\beta\neq0$ is deliberately not detailed. The current or the K2/K3 line can also be dragged directly on the timing diagram.
+
+Questions to ask: for which values of $\varphi$ and $\beta$ does the current in a switch change sign while it is on? With $\beta=0$ and $\varphi=0$, it does not change sign.
+:::
+
+## Real R-L load
+
+```{=html}
+<div class="onde-rl" data-mode="charge" data-prevent-swipe></div>
+```
+
+::: {.remarques}
+- **Freewheeling phase** ($D_1D_2$ or $D_3D_4$): $v_s$ changes sign, but $L$ imposes **continuity of $i$**. Transistors conduct in one direction only: the current flows through the diodes and the energy stored in $L$ returns to the source
+- **Without diodes**: $i$ cut abruptly → large $L\,\dfrac{\mathrm{d}i}{\mathrm{d}t}$ → destructive **overvoltage**. [Antiparallel diodes are essential]{.alert}
+- When $i$ crosses zero, the transistors, already gated on, take over **spontaneously**
+:::
+
+## Total Harmonic Distortion (THD)
+
+- In French: *Taux de Distorsion Harmonique*
+
+$$\mathrm{THD}(s) = \frac{\sqrt{\sum_{n\geq2} S_n^2}}{S_1}
+\qquad\xrightarrow{\text{Parseval}}\qquad
+S_{\mathrm{eff}}^2 = \left(1 + \mathrm{THD}^2\right) S_1^2$$
+
+. . .
+
+- Joule losses: $P_J = R\,I_{\mathrm{eff}}^2 = R\,(1+\mathrm{THD}_i^2)\,I_1^2$
+- Active power on a sinusoidal source: $P = V I_1\cos\varphi_1$ → **only the fundamental is useful**
+
+. . .
+
+::: {.result}
+We want the current THD to be **as low as possible**: filtering, and above all inverter **control**.
+:::
+
+## RMS value
+
+::: {.columns .calcul}
+::: {.column width="54%"}
+**Definition** (signal $s$ of period $T$)
+
+$$S_{\mathrm{eff}} = \sqrt{\frac1T\int_0^T s^2(t)\,\mathrm{d}t}$$
+
+::: {.fragment fragment-index=1}
+**Square wave $\pm E$**
+
+$$V_{\mathrm{eff}}^2 = \frac1T\left[\int_0^{T/2}\! E^2\,\mathrm{d}t + \int_{T/2}^{T}\!(-E)^2\,\mathrm{d}t\right]$$
+:::
+
+::: {.fragment fragment-index=2}
+$$V_{\mathrm{eff}}^2 = \frac1T\left[E^2\,\frac T2 + E^2\,\frac T2\right] = E^2
+\;\Rightarrow\; \boxed{V_{\mathrm{eff}} = E}$$
+:::
+:::
+::: {.column width="46%"}
+```{=html}
+<svg id="veff" class="schema" viewBox="0 0 520 290" style="max-height:300px" role="img" aria-label="Square wave plus or minus E and its square, constant and equal to E squared">
+  <defs><marker id="veff-noir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker></defs>
+  <path class="fin-trait" d="M60,85 H500" marker-end="url(#veff-noir)"/><path class="fin-trait" d="M60,160 V8" marker-end="url(#veff-noir)"/>
+  <path class="onde-v" d="M60,85 V35 H240 V135 H420 V85"/><text class="fin" x="50" y="41">+E</text><text class="fin" x="50" y="141">−E</text><text x="72" y="22"><tspan class="var">v</tspan><tspan class="ind" dy="5">s</tspan></text>
+  <text x="246" y="78"><tspan class="var">T</tspan>/2</text><text class="var" x="428" y="78">T</text><text class="var" x="492" y="108">t</text>
+  <g class="fragment" data-fragment-index="1">
+    <path class="aire-v" d="M60,260 V205 H420 V260 z"/><path class="fin-trait" d="M60,260 H500" marker-end="url(#veff-noir)"/><path class="fin-trait" d="M60,270 V178" marker-end="url(#veff-noir)"/>
+    <path class="onde-i" d="M60,205 H420"/><text class="fin" x="50" y="211">E²</text><text x="72" y="192"><tspan class="var">v</tspan><tspan class="ind" dy="5">s</tspan><tspan dy="-5">²</tspan></text><text class="milieu" x="240" y="240">area = E² × <tspan class="var">T</tspan></text>
+  </g>
+</svg>
+```
+:::
+:::
+
+::: {.fragment .result .calcul fragment-index=3}
+**Link with the THD** (Parseval)
+
+$$S_{\mathrm{eff}}^2 = S_1^2 + \sum_{n\ge2} S_n^2
+\quad\Rightarrow\quad
+\mathrm{THD} = \sqrt{\frac{S_{\mathrm{eff}}^2}{S_1^2}-1}$$
+
+The **fundamental** $V_1$ remains to be computed.
+:::
+
+## Fourier series decomposition
+
+::: {.columns .calcul}
+::: {.column width="36%"}
+**Zero-mean signal**
+
+$$s(t) = \sum_{n\ge1}\big(a_n\cos n\omega t + b_n\sin n\omega t\big)$$
+
+$$a_n = \frac2T\int_0^T\! s(t)\cos(n\omega t)\,\mathrm{d}t$$
+
+$$b_n = \frac2T\int_0^T\! s(t)\sin(n\omega t)\,\mathrm{d}t$$
+
+**RMS value of harmonic $n$**
+
+$$S_n = \sqrt{\frac{a_n^2+b_n^2}{2}}$$
+
+($n=1$: fundamental)
+:::
+::: {.column .col-astuces width="64%"}
+**Tricks for computing Fourier coefficients**
+
+```{=html}
+<div class="commandes-anim superpose" data-prevent-swipe>Overlay:
+<button class="bouton-anim choisi" data-h="">none</button><button class="bouton-anim" data-h="s1">sin ωt</button><button class="bouton-anim" data-h="c1">cos ωt</button><button class="bouton-anim" data-h="s2">sin 2ωt</button><button class="bouton-anim" data-h="c2">cos 2ωt</button></div>
+```
+
+::: {.tableau-astuces}
+::: {.entete}
+:::: {.cellule}
+Symmetry
+::::
+:::: {.cellule}
+Shape
+::::
+:::: {.cellule}
+Coefficients
+::::
+:::
+::: {.fragment .ligne fragment-index=1}
+::: {.cellule}
+**Odd**<br>$s(-t)=-s(t)$
+:::
+::: {.cellule}
+```{=html}
+<svg class="schema" data-x0="145" viewBox="0 0 300 116" role="img" aria-label="Odd function, symmetric about the origin"><path class="aire-v" d="M145.0,58.0 L146.6,55.9 L148.1,53.8 L149.7,51.7 L151.2,49.6 L152.8,47.6 L154.4,45.6 L155.9,43.6 L157.5,41.7 L159.1,39.8 L160.6,38.1 L162.2,36.4 L163.8,34.7 L165.3,33.2 L166.9,31.7 L168.4,30.4 L170.0,29.1 L171.6,27.9 L173.1,26.9 L174.7,25.9 L176.2,25.0 L177.8,24.3 L179.4,23.7 L180.9,23.1 L182.5,22.7 L184.1,22.4 L185.6,22.2 L187.2,22.1 L188.8,22.1 L190.3,22.3 L191.9,22.5 L193.4,22.8 L195.0,23.2 L196.6,23.7 L198.1,24.3 L199.7,24.9 L201.2,25.7 L202.8,26.5 L204.4,27.3 L205.9,28.2 L207.5,29.2 L209.1,30.2 L210.6,31.3 L212.2,32.3 L213.8,33.4 L215.3,34.6 L216.9,35.7 L218.4,36.9 L220.0,38.0 L221.6,39.2 L223.1,40.3 L224.7,41.4 L226.2,42.5 L227.8,43.6 L229.4,44.7 L230.9,45.7 L232.5,46.7 L234.1,47.6 L235.6,48.5 L237.2,49.4 L238.8,50.2 L240.3,51.0 L241.9,51.7 L243.4,52.4 L245.0,53.1 L246.6,53.6 L248.1,54.2 L249.7,54.7 L251.2,55.1 L252.8,55.5 L254.4,55.9 L255.9,56.2 L257.5,56.5 L259.1,56.8 L260.6,57.0 L262.2,57.2 L263.8,57.4 L265.3,57.6 L266.9,57.7 L268.4,57.9 L270.0,58.0 L270.0,58 L145.0,58 z"/><path class="fin-trait" d="M10,58 H290"/><path class="fin-trait" d="M145.0,8 V108"/><path class="symetrie" d="M110.0,92.6 L180.0,23.4"/><circle cx="110.0" cy="92.6" r="5" fill="#E84E0F"/><circle cx="180.0" cy="23.4" r="5" fill="#E84E0F"/><path class="onde-v" d="M20.0,58.0 L23.1,58.3 L26.3,58.6 L29.4,59.0 L32.5,59.5 L35.6,60.1 L38.8,60.9 L41.9,61.8 L45.0,62.9 L48.1,64.3 L51.2,65.8 L54.4,67.5 L57.5,69.3 L60.6,71.3 L63.8,73.5 L66.9,75.7 L70.0,78.0 L73.1,80.3 L76.2,82.6 L79.4,84.7 L82.5,86.8 L85.6,88.7 L88.8,90.3 L91.9,91.7 L95.0,92.8 L98.1,93.5 L101.2,93.9 L104.4,93.8 L107.5,93.3 L110.6,92.3 L113.8,91.0 L116.9,89.1 L120.0,86.9 L123.1,84.3 L126.2,81.3 L129.4,77.9 L132.5,74.3 L135.6,70.4 L138.8,66.4 L141.9,62.2 L145.0,58.0 L148.1,53.8 L151.2,49.6 L154.4,45.6 L157.5,41.7 L160.6,38.1 L163.8,34.7 L166.9,31.7 L170.0,29.1 L173.1,26.9 L176.2,25.0 L179.4,23.7 L182.5,22.7 L185.6,22.2 L188.8,22.1 L191.9,22.5 L195.0,23.2 L198.1,24.3 L201.2,25.7 L204.4,27.3 L207.5,29.2 L210.6,31.3 L213.8,33.4 L216.9,35.7 L220.0,38.0 L223.1,40.3 L226.2,42.5 L229.4,44.7 L232.5,46.7 L235.6,48.5 L238.8,50.2 L241.9,51.7 L245.0,53.1 L248.1,54.2 L251.2,55.1 L254.4,55.9 L257.5,56.5 L260.6,57.0 L263.8,57.4 L266.9,57.7 L270.0,58.0"/><path class="fin-trait" d="M20.0,54 V62"/><text class="petit milieu" x="26.0" y="82">−<tspan class="var">T</tspan>/2</text><path class="fin-trait" d="M270.0,54 V62"/><text class="petit milieu" x="268.0" y="82"><tspan class="var">T</tspan>/2</text></svg>
+```
+:::
+::: {.cellule}
+$a_n=0$<br>$b_n=\dfrac4T\displaystyle\int_0^{T/2}\! s\,\sin(n\omega t)\,\mathrm{d}t$
+
+[]{.produit}
+:::
+:::
+::: {.fragment .ligne fragment-index=2}
+::: {.cellule}
+**Even**<br>$s(-t)=s(t)$
+:::
+::: {.cellule}
+```{=html}
+<svg class="schema" data-x0="145" viewBox="0 0 300 116" role="img" aria-label="Even function, symmetric about the vertical axis"><path class="aire-v" d="M145.0,20.2 L146.6,20.3 L148.1,20.4 L149.7,20.7 L151.2,21.1 L152.8,21.5 L154.4,22.1 L155.9,22.8 L157.5,23.6 L159.1,24.5 L160.6,25.4 L162.2,26.5 L163.8,27.6 L165.3,28.8 L166.9,30.1 L168.4,31.4 L170.0,32.8 L171.6,34.3 L173.1,35.8 L174.7,37.3 L176.2,38.9 L177.8,40.5 L179.4,42.2 L180.9,43.8 L182.5,45.5 L184.1,47.1 L185.6,48.8 L187.2,50.5 L188.8,52.1 L190.3,53.7 L191.9,55.3 L193.4,56.9 L195.0,58.4 L196.6,59.9 L198.1,61.3 L199.7,62.7 L201.2,64.0 L202.8,65.3 L204.4,66.5 L205.9,67.7 L207.5,68.8 L209.1,69.8 L210.6,70.8 L212.2,71.7 L213.8,72.5 L215.3,73.2 L216.9,73.9 L218.4,74.5 L220.0,75.1 L221.6,75.6 L223.1,76.0 L224.7,76.3 L226.2,76.6 L227.8,76.8 L229.4,77.0 L230.9,77.1 L232.5,77.2 L234.1,77.2 L235.6,77.2 L237.2,77.2 L238.8,77.1 L240.3,77.0 L241.9,76.8 L243.4,76.7 L245.0,76.5 L246.6,76.3 L248.1,76.1 L249.7,75.9 L251.2,75.7 L252.8,75.5 L254.4,75.3 L255.9,75.1 L257.5,74.9 L259.1,74.8 L260.6,74.6 L262.2,74.5 L263.8,74.4 L265.3,74.3 L266.9,74.2 L268.4,74.2 L270.0,74.2 L270.0,58 L145.0,58 z"/><path class="fin-trait" d="M10,58 H290"/><path class="fin-trait" d="M145.0,8 V108"/><path class="symetrie" d="M120.0,32.8 H170.0"/><circle cx="120.0" cy="32.8" r="5" fill="#E84E0F"/><circle cx="170.0" cy="32.8" r="5" fill="#E84E0F"/><path class="onde-v" d="M20.0,74.2 L23.1,74.2 L26.3,74.4 L29.4,74.6 L32.5,74.9 L35.6,75.3 L38.8,75.7 L41.9,76.1 L45.0,76.5 L48.1,76.8 L51.2,77.1 L54.4,77.2 L57.5,77.2 L60.6,77.0 L63.8,76.6 L66.9,76.0 L70.0,75.1 L73.1,73.9 L76.2,72.5 L79.4,70.8 L82.5,68.8 L85.6,66.5 L88.8,64.0 L91.9,61.3 L95.0,58.4 L98.1,55.3 L101.2,52.1 L104.4,48.8 L107.5,45.5 L110.6,42.2 L113.8,38.9 L116.9,35.8 L120.0,32.8 L123.1,30.1 L126.2,27.6 L129.4,25.4 L132.5,23.6 L135.6,22.1 L138.8,21.1 L141.9,20.4 L145.0,20.2 L148.1,20.4 L151.2,21.1 L154.4,22.1 L157.5,23.6 L160.6,25.4 L163.8,27.6 L166.9,30.1 L170.0,32.8 L173.1,35.8 L176.2,38.9 L179.4,42.2 L182.5,45.5 L185.6,48.8 L188.8,52.1 L191.9,55.3 L195.0,58.4 L198.1,61.3 L201.2,64.0 L204.4,66.5 L207.5,68.8 L210.6,70.8 L213.8,72.5 L216.9,73.9 L220.0,75.1 L223.1,76.0 L226.2,76.6 L229.4,77.0 L232.5,77.2 L235.6,77.2 L238.8,77.1 L241.9,76.8 L245.0,76.5 L248.1,76.1 L251.2,75.7 L254.4,75.3 L257.5,74.9 L260.6,74.6 L263.8,74.4 L266.9,74.2 L270.0,74.2"/><path class="fin-trait" d="M20.0,54 V62"/><text class="petit milieu" x="26.0" y="46">−<tspan class="var">T</tspan>/2</text><path class="fin-trait" d="M270.0,54 V62"/><text class="petit milieu" x="268.0" y="46"><tspan class="var">T</tspan>/2</text></svg>
+```
+:::
+::: {.cellule}
+$b_n=0$<br>$a_n=\dfrac4T\displaystyle\int_0^{T/2}\! s\,\cos(n\omega t)\,\mathrm{d}t$
+
+[]{.produit}
+:::
+:::
+::: {.fragment .ligne fragment-index=3}
+::: {.cellule}
+**Half-wave symmetry**<br>$s(t+\frac T2)=-s(t)$
+:::
+::: {.cellule}
+```{=html}
+<svg class="schema" data-x0="20" viewBox="0 0 300 116" role="img" aria-label="Half-wave symmetry: opposite after half a period"><path class="aire-v" d="M20.0,47.9 L21.6,46.8 L23.1,45.8 L24.7,44.9 L26.2,44.2 L27.8,43.6 L29.4,43.2 L30.9,42.9 L32.5,42.6 L34.1,42.5 L35.6,42.4 L37.2,42.5 L38.8,42.5 L40.3,42.7 L41.9,42.8 L43.4,43.0 L45.0,43.1 L46.6,43.3 L48.1,43.4 L49.7,43.5 L51.2,43.5 L52.8,43.4 L54.4,43.3 L55.9,43.1 L57.5,42.8 L59.1,42.4 L60.6,42.0 L62.2,41.4 L63.8,40.7 L65.3,39.9 L66.9,39.0 L68.4,38.1 L70.0,37.1 L71.6,36.0 L73.1,34.8 L74.7,33.6 L76.2,32.4 L77.8,31.1 L79.4,29.8 L80.9,28.6 L82.5,27.4 L84.1,26.2 L85.6,25.1 L87.2,24.1 L88.8,23.2 L90.3,22.4 L91.9,21.7 L93.4,21.1 L95.0,20.7 L96.6,20.5 L98.1,20.4 L99.7,20.5 L101.2,20.8 L102.8,21.2 L104.4,21.9 L105.9,22.7 L107.5,23.7 L109.1,24.8 L110.6,26.1 L112.2,27.6 L113.8,29.2 L115.3,31.0 L116.9,32.9 L118.4,34.8 L120.0,36.9 L121.6,39.0 L123.1,41.2 L124.7,43.4 L126.2,45.7 L127.8,47.9 L129.4,50.1 L130.9,52.3 L132.5,54.5 L134.1,56.5 L135.6,58.5 L137.2,60.4 L138.8,62.2 L140.3,63.9 L141.9,65.4 L143.4,66.8 L145.0,68.1 L145.0,58 L20.0,58 z"/><path class="fin-trait" d="M10,58 H290"/><path class="fin-trait" d="M20.0,8 V108"/><path class="onde-v" d="M20.0,47.9 L23.1,45.8 L26.2,44.2 L29.4,43.2 L32.5,42.6 L35.6,42.4 L38.8,42.5 L41.9,42.8 L45.0,43.1 L48.1,43.4 L51.2,43.5 L54.4,43.3 L57.5,42.8 L60.6,42.0 L63.8,40.7 L66.9,39.0 L70.0,37.1 L73.1,34.8 L76.2,32.4 L79.4,29.8 L82.5,27.4 L85.6,25.1 L88.8,23.2 L91.9,21.7 L95.0,20.7 L98.1,20.4 L101.2,20.8 L104.4,21.9 L107.5,23.7 L110.6,26.1 L113.8,29.2 L116.9,32.9 L120.0,36.9 L123.1,41.2 L126.2,45.7 L129.4,50.1 L132.5,54.5 L135.6,58.5 L138.8,62.2 L141.9,65.4 L145.0,68.1 L148.1,70.2 L151.2,71.8 L154.4,72.8 L157.5,73.4 L160.6,73.6 L163.8,73.5 L166.9,73.2 L170.0,72.9 L173.1,72.6 L176.2,72.5 L179.4,72.7 L182.5,73.2 L185.6,74.0 L188.8,75.3 L191.9,77.0 L195.0,78.9 L198.1,81.2 L201.2,83.6 L204.4,86.2 L207.5,88.6 L210.6,90.9 L213.8,92.8 L216.9,94.3 L220.0,95.3 L223.1,95.6 L226.2,95.2 L229.4,94.1 L232.5,92.3 L235.6,89.9 L238.8,86.8 L241.9,83.1 L245.0,79.1 L248.1,74.8 L251.2,70.3 L254.4,65.9 L257.5,61.5 L260.6,57.5 L263.8,53.8 L266.9,50.6 L270.0,47.9"/><path class="fin-trait" d="M145.0,54 V62"/><text class="petit milieu" x="159.0" y="48"><tspan class="var">T</tspan>/2</text><path class="fin-trait" d="M270.0,54 V62"/><text class="petit milieu" x="274.0" y="82"><tspan class="var">T</tspan></text><path class="symetrie glisse" d="M20,58 H95.0 V20.7 M145,58 H220.0 V95.3"/><circle cx="95.0" cy="20.7" r="5" fill="#E84E0F"/><circle cx="220.0" cy="95.3" r="5" fill="#E84E0F"/><text class="t-i milieu" style="font-size:15px" x="57" y="77">t</text><text class="t-i milieu" style="font-size:15px" x="196" y="50">t</text></svg>
+```
+:::
+::: {.cellule}
+$a_n=b_n=0$ for **even** $n$
+
+[]{.produit}
+:::
+:::
+::: {.fragment .ligne fragment-index=4}
+::: {.cellule}
+**Odd and symmetric about $\frac T4$**
+:::
+::: {.cellule}
+```{=html}
+<svg class="schema" data-x0="20" viewBox="0 0 300 116" role="img" aria-label="Function symmetric about the quarter period"><path class="aire-v" d="M20.0,58.0 L20.8,56.8 L21.6,55.7 L22.3,54.5 L23.1,53.4 L23.9,52.2 L24.7,51.1 L25.5,49.9 L26.2,48.8 L27.0,47.7 L27.8,46.6 L28.6,45.6 L29.4,44.5 L30.2,43.5 L30.9,42.5 L31.7,41.5 L32.5,40.5 L33.3,39.6 L34.1,38.6 L34.8,37.7 L35.6,36.9 L36.4,36.0 L37.2,35.2 L38.0,34.5 L38.8,33.7 L39.5,33.0 L40.3,32.3 L41.1,31.7 L41.9,31.1 L42.7,30.5 L43.4,29.9 L44.2,29.4 L45.0,28.9 L45.8,28.5 L46.6,28.1 L47.3,27.7 L48.1,27.3 L48.9,27.0 L49.7,26.7 L50.5,26.4 L51.2,26.2 L52.0,26.0 L52.8,25.8 L53.6,25.6 L54.4,25.5 L55.2,25.4 L55.9,25.3 L56.7,25.2 L57.5,25.2 L58.3,25.2 L59.1,25.2 L59.8,25.2 L60.6,25.2 L61.4,25.2 L62.2,25.3 L63.0,25.4 L63.8,25.4 L64.5,25.5 L65.3,25.6 L66.1,25.7 L66.9,25.8 L67.7,25.9 L68.4,26.1 L69.2,26.2 L70.0,26.3 L70.8,26.4 L71.6,26.5 L72.3,26.6 L73.1,26.7 L73.9,26.8 L74.7,26.9 L75.5,27.0 L76.2,27.1 L77.0,27.2 L77.8,27.2 L78.6,27.3 L79.4,27.3 L80.2,27.4 L80.9,27.4 L81.7,27.4 L82.5,27.4 L82.5,58 L20.0,58 z"/><path class="fin-trait" d="M10,58 H290"/><path class="fin-trait" d="M20.0,8 V108"/><path class="symetrie axe" d="M82.5,8 V108"/><path class="symetrie" d="M45.0,28.9 H120.0"/><circle cx="45.0" cy="28.9" r="5" fill="#E84E0F"/><circle cx="120.0" cy="28.9" r="5" fill="#E84E0F"/><path class="onde-v" d="M20.0,58.0 L23.1,53.4 L26.2,48.8 L29.4,44.5 L32.5,40.5 L35.6,36.9 L38.8,33.7 L41.9,31.1 L45.0,28.9 L48.1,27.3 L51.2,26.2 L54.4,25.5 L57.5,25.2 L60.6,25.2 L63.8,25.4 L66.9,25.8 L70.0,26.3 L73.1,26.7 L76.2,27.1 L79.4,27.3 L82.5,27.4 L85.6,27.3 L88.8,27.1 L91.9,26.7 L95.0,26.3 L98.1,25.8 L101.2,25.4 L104.4,25.2 L107.5,25.2 L110.6,25.5 L113.8,26.2 L116.9,27.3 L120.0,28.9 L123.1,31.1 L126.2,33.7 L129.4,36.9 L132.5,40.5 L135.6,44.5 L138.8,48.8 L141.9,53.4 L145.0,58.0 L148.1,62.6 L151.2,67.2 L154.4,71.5 L157.5,75.5 L160.6,79.1 L163.8,82.3 L166.9,84.9 L170.0,87.1 L173.1,88.7 L176.2,89.8 L179.4,90.5 L182.5,90.8 L185.6,90.8 L188.8,90.6 L191.9,90.2 L195.0,89.7 L198.1,89.3 L201.2,88.9 L204.4,88.7 L207.5,88.6 L210.6,88.7 L213.8,88.9 L216.9,89.3 L220.0,89.7 L223.1,90.2 L226.2,90.6 L229.4,90.8 L232.5,90.8 L235.6,90.5 L238.8,89.8 L241.9,88.7 L245.0,87.1 L248.1,84.9 L251.2,82.3 L254.4,79.1 L257.5,75.5 L260.6,71.5 L263.8,67.2 L266.9,62.6 L270.0,58.0"/><path class="fin-trait" d="M82.5,54 V62"/><text class="petit milieu" x="100.5" y="82"><tspan class="var">T</tspan>/4</text><path class="fin-trait" d="M270.0,54 V62"/><text class="petit milieu" x="274.0" y="82"><tspan class="var">T</tspan></text></svg>
+```
+:::
+::: {.cellule}
+$a_n=0$; $b_n=0$ for **even** $n$<br>odd $n$: $b_n=\dfrac8T\displaystyle\int_0^{T/4}\! s\,\sin(n\omega t)\,\mathrm{d}t$
+
+[]{.produit}
+:::
+:::
+:::
+
+```{=html}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".superpose").forEach((barre) => {
+    const diapo = barre.closest("section");
+    const NS = "http://www.w3.org/2000/svg", L = 250, Y = 58;
+    const noms = { s1: "sin ωt", c1: "cos ωt", s2: "sin 2ωt", c2: "cos 2ωt" };
+    const lignes = [...diapo.querySelectorAll(".tableau-astuces .ligne")];
+    const appliquer = (h) => {
+      barre.querySelectorAll("button").forEach((b) => b.classList.toggle("choisi", b.dataset.h === h));
+      lignes.forEach((ligne) => {
+        const svg = ligne.querySelector("svg.schema"), sortie = ligne.querySelector(".produit");
+        svg.querySelectorAll(".sup").forEach((e) => e.remove());
+        const aire = svg.querySelector(".aire-v"); if (aire) aire.style.display = h ? "none" : "";
+        if (!h) { sortie.innerHTML = ""; return; }
+        const x0 = +svg.dataset.x0, n = +h[1], f = h[0] === "s" ? Math.sin : Math.cos;
+        const harm = (x) => f(2 * Math.PI * n * (x - x0) / L);
+        const pts = svg.querySelector(".onde-v").getAttribute("d").match(/-?[\d.]+,-?[\d.]+/g).map((c) => c.split(",").map(Number));
+        let sp = 0, ss = 0, hh = 0, pos = `M${pts[0][0]},${Y}`, neg = pos;
+        pts.forEach(([x, y]) => { const v = Y - y, p = v * harm(x); sp += p; ss += v * v; hh += harm(x) ** 2;
+          pos += ` L${x},${Y - Math.max(p, 0) * 0.9}`; neg += ` L${x},${Y - Math.min(p, 0) * 0.9}`; });
+        const fin = ` L${pts[pts.length - 1][0]},${Y} z`;
+        const trace = (cls, d) => { const e = document.createElementNS(NS, "path"); e.setAttribute("class", "sup " + cls); e.setAttribute("d", d); svg.insertBefore(e, svg.querySelector(".onde-v")); };
+        trace("prod-pos", pos + fin); trace("prod-neg", neg + fin);
+        let d = ""; for (let x = 20; x <= 270; x += 2.5) d += (d ? " L" : "M") + `${x},${(Y - 34 * harm(x)).toFixed(1)}`;
+        trace("harmonique", d);
+        const r = sp / Math.sqrt(ss * hh);
+        sortie.innerHTML = Math.abs(r) < 0.02
+          ? `∫ s·${noms[h]} = 0 : <b>orthogonal</b>`
+          : `∫ s·${noms[h]} ≠ 0`;
+        sortie.classList.toggle("nul", Math.abs(r) < 0.02);
+      });
+    };
+    barre.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { appliquer(b.dataset.h); b.blur(); } });
+  });
+});
+</script>
+```
+:::
+:::
+
+::: {.notes}
+Shaded areas: interval over which it is enough to integrate. Last case: the even-order $b_n$ are zero, because odd and symmetric about $T/4$ implies half-wave symmetry.
+:::
+
+## Fourier series of the square wave
+
+::: {.columns .calcul}
+::: {.column width="42%"}
+```{=html}
+<svg id="fourier-creneau" class="schema" viewBox="-40 0 520 270" role="img" aria-label="Square wave plus or minus E and its fundamental of amplitude 4E over pi">
+  <defs><marker id="fc-noir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker></defs>
+  <g class="fragment" data-fragment-index="1"><path class="symetrie" d="M-30,215 H60" /><path class="symetrie" d="M105,55 L15,215"/><circle cx="105" cy="55" r="5" fill="#E84E0F"/><circle cx="15" cy="215" r="5" fill="#E84E0F"/><circle cx="60" cy="135" r="4" fill="#E84E0F"/></g><g class="fragment" data-fragment-index="2"><path class="aire-v" d="M60,135 V55 H150 V135 z"/><path class="symetrie axe" d="M150,15 V255"/><path class="symetrie" d="M110,55 H190"/><circle cx="110" cy="55" r="5" fill="#E84E0F"/><circle cx="190" cy="55" r="5" fill="#E84E0F"/></g>
+  <path class="fin-trait" d="M60,135 H465" marker-end="url(#fc-noir)"/><path class="fin-trait" d="M60,258 V10" marker-end="url(#fc-noir)"/>
+  <path class="onde-f" d="M60.0,135.0 L63.6,128.6 L67.2,122.2 L70.8,115.9 L74.4,109.7 L78.0,103.5 L81.6,97.5 L85.2,91.6 L88.8,85.9 L92.4,80.4 L96.0,75.1 L99.6,70.1 L103.2,65.3 L106.8,60.7 L110.4,56.5 L114.0,52.6 L117.6,49.0 L121.2,45.7 L124.8,42.8 L128.4,40.3 L132.0,38.1 L135.6,36.3 L139.2,34.9 L142.8,33.9 L146.4,33.3 L150.0,33.1 L153.6,33.3 L157.2,33.9 L160.8,34.9 L164.4,36.3 L168.0,38.1 L171.6,40.3 L175.2,42.8 L178.8,45.7 L182.4,49.0 L186.0,52.6 L189.6,56.5 L193.2,60.7 L196.8,65.3 L200.4,70.1 L204.0,75.1 L207.6,80.4 L211.2,85.9 L214.8,91.6 L218.4,97.5 L222.0,103.5 L225.6,109.7 L229.2,115.9 L232.8,122.2 L236.4,128.6 L240.0,135.0 L243.6,141.4 L247.2,147.8 L250.8,154.1 L254.4,160.3 L258.0,166.5 L261.6,172.5 L265.2,178.4 L268.8,184.1 L272.4,189.6 L276.0,194.9 L279.6,199.9 L283.2,204.7 L286.8,209.3 L290.4,213.5 L294.0,217.4 L297.6,221.0 L301.2,224.3 L304.8,227.2 L308.4,229.7 L312.0,231.9 L315.6,233.7 L319.2,235.1 L322.8,236.1 L326.4,236.7 L330.0,236.9 L333.6,236.7 L337.2,236.1 L340.8,235.1 L344.4,233.7 L348.0,231.9 L351.6,229.7 L355.2,227.2 L358.8,224.3 L362.4,221.0 L366.0,217.4 L369.6,213.5 L373.2,209.3 L376.8,204.7 L380.4,199.9 L384.0,194.9 L387.6,189.6 L391.2,184.1 L394.8,178.4 L398.4,172.5 L402.0,166.5 L405.6,160.3 L409.2,154.1 L412.8,147.8 L416.4,141.4 L420.0,135.0"/>
+  <path class="onde-v" d="M60,135 V55 H240 V215 H420 V135"/>
+  <text class="fin" x="50" y="61">+E</text><text class="fin" x="50" y="242">−E</text><text x="246" y="75"><tspan class="var">v</tspan><tspan class="ind" dy="5">s</tspan></text><text x="186" y="34" style="font-size:16px">fundamental</text>
+  <text class="milieu" x="172" y="156"><tspan class="var">T</tspan>/4</text><text x="246" y="128"><tspan class="var">T</tspan>/2</text><text class="var" x="426" y="128">T</text><text class="var" x="458" y="158">t</text>
+</svg>
+```
+
+::: {.fragment fragment-index=1}
+- $v_s$ **odd** → $a_n = 0$
+:::
+
+::: {.fragment fragment-index=2}
+- **Symmetric** about $T/4$ → $b_n = 0$ for even $n$, and it is enough to integrate over $[0, T/4]$, where $v_s = E$
+:::
+:::
+::: {.column width="58%"}
+::: {.fragment fragment-index=3}
+**Fundamental**
+
+::: {.fragment .fade-out .remplace fragment-index=4}
+$$b_1 = \;\dots$$
+:::
+:::
+
+::: {.fragment .revele fragment-index=4}
+$$\begin{aligned}
+b_1 &= \frac8T\int_0^{T/4}\! E\sin(\omega t)\,\mathrm{d}t
+= \frac{8E}{T}\left[\frac{-\cos\omega t}{\omega}\right]_0^{T/4}\\
+&= \frac{8E}{2\pi}\Big(1-\cos\frac\pi2\Big) = \frac{4E}{\pi}
+\end{aligned}$$
+:::
+
+::: {.fragment fragment-index=5}
+**Harmonics** (odd $n$)
+
+::: {.fragment .fade-out .remplace fragment-index=6}
+$$b_n = \;\dots$$
+:::
+:::
+
+::: {.fragment .revele fragment-index=6}
+$$b_n = \frac{8E}{2\pi n}\Big(1-\underbrace{\cos\frac{n\pi}{2}}_{=\,0}\Big) = \frac{4E}{n\pi}$$
+:::
+
+::: {.fragment .result fragment-index=7}
+**THD calculation**
+
+::: {.fragment fragment-index=8}
+$V_{\mathrm{eff}} = E\;$ and $\;V_1 = \dfrac{b_1}{\sqrt2} = \dfrac{4E}{\pi\sqrt2}$, hence
+
+::: {.fragment .fade-out .remplace fragment-index=9}
+$$\mathrm{THD} = \;\dots$$
+:::
+
+::: {.fragment .revele fragment-index=9}
+$$\mathrm{THD} = \sqrt{\frac{E^2}{V_1^2}-1} = \sqrt{\frac{\pi^2}{8}-1}\approx 48\,\%$$
+:::
+:::
+:::
+:::
+:::
+
+## Full-wave: summary
+
+```{=html}
+<div class="onde-rl" data-mode="recap" data-prevent-swipe></div>
+```
+
+::: {.columns .questions .recap}
+::: {.column width="46%"}
+**Voltage**
+
+$V_{\mathrm{eff}} = E$, $\;\hat V_n = \dfrac{4E}{n\pi}$ (odd $n$)
+
+Decreases as $1/n$
+:::
+::: {.column width="54%"}
+**Current**
+
+$\hat I_n = \dfrac{\hat V_n}{\sqrt{R^2+(nL\omega)^2}}$
+
+The R-L load **filters**: decreases asymptotically as $1/n^2$
+:::
+:::
+
+## Pulse width modulation {.annonce rubrique="Pulse width modulation"}
+
+## Reducing the current THD: PWM
+
+```{=html}
+<div class="spectre-mli" data-prevent-swipe>
+<svg class="schema" viewBox="0 0 1040 250" role="img" aria-label="Voltage and current spectra, full-wave and PWM, with the R-L load gain, on a linear or decibel scale">
+  <defs><marker id="spm-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker></defs>
+  <g class="c-po"></g>
+  <g class="fragment" data-fragment-index="2"><g class="c-mli"></g></g>
+</svg>
+</div>
+```
+
+::: {.remarques}
+- In full-wave, harmonics 3, 5, 7 of $v_s$ are close to the fundamental: the R-L load **filters them poorly**
+- Increase $L$? Heavier, more expensive, and the fundamental of the current decreases too
+
+::: {.fragment fragment-index=2}
+- **Pulse Width Modulation** (PWM, in French *MLI*): switch at $f_p \gg f$ → harmonics are **pushed around $f_p$** and its multiples, where the load filters them well
+- As a bonus, the **amplitude** of the fundamental becomes adjustable. The price: more **switching losses**
+:::
+:::
+
+## Carrier-based PWM
+
+::: {.columns .remarques .grand}
+::: {.column width="50%"}
+- **Modulating wave** $m\cos\omega t$, frequency $f_m$: the image of the desired voltage
+- **Carrier** $p$, frequency $f_p \gg f_m$
+:::
+::: {.column width="50%"}
+```{=html}
+<svg class="schema" viewBox="0 0 600 130" role="img" aria-label="Block diagram: the modulating wave and the carrier enter a comparator, whose output drives K1 and K2, and its complement K3 and K4">
+  <defs><marker id="mli-bloc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker></defs>
+  <path class="modulante" d="M8,36 q14,-34 28,0 t28,0"/><text class="t-m" x="74" y="28">modulating</text>
+  <path class="porteuse" style="stroke-width:2" d="M8,98 l4.7,-13 l9.3,26 l9.3,-26 l9.3,26 l9.3,-26 l9.3,26 l4.7,-13"/><text x="74" y="122" style="fill:#6b6b6b">carrier</text>
+  <path class="fin-trait" d="M72,36 H198" marker-end="url(#mli-bloc)"/><path class="fin-trait" d="M72,98 H198" marker-end="url(#mli-bloc)"/>
+  <path class="bloc" d="M200,8 V126 L300,67 z"/><text class="blanc" x="208" y="43" style="font-size:24px">+</text><text class="blanc" x="208" y="104" style="font-size:24px">−</text><text class="blanc milieu" x="248" y="74">&gt;</text>
+  <path class="fin-trait" d="M300,67 H340 M340,36 V98 M340,36 H478" /><path class="fin-trait" d="M470,36 H478" marker-end="url(#mli-bloc)"/><circle cx="340" cy="67" r="4" fill="#2b2b2b"/>
+  <path class="fin-trait" d="M340,98 H378" marker-end="url(#mli-bloc)"/><rect class="bloc clair" x="380" y="78" width="52" height="40"/><text class="milieu" x="406" y="105">not</text><path class="fin-trait" d="M432,98 H478" marker-end="url(#mli-bloc)"/>
+  <text x="486" y="42"><tspan class="var">K</tspan><tspan class="ind" dy="5">1</tspan><tspan dy="-5">, </tspan><tspan class="var">K</tspan><tspan class="ind" dy="5">2</tspan><tspan dy="-5"> (+E)</tspan></text><text x="486" y="104"><tspan class="var">K</tspan><tspan class="ind" dy="5">3</tspan><tspan dy="-5">, </tspan><tspan class="var">K</tspan><tspan class="ind" dy="5">4</tspan><tspan dy="-5"> (−E)</tspan></text>
+</svg>
+```
+:::
+:::
+
+::: {.fragment .bloc-mli fragment-index=1}
+```{=html}
+<div class="onde-mli" data-prevent-swipe></div>
+```
+:::
+
+::: {.remarques .grand .fragment .bloc-mli fragment-index=2}
+- **Voltage** THD is very poor… but that does not matter: [the **current** THD is what counts!]{.alert}
+- Joule losses: $P_J = R\,I_{\mathrm{eff}}^2 = R\,(1+\mathrm{THD}_i^2)\,I_1^2$, and $\mathrm{THD}_i$ decreases as $f_p$ increases
+:::
+
+::: {.notes}
+Bipolar PWM: both legs switch together, as in full-wave. Driving the two legs with opposite modulating waves (unipolar PWM), $v_s$ also takes the value 0 and harmonics are pushed around $2f_p$.
+
+The button allows a direct comparison with full-wave, for the same load. Point out: for a low $f_p/f$ ratio, PWM does worse than full-wave.
+:::
+
+## Average model of the PWM inverter {#modele-moyen}
+
+::: {.modele}
+::: {.incremental}
+- **Exact model**: every switching event is followed. Cumbersome to handle and slow to simulate
+- **Average model**: averaged over one carrier period. Enough for **control**
+:::
+
+::: {.fragment .espace-modele}
+Over one period $T_p$: inverter = **DC-DC converter** (see previous lecture), $v_s=+E$ during $\alpha T_p$, $-E$ otherwise
+
+$$\langle v_s\rangle_{T_p} = \alpha E - (1-\alpha)E = (2\alpha-1)E$$
+:::
+
+::: {.fragment .espace-modele}
+Modulating wave $m\cos\omega t$, triangular carrier of amplitude 1: $\alpha = \dfrac{1+m\cos\omega t}{2}$, hence
+
+$$\langle v_s\rangle_{T_p} = mE\cos\omega t \qquad (0\le m\le1)$$
+:::
+
+::: {.fragment .result .espace-modele}
+On the scale of $T$, the PWM inverter is a **sinusoidal voltage source** with adjustable amplitude, frequency and phase. Harmonics are pushed around $f_p$ **and its multiples**.
+:::
+
+::: {.fragment .ouverture}
+**Going further:** if $m>1$ (**overmodulation**), switching events disappear, the fundamental is no longer proportional to $m$ and low-order harmonics reappear. In practice, a **dead time** separates the switching of the two switches of a leg: see [the appendix](#annexe-bandes-mortes).
+:::
+:::
+
+## Half bridge and three-phase inverter {.annonce rubrique="Half bridge and three-phase inverter"}
+
+## Variant: the half bridge
+
+```{=html}
+<div class="demi-pont" data-prevent-swipe></div>
+```
+
+::: {.remarques .espace-dp .incremental}
+- **A single leg** ($K_1 = \overline{K_4}$), two $E/2$ sources with **midpoint M**: half the switches, but half the voltage ($\hat V_1 = \frac{2E}{\pi}$)
+- M is not necessarily connected to ground: it is our **potential reference** for calculations
+- Only **2 states** left: [$v_s\in\{+E/2,\,-E/2\}$]{.alert}. $v_s=0$ would require **opening the load**, often **inductive** (current source): forbidden
+:::
+
+::: {.notes}
+In practice, the midpoint is often obtained with two capacitors in series on the DC bus, which play the role of the two $E/2$ sources.
+:::
+
+## Three-phase full-wave inverter - leg voltage
+
+::: {.remarques}
+- **Three half bridges** on the midpoint source M: leg A ($K_1, K_4$), B ($K_2, K_5$), C ($K_3, K_6$)
+:::
+
+```{=html}
+<div class="onduleur-tri" data-mode="bras" data-prevent-swipe></div>
+```
+
+::: {.remarques .espace-dp .serre}
+- Balanced star-connected load, neutral N **not connected** to M: **three sinusoidal current sources**
+
+::: {.fragment}
+- Timing: $K_1$ on when $i_A>0$, $K_4$ when $i_A<0$
+:::
+
+::: {.fragment}
+- Hence $v_{AM}=\pm\frac E2$. $v_{BM}$, $v_{CM}$: same square wave, **shifted by $\frac{2\pi}3$** and $\frac{4\pi}3$
+:::
+:::
+
+## Three-phase inverter: line-to-line voltages
+
+```{=html}
+<div class="onduleur-tri" data-mode="composees" data-prevent-swipe></div>
+```
+
+::: {.remarques .espace-dp}
+- $u_{AB} = v_{AM}-v_{BM} \in \{-E,\,0,\,+E\}$: the line-to-line voltage has **three levels**, with zero steps of width $\pi/3$
+
+::: {.fragment}
+- Difference with the **single-phase half bridge**, which only has **2 states** ($\pm E/2$): between two legs, the state **$u_{AB}=0$** is back, as with the H bridge
+:::
+:::
+
+## Fundamental of the line-to-line voltage {#fondamental-u}
+
+::: {.columns .calcul}
+::: {.column width="42%"}
+```{=html}
+<svg id="fourier-compose" class="schema" viewBox="-40 0 520 270" role="img" aria-label="Three-level line-to-line voltage, origin at the centre of the positive step, and its fundamental of amplitude 2 root 3 E over pi">
+  <defs><marker id="fu-noir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker></defs>
+  <g class="fragment" data-fragment-index="1"><path class="symetrie" d="M60,55 H0 V135"/><path class="symetrie" d="M100,55 H20"/><circle cx="100" cy="55" r="5" fill="#E84E0F"/><circle cx="20" cy="55" r="5" fill="#E84E0F"/></g><g class="fragment" data-fragment-index="2"><path class="aire-v" d="M60,135 V55 H120 V135 z"/><path class="symetrie axe" d="M150,15 V255"/><path class="symetrie" d="M90,55 L270,215"/><circle cx="90" cy="55" r="5" fill="#E84E0F"/><circle cx="270" cy="215" r="5" fill="#E84E0F"/></g>
+  <path class="fin-trait" d="M-30,135 H465" marker-end="url(#fu-noir)"/><path class="fin-trait" d="M60,258 V10" marker-end="url(#fu-noir)"/>
+  <path class="onde-f" d="M60.0,46.8 L63.0,46.9 L66.0,47.3 L69.0,47.9 L72.0,48.7 L75.0,49.8 L78.0,51.1 L81.0,52.7 L84.0,54.4 L87.0,56.4 L90.0,58.6 L93.0,61.0 L96.0,63.6 L99.0,66.5 L102.0,69.5 L105.0,72.6 L108.0,76.0 L111.0,79.5 L114.0,83.2 L117.0,87.0 L120.0,90.9 L123.0,95.0 L126.0,99.1 L129.0,103.4 L132.0,107.7 L135.0,112.2 L138.0,116.7 L141.0,121.2 L144.0,125.8 L147.0,130.4 L150.0,135.0 L153.0,139.6 L156.0,144.2 L159.0,148.8 L162.0,153.3 L165.0,157.8 L168.0,162.3 L171.0,166.6 L174.0,170.9 L177.0,175.0 L180.0,179.1 L183.0,183.0 L186.0,186.8 L189.0,190.5 L192.0,194.0 L195.0,197.4 L198.0,200.5 L201.0,203.5 L204.0,206.4 L207.0,209.0 L210.0,211.4 L213.0,213.6 L216.0,215.6 L219.0,217.3 L222.0,218.9 L225.0,220.2 L228.0,221.3 L231.0,222.1 L234.0,222.7 L237.0,223.1 L240.0,223.2 L243.0,223.1 L246.0,222.7 L249.0,222.1 L252.0,221.3 L255.0,220.2 L258.0,218.9 L261.0,217.3 L264.0,215.6 L267.0,213.6 L270.0,211.4 L273.0,209.0 L276.0,206.4 L279.0,203.5 L282.0,200.5 L285.0,197.4 L288.0,194.0 L291.0,190.5 L294.0,186.8 L297.0,183.0 L300.0,179.1 L303.0,175.0 L306.0,170.9 L309.0,166.6 L312.0,162.3 L315.0,157.8 L318.0,153.3 L321.0,148.8 L324.0,144.2 L327.0,139.6 L330.0,135.0 L333.0,130.4 L336.0,125.8 L339.0,121.2 L342.0,116.7 L345.0,112.2 L348.0,107.7 L351.0,103.4 L354.0,99.1 L357.0,95.0 L360.0,90.9 L363.0,87.0 L366.0,83.2 L369.0,79.5 L372.0,76.0 L375.0,72.6 L378.0,69.5 L381.0,66.5 L384.0,63.6 L387.0,61.0 L390.0,58.6 L393.0,56.4 L396.0,54.4 L399.0,52.7 L402.0,51.1 L405.0,49.8 L408.0,48.7 L411.0,47.9 L414.0,47.3 L417.0,46.9 L420.0,46.8"/>
+  <path class="onde-v" d="M60,55 H120 V135 H180 V215 H300 V135 H360 V55 H420"/>
+  <text x="66" y="44">+E</text><text class="fin" x="50" y="242">−E</text><text x="306" y="235"><tspan class="var">u</tspan><tspan class="ind" dy="5">AB</tspan></text><text x="186" y="40" style="font-size:16px">fundamental</text>
+  <text class="milieu" x="120" y="156"><tspan class="var">T</tspan>/6</text><text class="milieu" x="166" y="122"><tspan class="var">T</tspan>/4</text><text x="246" y="128"><tspan class="var">T</tspan>/2</text><text class="var" x="426" y="128">T</text><text class="var" x="458" y="158">t</text>
+</svg>
+```
+
+::: {.fragment fragment-index=1}
+- **Change of origin** to the centre of the step (a simple shift: same amplitudes)
+- With this origin, $u_{AB}$ is **even** → $b_n = 0$
+:::
+
+::: {.fragment fragment-index=2}
+- **Half-wave symmetry** (shift by $T/2$): $u(t+\frac T2) = -u(t)$ → $a_n = 0$ for even $n$, and it is enough to integrate over $[0, T/4]$, where $u = E$ up to $T/6$, then $0$
+:::
+:::
+::: {.column width="58%"}
+::: {.fragment fragment-index=3}
+**Fundamental**
+
+::: {.fragment .fade-out .remplace fragment-index=4}
+$$a_1 = \;\dots$$
+:::
+:::
+
+::: {.fragment .revele fragment-index=4}
+$$\begin{aligned}
+a_1 &= \frac8T\int_0^{T/6}\! E\cos(\omega t)\,\mathrm{d}t
+= \frac{8E}{T}\left[\frac{\sin\omega t}{\omega}\right]_0^{T/6}\\
+&= \frac{8E}{2\pi}\,\sin\frac\pi3 = \frac{2\sqrt3\,E}{\pi} \approx 1.10\,E
+\end{aligned}$$
+:::
+
+::: {.fragment fragment-index=5}
+**Harmonics** (odd $n$)
+
+::: {.fragment .fade-out .remplace fragment-index=6}
+$$a_n = \;\dots$$
+:::
+:::
+
+::: {.fragment .revele fragment-index=6}
+$$a_n = \frac{4E}{n\pi}\,\sin\frac{n\pi}{3} \quad\text{: zero for } n \text{ multiple of } 3$$
+:::
+
+::: {.fragment .result fragment-index=7}
+**THD calculation**
+
+$U_{\mathrm{eff}} = E\sqrt{2/3}$ ($\pm E$ during $2T/3$), $\;U_1 = a_1/\sqrt2 = \sqrt6\,E/\pi$, hence
+
+$$\mathrm{THD} = \sqrt{\frac{U_{\mathrm{eff}}^2}{U_1^2}-1} = \sqrt{\frac{\pi^2}{9}-1}\approx 31\,\%$$
+:::
+
+::: {.fragment fragment-index=8}
+What matters: the THD of $v_{AN}$, which sets the **line current**
+:::
+:::
+:::
+
+## Three-phase inverter: neutral voltage
+
+:::: {.columns .modele}
+::: {.column width="52%"}
+- Potential reference: **M**. The neutral N is connected to nothing: its potential **floats**
+- How to find $v_{NM}$?
+:::
+::: {.column width="48%"}
+```{=html}
+<div class="onduleur-tri" data-mode="schema"></div>
+```
+:::
+::::
+
+::: {.modele}
+::: {.fragment}
+- **Three loop equations**: $v_{NM} = v_{NA}+v_{AM}$, $\;v_{NM} = v_{NB}+v_{BM}$, $\;v_{NM} = v_{NC}+v_{CM}$
+:::
+
+::: {.fragment}
+- **Adding** the three equations: $3\,v_{NM} = \left(v_{NA}+v_{NB}+v_{NC}\right) + \left(v_{AM}+v_{BM}+v_{CM}\right)$
+:::
+
+::: {.fragment}
+- **Balanced load** and **balanced leg voltages**: $v_{NA}+v_{NB}+v_{NC} = 0$
+:::
+
+::: {.fragment .result}
+$$v_{NM} = \frac{v_{AM}+v_{BM}+v_{CM}}{3}$$
+:::
+:::
+
+## Three-phase inverter: shape of the neutral voltage
+
+::: {.remarques}
+- $v_{NM} = \dfrac{v_{AM}+v_{BM}+v_{CM}}{3}$, with M as potential reference
+:::
+
+```{=html}
+<div class="onduleur-tri" data-mode="neutre" data-prevent-swipe></div>
+```
+
+::: {.remarques .espace-dp}
+- There are always two legs on one side and one on the other: $v_{NM} = \pm\dfrac E6$. It is **not constant**: it is a square wave of frequency **$3f$**
+- It only contains harmonics of **order multiple of 3**, common to all three legs
+:::
+
+## Three-phase inverter: phase voltage
+
+```{=html}
+<div class="onduleur-tri" data-mode="simples" data-prevent-swipe></div>
+```
+
+::: {.remarques .espace-dp}
+- $v_{AN} = v_{AM}-v_{NM}$: **4 levels** ($\pm\dfrac E3$, $\pm\dfrac{2E}3$, six steps per period), versus 3 for the line-to-line voltage
+- Harmonics of order multiple of 3 have disappeared: they have been **absorbed by the neutral** ($v_{NM}$)
+- Fundamental $\hat V_1 = \dfrac{2E}{\pi}$ (as $v_{AM}$), THD $\approx 31\,\%$ (versus 48 % for the square wave): [calculation](#fondamental-v)
+:::
+
+## Fundamental and THD of the phase voltage {#fondamental-v}
+
+::: {.columns .calcul}
+::: {.column width="42%"}
+```{=html}
+<svg id="fourier-simple" class="schema" viewBox="-40 0 520 270" role="img" aria-label="Four-level phase voltage, origin at the centre of the 2E/3 step, and its fundamental of amplitude 2E over pi">
+  <defs><marker id="fv-noir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker></defs>
+  <g class="fragment" data-fragment-index="1"><path class="symetrie" d="M60,55 H0 V135"/><path class="symetrie" d="M75,55 H45"/><circle cx="75" cy="55" r="5" fill="#E84E0F"/><circle cx="45" cy="55" r="5" fill="#E84E0F"/></g><g class="fragment" data-fragment-index="2"><path class="aire-v" d="M60,135 V55 H90 V95 H150 V135 z"/><path class="symetrie axe" d="M150,15 V255"/><path class="symetrie" d="M75,55 L255,215"/><circle cx="75" cy="55" r="5" fill="#E84E0F"/><circle cx="255" cy="215" r="5" fill="#E84E0F"/></g>
+  <path class="fin-trait" d="M-30,135 H465" marker-end="url(#fv-noir)"/><path class="fin-trait" d="M60,258 V10" marker-end="url(#fv-noir)"/>
+  <path class="onde-f" d="M60.0,58.6 L63.0,58.7 L66.0,59.0 L69.0,59.5 L72.0,60.3 L75.0,61.2 L78.0,62.3 L81.0,63.7 L84.0,65.2 L87.0,66.9 L90.0,68.8 L93.0,70.9 L96.0,73.2 L99.0,75.6 L102.0,78.2 L105.0,81.0 L108.0,83.9 L111.0,86.9 L114.0,90.1 L117.0,93.4 L120.0,96.8 L123.0,100.3 L126.0,103.9 L129.0,107.6 L132.0,111.4 L135.0,115.2 L138.0,119.1 L141.0,123.0 L144.0,127.0 L147.0,131.0 L150.0,135.0 L153.0,139.0 L156.0,143.0 L159.0,147.0 L162.0,150.9 L165.0,154.8 L168.0,158.6 L171.0,162.4 L174.0,166.1 L177.0,169.7 L180.0,173.2 L183.0,176.6 L186.0,179.9 L189.0,183.1 L192.0,186.1 L195.0,189.0 L198.0,191.8 L201.0,194.4 L204.0,196.8 L207.0,199.1 L210.0,201.2 L213.0,203.1 L216.0,204.8 L219.0,206.3 L222.0,207.7 L225.0,208.8 L228.0,209.7 L231.0,210.5 L234.0,211.0 L237.0,211.3 L240.0,211.4 L243.0,211.3 L246.0,211.0 L249.0,210.5 L252.0,209.7 L255.0,208.8 L258.0,207.7 L261.0,206.3 L264.0,204.8 L267.0,203.1 L270.0,201.2 L273.0,199.1 L276.0,196.8 L279.0,194.4 L282.0,191.8 L285.0,189.0 L288.0,186.1 L291.0,183.1 L294.0,179.9 L297.0,176.6 L300.0,173.2 L303.0,169.7 L306.0,166.1 L309.0,162.4 L312.0,158.6 L315.0,154.8 L318.0,150.9 L321.0,147.0 L324.0,143.0 L327.0,139.0 L330.0,135.0 L333.0,131.0 L336.0,127.0 L339.0,123.0 L342.0,119.1 L345.0,115.2 L348.0,111.4 L351.0,107.6 L354.0,103.9 L357.0,100.3 L360.0,96.8 L363.0,93.4 L366.0,90.1 L369.0,86.9 L372.0,83.9 L375.0,81.0 L378.0,78.2 L381.0,75.6 L384.0,73.2 L387.0,70.9 L390.0,68.8 L393.0,66.9 L396.0,65.2 L399.0,63.7 L402.0,62.3 L405.0,61.2 L408.0,60.3 L411.0,59.5 L414.0,59.0 L417.0,58.7 L420.0,58.6"/>
+  <path class="onde-v" d="M60,55 H90 V95 H150 V175 H210 V215 H270 V175 H330 V95 H390 V55 H420"/>
+  <text x="-34" y="62">2<tspan class="var">E</tspan>/3</text><text x="-34" y="102"><tspan class="var">E</tspan>/3</text><path class="symetrie" d="M8,95 H90"/><text x="236" y="240"><tspan class="var">v</tspan><tspan class="ind" dy="5">AN</tspan></text><text x="186" y="40" style="font-size:16px">fundamental</text>
+  <text class="milieu" x="92" y="156"><tspan class="var">T</tspan>/12</text><text class="milieu" x="166" y="122"><tspan class="var">T</tspan>/4</text><text x="246" y="128"><tspan class="var">T</tspan>/2</text><text class="var" x="426" y="128">T</text><text class="var" x="458" y="158">t</text>
+</svg>
+```
+
+::: {.fragment fragment-index=1}
+- **Change of origin** to the centre of the $\frac{2E}3$ step, then $v_{AN}$ is **even** → $b_n = 0$
+:::
+
+::: {.fragment fragment-index=2}
+- **Half-wave symmetry** (shift by $T/2$) → $a_n = 0$ for even $n$; integrate over $[0, T/4]$: $\frac{2E}3$ up to $T/12$, then $\frac E3$
+:::
+
+::: {.fragment fragment-index=8}
+- Same THD as $u_{AB}$: $v_{AN} = \frac{u_{AB}-u_{CA}}3$ has the **same relative harmonics** ($6k\pm1$)
+:::
+:::
+::: {.column width="58%"}
+::: {.fragment fragment-index=3}
+**Fundamental**
+
+::: {.fragment .fade-out .remplace fragment-index=4}
+$$a_1 = \;\dots$$
+:::
+:::
+
+::: {.fragment .revele fragment-index=4}
+$$\begin{aligned}
+a_1 &= \frac8T\left[\int_0^{T/12}\!\frac{2E}3\cos\omega t\,\mathrm{d}t + \int_{T/12}^{T/4}\!\frac E3\cos\omega t\,\mathrm{d}t\right]\\
+&= \frac4\pi\left[\frac{2E}3\sin\frac\pi6 + \frac E3\left(1-\sin\frac\pi6\right)\right] = \frac{2E}{\pi} \approx 0.64\,E
+\end{aligned}$$
+:::
+
+::: {.fragment fragment-index=5}
+**Harmonics** (odd $n$)
+
+::: {.fragment .fade-out .remplace fragment-index=6}
+$$a_n = \;\dots$$
+:::
+:::
+
+::: {.fragment .revele fragment-index=6}
+$$a_n = \frac{4E}{3n\pi}\left(\sin\frac{n\pi}6+\sin\frac{n\pi}2\right)$$
+
+Zero for $n$ multiple of 3, $|a_n| = a_1/n$ otherwise
+:::
+
+::: {.fragment .result fragment-index=7}
+**THD calculation**
+
+$V_{\mathrm{eff}}^2 = \frac13\left(\frac{2E}3\right)^2+\frac23\left(\frac E3\right)^2 = \frac{2E^2}9$, $\;V_1 = \frac{a_1}{\sqrt2} = \frac{\sqrt2\,E}\pi$, hence
+
+$$\mathrm{THD} = \sqrt{\frac{V_{\mathrm{eff}}^2}{V_1^2}-1} = \sqrt{\frac{\pi^2}{9}-1}\approx 31\,\%$$
+:::
+
+:::
+:::
+
+## Going further: three-phase PWM
+
+```{=html}
+<div class="mli-tri" data-prevent-swipe></div>
+```
+
+::: {.remarques .serre}
+- **One modulating wave per leg** (shifted by $2\pi/3$), one carrier: $v_{AN}$ has **5 levels** ($0$, $\pm\frac E3$, $\pm\frac{2E}3$), vs 2 in bipolar single-phase PWM
+- Linear range ($m\le1$): $\hat V_1 = m\frac E2$, at best 79 % of full-wave
+
+::: {.fragment}
+- **3rd-harmonic injection**, $m\left(\cos\omega t-k\cos3\omega t\right)$: **flattened** modulating waves. $k=\frac16$: $m$ up to $\frac2{\sqrt3}\approx1.15$ **without overmodulation**, 3rd harmonic absorbed by $v_{NM}$: **+15 % fundamental** ($k=\frac14$: min. THD)
+:::
+:::
+
+## Inverters: summary {#recap-onduleurs}
+
+```{=html}
+<table class="bilan recap-tri">
+<thead><tr><th></th><th class="ond">Single-phase (full bridge)</th><th class="ond">Three-phase (3 half bridges)</th></tr></thead>
+<tbody>
+<tr><th>Switches</th><td>4</td><td>6</td></tr>
+<tr><th>Output voltage</th><td>square wave \(\pm E\): <b>2 levels</b></td><td>\(u_{AB}\): <b>3 levels</b>, \(v_{AN}\): <b>4 levels</b></td></tr>
+<tr><th>Fundamental (full-wave)</th><td>\(\hat V_1 = \frac{4E}{\pi}\)</td><td>\(\hat V_1 = \frac{2E}{\pi}\), \(\hat U_1 = \frac{2\sqrt3\,E}{\pi}\)</td></tr>
+<tr><th>Harmonics</th><td>all odd orders</td><td>orders \(6k\pm1\): multiples of 3 go into \(v_{NM}\)</td></tr>
+<tr><th>THD (full-wave)</th><td>48 %</td><td><b>31 %</b></td></tr>
+<tr><th>PWM</th><td>harmonics pushed around \(f_p\)<br>\(\hat V_1 = mE\), \(m \le 1\)</td><td>same, \(\hat V_1 = m\frac{E}{2}\)<br>\(m \le \frac{2}{\sqrt3}\) with 3rd-harmonic injection</td></tr>
+<tr><th>Power</th><td>pulsating at \(2f\)</td><td><b>constant</b> (balanced load)</td></tr>
+</tbody>
+</table>
+```
+
+::: {.fragment .ouverture .ouverture-mmc}
+**Going further: multilevel inverters (MMC).** Each leg stacks $N$ submodules (a half bridge and its capacitor): the leg voltage takes $N+1$ levels and approaches the sine wave as a staircase. The THD drops to a few %, filtering becomes almost unnecessary and each switch rarely switches. This is the structure of recent **HVDC** links (hundreds of submodules per leg).
+:::
+
+[Grid connection: [exchange of active and reactive power P and Q](#annexe-reseau) (appendix)]{.lien-annexe}
+
+# II. Rectifiers {background-color="#63003C"}
+
+AC → DC
+
+## Applications {.annonce rubrique="Applications"}
+
+## Origins: the DC machine
+
+::: {.columns}
+::: {.column width="56%"}
+```{=html}
+<div class="mcc"></div>
+```
+
+::: {.remarques}
+**Changing a DC voltage** (today: the DC-DC converter)
+:::
+
+{{< include widgets/_groupe_dc-en.qmd >}}
+
+:::
+::: {.column .calcul width="44%"}
+For a long time **the** variable-speed motor, because it is easy to control:
+
+- torque $C = k\Phi\, i$, set by the **current**
+- speed $\Omega \approx \dfrac{u}{k\Phi}$, set by the **voltage**
+
+→ an **adjustable DC voltage** is needed
+
+::: {.fragment}
+Obtained from the **AC** grid:
+
+- first with a motor-generator set: AC motor + DC generator
+- then with **rectifiers**: diodes, thyristors
+:::
+
+::: {.fragment .result}
+Commutator and brushes wear out → today, AC machine + **inverter**. DC networks remain: **1500 V** railways
+:::
+:::
+:::
+
+::: {.notes}
+Commutator and brushes: the current reverses in a conductor when it crosses the neutral line (vertical). The current distribution thus stays fixed in space, and the torque always keeps the same direction. It is a mechanical inverter.
+
+The motor-generator set (AC motor + DC generator with adjustable excitation) is known as the Ward Leonard system.
+:::
+
+## Today: DC is everywhere
+
+```{=html}
+<svg class="schema" viewBox="0 0 1150 300" role="img" aria-label="The AC grid supplies, through a rectifier, a phone, a computer and an electrolyser">
+  <circle class="machine" cx="24" cy="125" r="24"/><path class="onde-ac" d="M10,125 q7,-17 14,0 t14,0"/><path class="fil" d="M48,125 H76"/><rect class="bloc" x="76" y="87" width="76" height="76"/><path class="sym" d="M76,163 L152,87"/><path class="sym" d="M85,109 q7,-14 14,0 t14,0 M119,139 h24 M119,148 h24"/><path class="fil" d="M152,125 H234"/><g class="flux" data-d="M152,125 H234" data-vitesse="60" data-pas="36" data-couleur="#E84E0F"></g><text class="milieu gras" x="160" y="236">Phone</text><text class="milieu" x="160" y="264">5 to 20 V</text><text class="milieu petit" x="160" y="290">10 to 100 W</text><rect class="app" x="236" y="58" width="72" height="134" rx="11"/><rect class="ecran" x="243" y="72" width="58" height="102"/><circle class="moyeu" cx="272" cy="183" r="5"/><path class="eclair" d="M278,92 L258,127 H271 L266,155 L287,118 H273 z"/>
+  <g class="fragment" data-fragment-index="1"><circle class="machine" cx="414" cy="125" r="24"/><path class="onde-ac" d="M400,125 q7,-17 14,0 t14,0"/><path class="fil" d="M438,125 H466"/><rect class="bloc" x="466" y="87" width="76" height="76"/><path class="sym" d="M466,163 L542,87"/><path class="sym" d="M475,109 q7,-14 14,0 t14,0 M509,139 h24 M509,148 h24"/><path class="fil" d="M542,125 H612"/><g class="flux" data-d="M542,125 H612" data-vitesse="60" data-pas="36" data-couleur="#E84E0F"></g><text class="milieu gras" x="550" y="236">Computer</text><text class="milieu" x="550" y="264">≈ 20 V</text><text class="milieu petit" x="550" y="290">50 to 200 W</text><rect class="app" x="622" y="66" width="140" height="92" rx="7"/><rect class="ecran" x="630" y="74" width="124" height="76"/><path class="app" d="M604,180 L622,160 H762 L780,180 z"/><text class="milieu" x="692" y="120" style="fill:#fff;font-size:22px">&lt;/&gt;</text></g>
+  <g class="fragment" data-fragment-index="2"><circle class="machine" cx="829" cy="125" r="24"/><path class="onde-ac" d="M815,125 q7,-17 14,0 t14,0"/><path class="fil" d="M853,125 H881"/><rect class="bloc" x="881" y="87" width="76" height="76"/><path class="sym" d="M881,163 L957,87"/><path class="sym" d="M890,109 q7,-14 14,0 t14,0 M924,139 h24 M924,148 h24"/><path class="fil" d="M957,125 H1010"/><g class="flux" data-d="M957,125 H1010" data-vitesse="60" data-pas="36" data-couleur="#E84E0F"></g><text class="milieu gras" x="965" y="236">Electrolyser (hydrogen)</text><text class="milieu" x="965" y="264">up to ≈ 1 kV, several kA</text><text class="milieu petit" x="965" y="290">from kW to tens of MW</text><rect class="app" x="1012" y="72" width="132" height="122" rx="5"/><rect class="eau" x="1017" y="98" width="122" height="91"/><path class="electrode" d="M1046,50 V176 M1110,50 V176"/><circle class="bulle-gaz" cx="1033" cy="150" r="3.5"><animate attributeName="cy" from="178" to="102" dur="2.2s" begin="-0.3s" repeatCount="indefinite"/></circle><circle class="bulle-gaz" cx="1037" cy="120" r="4.5"><animate attributeName="cy" from="178" to="102" dur="2.6s" begin="-1.4s" repeatCount="indefinite"/></circle><circle class="bulle-gaz" cx="1057" cy="160" r="4"><animate attributeName="cy" from="178" to="102" dur="2s" begin="-0.9s" repeatCount="indefinite"/></circle><circle class="bulle-gaz" cx="1060" cy="130" r="3"><animate attributeName="cy" from="178" to="102" dur="2.8s" begin="-2.1s" repeatCount="indefinite"/></circle><circle class="bulle-gaz" cx="1099" cy="150" r="3"><animate attributeName="cy" from="178" to="102" dur="3.4s" begin="-0.5s" repeatCount="indefinite"/></circle><circle class="bulle-gaz" cx="1122" cy="120" r="3.5"><animate attributeName="cy" from="178" to="102" dur="3.8s" begin="-2s" repeatCount="indefinite"/></circle><text class="milieu petit" x="1046" y="40">H₂ (−)</text><text class="milieu petit" x="1112" y="40">O₂ (+)</text></g>
+</svg>
+```
+
+::: {.remarques}
+- **Electronics**: almost all devices run on DC. Diode rectifier, then a DC-DC converter to step down and regulate the voltage
+
+::: {.fragment fragment-index=2}
+- **Industry**: electrolysis (hydrogen, aluminium), with very high currents → **thyristor** rectifiers
+:::
+
+::: {.fragment fragment-index=3}
+- Also: **electric vehicle** charging, **HVDC** stations, railway traction
+:::
+:::
+
+## Wind turbine: AC → DC → AC
+
+```{=html}
+<svg class="schema" viewBox="0 218 1140 258" role="img" aria-label="Wind turbine: AC, DC, AC chain">
+  <defs><marker id="ve2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker><marker id="ve2-or" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E84E0F"/></marker></defs>
+  <g>
+  <path class="mat" d="M91,315 L87,450 H103 L99,315 z"/><g transform="translate(95,315)"><g><path class="pale" d="M0,0 C8.549999999999999,-13.299999999999999 6.6499999999999995,-47.5 0,-74.1 C-2.8499999999999996,-47.5 -4.75,-13.299999999999999 0,0 z" transform="rotate(0)"/><path class="pale" d="M0,0 C8.549999999999999,-13.299999999999999 6.6499999999999995,-47.5 0,-74.1 C-2.8499999999999996,-47.5 -4.75,-13.299999999999999 0,0 z" transform="rotate(120)"/><path class="pale" d="M0,0 C8.549999999999999,-13.299999999999999 6.6499999999999995,-47.5 0,-74.1 C-2.8499999999999996,-47.5 -4.75,-13.299999999999999 0,0 z" transform="rotate(240)"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="7s" repeatCount="indefinite"/></g><circle class="moyeu" r="6.65"/></g><path class="fil" d="M102,315 H176"/><circle class="machine" cx="206" cy="315" r="30"/><text class="milieu gras" x="206" y="316">G</text><text class="milieu" x="206" y="335">~</text><path class="fil" d="M236,315 H330"/><g class="flux" data-d="M236,315 H330" data-vitesse="60" data-pas="36" data-couleur="#B51227"></g><text class="petit milieu" x="284" y="339">variable f</text><rect class="bloc" x="330" y="273" width="160" height="84"/><text class="blanc milieu" x="410" y="309.5">Rectifier</text><text class="blanc milieu" x="410" y="334.5">AC → DC</text><path class="fil" d="M490,315 H680"/><g class="flux" data-d="M490,315 H680" data-vitesse="60" data-pas="36" data-couleur="#E84E0F"></g><path class="fil" d="M585,315 V349 M567,349 H603 M567,360 H603 M585,360 V387 M571,387 H599"/><text class="petit milieu" x="622" y="379">DC bus</text><rect class="bloc" x="680" y="273" width="160" height="84"/><text class="blanc milieu" x="760" y="309.5">Inverter</text><text class="blanc milieu" x="760" y="334.5">DC → AC</text>
+  <path class="fil" d="M840,315 H1032"/><g class="flux" data-d="M840,315 H1032" data-vitesse="60" data-pas="36" data-couleur="#B51227"></g><path class="fil" d="M1040,473 L1068,273 L1096,473 M1032,315 H1104 M1049,353 H1087 M1062,315 L1080,353 M1074,315 L1056,353 M1056,353 L1088,413 M1080,353 L1048,413 M1048,413 L1096,473 M1088,413 L1040,473"/><text class="petit milieu" x="920" y="299">50 Hz, fixed</text></g>
+  <g class="fragment" data-fragment-index="1"><circle class="point-mesure" cx="256" cy="315" r="5"/><path class="transition tirets" d="M256,315 V252 H410 V270" marker-end="url(#ve2-or)"/><text class="t-transition" x="250" y="240">MPPT: sets the speed → maximizes <tspan class="var">P</tspan></text>
+  <circle class="point-mesure" cx="655" cy="315" r="5"/><circle class="point-mesure" cx="870" cy="315" r="5"/><path class="transition tirets" d="M655,315 V404 H760 M870,315 V404 H760 V361" marker-end="url(#ve2-or)"/><text class="t-transition milieu" x="762" y="430">controls <tspan class="var">Q</tspan> and the DC bus voltage</text></g>
+</svg>
+```
+
+::: {.remarques}
+- Almost like photovoltaics, but the source is **AC** → **rectifier** instead of the DC-DC converter
+- The **DC bus** decouples two networks with different frequencies: the machine runs at **variable speed**
+- Same structure, in the other direction, for a **variable speed motor**: grid → rectifier → inverter → motor
+:::
+
+## Wind turbines: power electronics on the rotor or on the stator?
+
+::: {.columns .remarques}
+::: {.column width="50%"}
+**Doubly fed induction generator** (DFIG)
+
+```{=html}
+<svg class="schema" viewBox="0 40 590 256" role="img" aria-label="Wind turbine with doubly fed induction generator: stator connected to the grid, rotor connected through two converters">
+  <path class="mat" d="M44,96 L40,292 H56 L52,96 z"/><g transform="translate(48,96)"><g><path class="pale" d="M0,0 C5.3999999999999995,-8.4 4.2,-30.0 0,-46.8 C-1.7999999999999998,-30.0 -3.0,-8.4 0,0 z" transform="rotate(0)"/><path class="pale" d="M0,0 C5.3999999999999995,-8.4 4.2,-30.0 0,-46.8 C-1.7999999999999998,-30.0 -3.0,-8.4 0,0 z" transform="rotate(120)"/><path class="pale" d="M0,0 C5.3999999999999995,-8.4 4.2,-30.0 0,-46.8 C-1.7999999999999998,-30.0 -3.0,-8.4 0,0 z" transform="rotate(240)"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="7s" repeatCount="indefinite"/></g><circle class="moyeu" r="4.2"/></g><path class="fil" d="M54,96 H100 M152,96 H182"/><rect class="bloc clair" x="100" y="74" width="52" height="44"/><text class="milieu" x="126" y="103">×</text><text class="petit milieu" x="126" y="62">gearbox</text>
+  <circle class="machine" cx="222" cy="96" r="40"/><circle class="machine" cx="222" cy="96" r="25"/><text class="milieu" x="222" y="103" style="font-size:15px">rotor</text>
+  <path class="fil" d="M262,96 H512"/><g class="flux" data-d="M262,96 H512" data-vitesse="80" data-pas="36" data-couleur="#B51227"></g><text class="milieu gras" x="390" y="80">stator: most of P</text>
+  <path class="fil" d="M222,121 V215 H262"/><g class="flux" data-d="M222,121 V215 H262" data-vitesse="30" data-pas="36" data-couleur="#B51227"></g><rect class="bloc" x="262" y="185" width="76" height="60"/><text class="blanc milieu" x="300" y="222">AC/DC</text><path class="fil" d="M338,215 H392"/><g class="flux" data-d="M338,215 H392" data-vitesse="30" data-pas="36" data-couleur="#E84E0F"></g><rect class="bloc" x="392" y="185" width="76" height="60"/><text class="blanc milieu" x="430" y="222">DC/AC</text><text class="petit milieu" x="365" y="200">DC</text>
+  <path class="fil" d="M468,215 H494 V96"/><g class="flux" data-d="M468,215 H494 V96" data-vitesse="30" data-pas="36" data-couleur="#B51227"></g><circle class="noeud" cx="494" cy="96" r="5"/><path class="fil" d="M520,254 L548,54 L576,254 M512,96 H584 M529,134 H567 M542,96 L560,134 M554,96 L536,134 M536,134 L568,194 M560,134 L528,194 M528,194 L576,254 M568,194 L520,254"/>
+  <text class="milieu gras" x="365" y="274" style="fill:#E84E0F">rotor: at most ≈ 30 % of P</text>
+</svg>
+```
+
+- Converters rated for **≈ 30 %** of the power: cheaper
+- Variable speed limited to ≈ ±30 %
+- Gearbox, slip rings and brushes: maintenance
+:::
+::: {.column .fragment width="50%"}
+**Synchronous**, everything goes through the stator
+
+```{=html}
+<svg class="schema" viewBox="0 40 590 256" role="img" aria-label="Wind turbine with synchronous machine: all the stator power flows through two converters">
+  <path class="mat" d="M44,96 L40,292 H56 L52,96 z"/><g transform="translate(48,96)"><g><path class="pale" d="M0,0 C5.3999999999999995,-8.4 4.2,-30.0 0,-46.8 C-1.7999999999999998,-30.0 -3.0,-8.4 0,0 z" transform="rotate(0)"/><path class="pale" d="M0,0 C5.3999999999999995,-8.4 4.2,-30.0 0,-46.8 C-1.7999999999999998,-30.0 -3.0,-8.4 0,0 z" transform="rotate(120)"/><path class="pale" d="M0,0 C5.3999999999999995,-8.4 4.2,-30.0 0,-46.8 C-1.7999999999999998,-30.0 -3.0,-8.4 0,0 z" transform="rotate(240)"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="7s" repeatCount="indefinite"/></g><circle class="moyeu" r="4.2"/></g><path class="fil" d="M54,96 H142"/>
+  <circle class="machine" cx="182" cy="96" r="40"/><circle class="machine" cx="182" cy="96" r="25"/><text class="milieu" x="182" y="103" style="font-size:15px">N | S</text>
+  <path class="fil" d="M222,96 H272"/><g class="flux" data-d="M222,96 H272" data-vitesse="80" data-pas="36" data-couleur="#B51227"></g><rect class="bloc" x="272" y="60" width="80" height="72"/><text class="blanc milieu" x="312" y="103">AC/DC</text><path class="fil" d="M352,96 H400"/><g class="flux" data-d="M352,96 H400" data-vitesse="80" data-pas="36" data-couleur="#E84E0F"></g><rect class="bloc" x="400" y="60" width="80" height="72"/><text class="blanc milieu" x="440" y="103">DC/AC</text><text class="petit milieu" x="376" y="82">DC</text><path class="fil" d="M480,96 H512"/><g class="flux" data-d="M480,96 H512" data-vitesse="80" data-pas="36" data-couleur="#B51227"></g><path class="fil" d="M520,254 L548,54 L576,254 M512,96 H584 M529,134 H567 M542,96 L560,134 M554,96 L536,134 M536,134 L568,194 M560,134 L528,194 M528,194 L576,254 M568,194 L520,254"/>
+  <text class="petit milieu" x="182" y="160">magnets or winding</text>
+  <text class="milieu gras" x="376" y="172" style="fill:#E84E0F">stator: 100 % of P</text>
+</svg>
+```
+
+- Converters rated for **100 %** of the power
+- Machine **decoupled** from the grid: full speed range
+- Gearbox sometimes removed (direct drive), no brushes with magnets
+:::
+:::
+
+::: {.reference}
+F. Blaabjerg, F. Iov, Z. Chen, K. Ma, “Power Electronics and Controls for Wind Turbine Systems”, *IEEE ENERGYCON*, 2010, pp. 333-344. [doi:10.1109/ENERGYCON.2010.5771701](https://doi.org/10.1109/ENERGYCON.2010.5771701)
+:::
+
+::: {.notes}
+DFIG (Doubly Fed Induction Generator, in French MADA). The stator is connected directly to the grid, the rotor is fed at slip frequency. The rotor power is about g times the stator power: it flows to the grid in super-synchronous operation (case drawn, at high speed) and to the rotor in sub-synchronous operation. The machine-side converter must therefore be reversible.
+
+Synchronous machine: all the power flows through both converters. This structure is becoming widespread, especially offshore.
+:::
+
+## Uncontrolled rectification {.annonce rubrique="Uncontrolled rectification"}
+
+## Half-wave rectifier
+
+::: {.remarques}
+The **diode** is the basic component of **uncontrolled** rectifiers. A single diode: the simplest rectifier imaginable
+:::
+
+```{=html}
+<div class="redresseur"></div>
+```
+
+::: {.notes}
+Buttons: R, R-L (series) or R-C (parallel) load. The angular frequency is normalized by R/L or 1/(RC). Touching the timing diagram places the time cursor.
+
+R-L: at t = π, the source voltage becomes negative, but the inductor maintains the current: the diode still conducts and u is negative. The average voltage therefore decreases as the angular frequency increases. The current always falls to zero before the end of the period.
+
+R-C: the capacitor smooths the voltage, but it recharges in a shorter and shorter time, hence current peaks in the diode. Steady state, ideal source and diode.
+:::
+
+## Single-phase Graetz bridge (PD2)
+
+```{=html}
+<div class="graetz" data-mode="tension"></div>
+```
+
+::: {.regles}
+**How to know which diodes conduct?**
+
+::: {.fragment .result}
+- **Common cathode** (D~1~, D~3~): the conducting diode is the one with the **highest** **anode** potential
+- **Common anode** (D~4~, D~2~): the conducting diode is the one with the **lowest** **cathode** potential
+:::
+:::
+
+::: {.notes}
+Let the students search with the animation before showing the box. The + and − signs show the source terminal at the highest and lowest potential.
+
+The load is assumed inductive enough for its current to be constant.
+:::
+
+## Average value
+
+::: {.columns .calcul}
+::: {.column width="48%"}
+**Definition**, for a signal of period $T$:
+
+$$\langle x\rangle = \frac{1}{T}\int_0^T x(t)\,\mathrm{d}t$$
+
+```{=html}
+<svg class="schema moyenne" viewBox="0 0 520 235" role="img" aria-label="Periodic signal and its average: the areas above and below the average are equal">
+  <defs><marker id="moy1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker></defs><path class="aire-ip" d="M50.0,80.0L52.6,76.3L55.3,72.6L57.9,69.1L60.6,65.8L63.2,62.5L65.9,59.5L68.5,56.5L71.2,53.8L73.8,51.2L76.5,48.9L79.1,46.7L81.7,44.7L84.4,42.9L87.0,41.3L89.7,39.9L92.3,38.8L95.0,37.8L97.6,37.0L100.3,36.5L102.9,36.1L105.5,35.9L108.2,35.9L110.8,36.1L113.5,36.5L116.1,37.0L118.8,37.7L121.4,38.5L124.1,39.5L126.7,40.6L129.4,41.8L132.0,43.1L134.6,44.6L137.3,46.0L139.9,47.6L142.6,49.2L145.2,50.9L147.9,52.6L150.5,54.3L153.2,56.0L155.8,57.8L158.4,59.5L161.1,61.2L163.7,62.8L166.4,64.5L169.0,66.0L171.7,67.5L174.3,69.0L177.0,70.4L179.6,71.7L182.2,72.9L184.9,74.0L187.5,75.0L190.2,76.0L192.8,76.8L195.5,77.6L198.1,78.2L200.8,78.8L203.4,79.3L206.1,79.7L208.7,80.0L211.3,80.2L214.0,80.4L216.6,80.5L219.3,80.5L221.9,80.5L224.6,80.4L227.2,80.3L229.9,80.2L232.5,80.1L235.2,79.9L237.8,79.8L240.4,79.6L243.1,79.5L245.7,79.4L248.4,79.3L251.0,79.3L253.7,79.4L256.3,79.5L259.0,79.7L261.6,80.0L264.2,80.4L266.9,80.8L269.5,81.4L272.2,82.1L274.8,82.9L277.5,83.8L280.1,84.9L282.8,86.1L285.4,87.4L288.1,88.9L290.7,90.4L293.3,92.1L296.0,94.0L298.6,95.0L301.3,95.0L303.9,95.0L306.6,95.0L309.2,95.0L311.9,95.0L314.5,95.0L317.1,95.0L319.8,95.0L322.4,95.0L325.1,95.0L327.7,95.0L330.4,95.0L333.0,95.0L335.7,95.0L338.3,95.0L341.0,95.0L343.6,95.0L346.2,95.0L348.9,95.0L351.5,95.0L354.2,95.0L356.8,95.0L359.5,95.0L362.1,95.0L364.8,95.0L367.4,95.0L370.0,95.0L372.7,95.0L375.3,95.0L378.0,95.0L380.6,95.0L383.3,95.0L385.9,95.0L388.6,95.0L391.2,95.0L393.8,95.0L396.5,95.0L399.1,95.0L401.8,95.0L404.4,95.0L407.1,95.0L409.7,95.0L412.4,95.0L415.0,95.0L417.7,95.0L420.3,95.0L422.9,95.0L425.6,95.0L428.2,95.0L430.9,95.0L433.5,95.0L436.2,95.0L438.8,95.0L441.5,95.0L444.1,95.0L446.8,95.0L449.4,95.0L452.0,95.0L454.7,95.0L457.3,95.0L460.0,95.0L462.6,95.0L465.3,91.7L467.9,87.7L470.6,83.8L473.2,80.0L473.2,95L50.0,95z"/><path class="aire-in" d="M50.0,95.0L52.6,95.0L55.3,95.0L57.9,95.0L60.6,95.0L63.2,95.0L65.9,95.0L68.5,95.0L71.2,95.0L73.8,95.0L76.5,95.0L79.1,95.0L81.7,95.0L84.4,95.0L87.0,95.0L89.7,95.0L92.3,95.0L95.0,95.0L97.6,95.0L100.3,95.0L102.9,95.0L105.5,95.0L108.2,95.0L110.8,95.0L113.5,95.0L116.1,95.0L118.8,95.0L121.4,95.0L124.1,95.0L126.7,95.0L129.4,95.0L132.0,95.0L134.6,95.0L137.3,95.0L139.9,95.0L142.6,95.0L145.2,95.0L147.9,95.0L150.5,95.0L153.2,95.0L155.8,95.0L158.4,95.0L161.1,95.0L163.7,95.0L166.4,95.0L169.0,95.0L171.7,95.0L174.3,95.0L177.0,95.0L179.6,95.0L182.2,95.0L184.9,95.0L187.5,95.0L190.2,95.0L192.8,95.0L195.5,95.0L198.1,95.0L200.8,95.0L203.4,95.0L206.1,95.0L208.7,95.0L211.3,95.0L214.0,95.0L216.6,95.0L219.3,95.0L221.9,95.0L224.6,95.0L227.2,95.0L229.9,95.0L232.5,95.0L235.2,95.0L237.8,95.0L240.4,95.0L243.1,95.0L245.7,95.0L248.4,95.0L251.0,95.0L253.7,95.0L256.3,95.0L259.0,95.0L261.6,95.0L264.2,95.0L266.9,95.0L269.5,95.0L272.2,95.0L274.8,95.0L277.5,95.0L280.1,95.0L282.8,95.0L285.4,95.0L288.1,95.0L290.7,95.0L293.3,95.0L296.0,95.0L298.6,95.9L301.3,98.0L303.9,100.2L306.6,102.5L309.2,104.9L311.9,107.4L314.5,110.0L317.1,112.7L319.8,115.4L322.4,118.2L325.1,121.0L327.7,123.9L330.4,126.8L333.0,129.7L335.7,132.6L338.3,135.5L341.0,138.4L343.6,141.2L346.2,143.9L348.9,146.6L351.5,149.2L354.2,151.7L356.8,154.1L359.5,156.4L362.1,158.5L364.8,160.5L367.4,162.3L370.0,163.9L372.7,165.4L375.3,166.6L378.0,167.7L380.6,168.5L383.3,169.2L385.9,169.6L388.6,169.7L391.2,169.7L393.8,169.4L396.5,168.9L399.1,168.1L401.8,167.2L404.4,165.9L407.1,164.5L409.7,162.8L412.4,160.9L415.0,158.8L417.7,156.4L420.3,153.9L422.9,151.2L425.6,148.3L428.2,145.2L430.9,141.9L433.5,138.6L436.2,135.0L438.8,131.4L441.5,127.7L444.1,123.8L446.8,119.9L449.4,115.9L452.0,111.9L454.7,107.8L457.3,103.8L460.0,99.7L462.6,95.7L465.3,95.0L467.9,95.0L470.6,95.0L473.2,95.0L473.2,95L50.0,95z"/>
+  <path class="fin-trait" d="M50,190 H505" marker-end="url(#moy1)"/><path class="fin-trait" d="M50,190 V14" marker-end="url(#moy1)"/><path class="ligne-moy" d="M50,95 H473.2"/><path class="onde-v" d="M50.0,80.0L52.6,76.3L55.3,72.6L57.9,69.1L60.6,65.8L63.2,62.5L65.9,59.5L68.5,56.5L71.2,53.8L73.8,51.2L76.5,48.9L79.1,46.7L81.7,44.7L84.4,42.9L87.0,41.3L89.7,39.9L92.3,38.8L95.0,37.8L97.6,37.0L100.3,36.5L102.9,36.1L105.5,35.9L108.2,35.9L110.8,36.1L113.5,36.5L116.1,37.0L118.8,37.7L121.4,38.5L124.1,39.5L126.7,40.6L129.4,41.8L132.0,43.1L134.6,44.6L137.3,46.0L139.9,47.6L142.6,49.2L145.2,50.9L147.9,52.6L150.5,54.3L153.2,56.0L155.8,57.8L158.4,59.5L161.1,61.2L163.7,62.8L166.4,64.5L169.0,66.0L171.7,67.5L174.3,69.0L177.0,70.4L179.6,71.7L182.2,72.9L184.9,74.0L187.5,75.0L190.2,76.0L192.8,76.8L195.5,77.6L198.1,78.2L200.8,78.8L203.4,79.3L206.1,79.7L208.7,80.0L211.3,80.2L214.0,80.4L216.6,80.5L219.3,80.5L221.9,80.5L224.6,80.4L227.2,80.3L229.9,80.2L232.5,80.1L235.2,79.9L237.8,79.8L240.4,79.6L243.1,79.5L245.7,79.4L248.4,79.3L251.0,79.3L253.7,79.4L256.3,79.5L259.0,79.7L261.6,80.0L264.2,80.4L266.9,80.8L269.5,81.4L272.2,82.1L274.8,82.9L277.5,83.8L280.1,84.9L282.8,86.1L285.4,87.4L288.1,88.9L290.7,90.4L293.3,92.1L296.0,94.0L298.6,95.9L301.3,98.0L303.9,100.2L306.6,102.5L309.2,104.9L311.9,107.4L314.5,110.0L317.1,112.7L319.8,115.4L322.4,118.2L325.1,121.0L327.7,123.9L330.4,126.8L333.0,129.7L335.7,132.6L338.3,135.5L341.0,138.4L343.6,141.2L346.2,143.9L348.9,146.6L351.5,149.2L354.2,151.7L356.8,154.1L359.5,156.4L362.1,158.5L364.8,160.5L367.4,162.3L370.0,163.9L372.7,165.4L375.3,166.6L378.0,167.7L380.6,168.5L383.3,169.2L385.9,169.6L388.6,169.7L391.2,169.7L393.8,169.4L396.5,168.9L399.1,168.1L401.8,167.2L404.4,165.9L407.1,164.5L409.7,162.8L412.4,160.9L415.0,158.8L417.7,156.4L420.3,153.9L422.9,151.2L425.6,148.3L428.2,145.2L430.9,141.9L433.5,138.6L436.2,135.0L438.8,131.4L441.5,127.7L444.1,123.8L446.8,119.9L449.4,115.9L452.0,111.9L454.7,107.8L457.3,103.8L460.0,99.7L462.6,95.7L465.3,91.7L467.9,87.7L470.6,83.8L473.2,80.0"/><path class="grille-x forte" d="M473.2,20 V190"/>
+  <text class="t-v" x="62" y="38"><tspan class="var">x</tspan>(<tspan class="var">t</tspan>)</text><text class="t-i" x="481.2" y="101">⟨<tspan class="var">x</tspan>⟩</text><text class="var milieu" x="473.2" y="214">T</text><text class="milieu" x="50" y="214">0</text><text class="var" x="500" y="214">t</text>
+</svg>
+```
+
+[The areas above and below the average are **equal**.]{.legende}
+:::
+::: {.column .fragment width="52%"}
+**Single-phase Graetz bridge** (full-wave)
+
+```{=html}
+<svg class="schema moyenne" viewBox="0 0 520 215" role="img" aria-label="Output voltage of the Graetz bridge and its average value">
+  <defs><marker id="moy2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker></defs><path class="aire-v" d="M60.0,170.0L61.3,167.4L62.6,164.9L63.8,162.3L65.1,159.8L66.4,157.3L67.7,154.7L69.0,152.2L70.2,149.7L71.5,147.1L72.8,144.6L74.1,142.1L75.4,139.7L76.7,137.2L77.9,134.7L79.2,132.3L80.5,129.8L81.8,127.4L83.1,125.0L84.3,122.6L85.6,120.3L86.9,117.9L88.2,115.6L89.5,113.3L90.8,111.0L92.0,108.7L93.3,106.5L94.6,104.3L95.9,102.1L97.2,99.9L98.4,97.8L99.7,95.7L101.0,93.6L102.3,91.5L103.6,89.5L104.8,87.5L106.1,85.6L107.4,83.6L108.7,81.8L110.0,79.9L111.2,78.1L112.5,76.3L113.8,74.5L115.1,72.8L116.4,71.1L117.7,69.5L118.9,67.9L120.2,66.3L121.5,64.8L122.8,63.3L124.1,61.9L125.3,60.5L126.6,59.2L127.9,57.8L129.2,56.6L130.5,55.4L131.8,54.2L133.0,53.0L134.3,51.9L135.6,50.9L136.9,49.9L138.2,48.9L139.4,48.0L140.7,47.2L142.0,46.4L143.3,45.6L144.6,44.9L145.8,44.2L147.1,43.6L148.4,43.0L149.7,42.5L151.0,42.0L152.2,41.6L153.5,41.2L154.8,40.9L156.1,40.6L157.4,40.4L158.7,40.2L159.9,40.1L161.2,40.0L162.5,40.0L163.8,40.0L165.1,40.1L166.3,40.2L167.6,40.4L168.9,40.6L170.2,40.9L171.5,41.2L172.8,41.6L174.0,42.0L175.3,42.5L176.6,43.0L177.9,43.6L179.2,44.2L180.4,44.9L181.7,45.6L183.0,46.4L184.3,47.2L185.6,48.0L186.8,48.9L188.1,49.9L189.4,50.9L190.7,51.9L192.0,53.0L193.2,54.2L194.5,55.4L195.8,56.6L197.1,57.8L198.4,59.2L199.7,60.5L200.9,61.9L202.2,63.3L203.5,64.8L204.8,66.3L206.1,67.9L207.3,69.5L208.6,71.1L209.9,72.8L211.2,74.5L212.5,76.3L213.8,78.1L215.0,79.9L216.3,81.8L217.6,83.6L218.9,85.6L220.2,87.5L221.4,89.5L222.7,91.5L224.0,93.6L225.3,95.7L226.6,97.8L227.8,99.9L229.1,102.1L230.4,104.3L231.7,106.5L233.0,108.7L234.3,111.0L235.5,113.3L236.8,115.6L238.1,117.9L239.4,120.3L240.7,122.6L241.9,125.0L243.2,127.4L244.5,129.8L245.8,132.3L247.1,134.7L248.3,137.2L249.6,139.7L250.9,142.1L252.2,144.6L253.5,147.1L254.8,149.7L256.0,152.2L257.3,154.7L258.6,157.3L259.9,159.8L261.2,162.3L262.4,164.9L263.7,167.4L265.0,170.0z"/><path class="fin-trait" d="M60,170 H505" marker-end="url(#moy2)"/><path class="fin-trait" d="M60,170 V12" marker-end="url(#moy2)"/>
+  <path class="onde-v" d="M60.0,170.0L62.0,165.9L64.1,161.8L66.2,157.8L68.2,153.7L70.2,149.7L72.3,145.6L74.3,141.6L76.4,137.7L78.5,133.7L80.5,129.8L82.5,126.0L84.6,122.1L86.7,118.4L88.7,114.6L90.8,111.0L92.8,107.4L94.8,103.8L96.9,100.3L98.9,96.9L101.0,93.6L103.1,90.3L105.1,87.1L107.2,84.0L109.2,81.0L111.2,78.1L113.3,75.2L115.3,72.5L117.4,69.8L119.5,67.3L121.5,64.8L123.5,62.5L125.6,60.2L127.7,58.1L129.7,56.1L131.8,54.2L133.8,52.4L135.8,50.7L137.9,49.1L139.9,47.7L142.0,46.4L144.0,45.2L146.1,44.1L148.2,43.1L150.2,42.3L152.2,41.6L154.3,41.0L156.4,40.6L158.4,40.3L160.4,40.1L162.5,40.0L164.6,40.1L166.6,40.3L168.7,40.6L170.7,41.0L172.8,41.6L174.8,42.3L176.8,43.1L178.9,44.1L180.9,45.2L183.0,46.4L185.1,47.7L187.1,49.1L189.2,50.7L191.2,52.4L193.2,54.2L195.3,56.1L197.4,58.1L199.4,60.2L201.5,62.5L203.5,64.8L205.6,67.3L207.6,69.8L209.7,72.5L211.7,75.2L213.8,78.1L215.8,81.0L217.9,84.0L219.9,87.1L222.0,90.3L224.0,93.6L226.0,96.9L228.1,100.3L230.2,103.8L232.2,107.4L234.3,111.0L236.3,114.6L238.3,118.4L240.4,122.1L242.5,126.0L244.5,129.8L246.6,133.7L248.6,137.7L250.6,141.6L252.7,145.6L254.8,149.7L256.8,153.7L258.9,157.8L260.9,161.8L262.9,165.9L265.0,170.0L267.0,165.9L269.1,161.8L271.1,157.8L273.2,153.7L275.2,149.7L277.3,145.6L279.4,141.6L281.4,137.7L283.4,133.7L285.5,129.8L287.6,126.0L289.6,122.1L291.6,118.4L293.7,114.6L295.8,111.0L297.8,107.4L299.9,103.8L301.9,100.3L303.9,96.9L306.0,93.6L308.1,90.3L310.1,87.1L312.1,84.0L314.2,81.0L316.2,78.1L318.3,75.2L320.4,72.5L322.4,69.8L324.5,67.3L326.5,64.8L328.5,62.5L330.6,60.2L332.7,58.1L334.7,56.1L336.8,54.2L338.8,52.4L340.9,50.7L342.9,49.1L344.9,47.7L347.0,46.4L349.1,45.2L351.1,44.1L353.2,43.1L355.2,42.3L357.2,41.6L359.3,41.0L361.4,40.6L363.4,40.3L365.4,40.1L367.5,40.0L369.5,40.1L371.6,40.3L373.7,40.6L375.7,41.0L377.8,41.6L379.8,42.3L381.8,43.1L383.9,44.1L386.0,45.2L388.0,46.4L390.1,47.7L392.1,49.1L394.1,50.7L396.2,52.4L398.2,54.2L400.3,56.1L402.4,58.1L404.4,60.2L406.4,62.5L408.5,64.8L410.6,67.3L412.6,69.8L414.6,72.5L416.7,75.2L418.7,78.1L420.8,81.0L422.9,84.0L424.9,87.1L426.9,90.3L429.0,93.6L431.0,96.9L433.1,100.3L435.1,103.8L437.2,107.4L439.2,111.0L441.3,114.6L443.4,118.4L445.4,122.1L447.5,126.0L449.5,129.8L451.5,133.7L453.6,137.7L455.6,141.6L457.7,145.6L459.8,149.7L461.8,153.7L463.8,157.8L465.9,161.8L468.0,165.9L470.0,170.0"/><path class="ligne-moy" d="M60,87.2 H470.0"/>
+  <text class="fin" x="52" y="46">V̂</text><text class="t-v var" x="218" y="42">u</text><text class="t-i" x="476.0" y="93.2">⟨<tspan class="var">u</tspan>⟩</text>
+  <path class="cote" d="M62,186 H263.0" marker-end="url(#moy2)"/><text class="milieu petit" x="162.5" y="207">period: π</text><text class="milieu" x="279.0" y="194">π</text><text class="milieu" x="470.0" y="194">2π</text><text class="var" x="498" y="194">θ</text>
+</svg>
+```
+
+Period $\pi$, and $u = \hat V\sin\theta$ over $[0,\pi]$:
+
+::: {.fragment}
+$$\langle u\rangle = \frac{1}{\pi}\int_0^{\pi}\hat V\sin\theta\,\mathrm{d}\theta = \frac{\hat V}{\pi}\Big[-\cos\theta\Big]_0^{\pi}$$
+:::
+
+::: {.fragment .result}
+$\langle u\rangle = \dfrac{2\hat V}{\pi} \approx 0.64\,\hat V$, **twice** the half-wave rectifier on an R load
+:::
+:::
+:::
+
+## Input current
+
+```{=html}
+<div class="graetz" data-mode="courant"></div>
+```
+
+::: {.remarques}
+- Inductive enough load: the output current is **constant**, equal to $I_{dc}$
+- The input current $i$ is a **square wave** $\pm I_{dc}$, in phase with $v$: it is not sinusoidal
+:::
+
+## Power factor
+
+::: {.columns .calcul .etapes}
+::: {.column width="50%"}
+**1. Fundamental of the current**
+
+Square wave of amplitude $I_{dc}$ (see inverter):
+
+$$\hat I_1 = \frac{4}{\pi}I_{dc} \quad\Rightarrow\quad I_1 = \frac{\hat I_1}{\sqrt2} = \frac{2\sqrt2}{\pi}I_{dc}$$
+
+In phase with $v$: $\varphi_1 = 0$
+
+::: {.fragment fragment-index=1}
+**2. Active power**
+
+$v$ is sinusoidal: only the **fundamental** of $i$ carries active power
+
+$$P = V I_1\cos\varphi_1 = \frac{2\sqrt2}{\pi}\,V I_{dc}$$
+
+[Check on the DC side: $\langle u\rangle I_{dc} = \dfrac{2\hat V}{\pi}I_{dc}$, with $\hat V = \sqrt2\,V$]{.legende}
+:::
+:::
+::: {.column width="50%"}
+::: {.fragment fragment-index=2}
+**3. Apparent power**
+
+RMS value of the square wave: $I = I_{dc}$
+
+$$S = V I = V I_{dc}$$
+:::
+
+::: {.fragment fragment-index=3}
+**4. Power factor**
+
+::: {.result}
+$$f_p = \frac{P}{S} = \frac{I_1}{I} = \frac{2\sqrt2}{\pi} \approx 0.90$$
+:::
+
+[Warning]{.alert}: $f_p = \cos\varphi$ **only** if $v$ **and** $i$ are sinusoidal. Here $\cos\varphi_1 = 1$, and yet $f_p < 1$
+:::
+
+::: {.fragment fragment-index=4}
+**5. Distortion power** $D$
+
+$$S^2 = P^2 + Q^2 + D^2$$
+
+If $v$ is **sinusoidal**: $D = V\sqrt{I^2 - I_1^2}$, due to the current **harmonics**. Here $Q = 0$ and $D \approx 0.44\,S$
+:::
+:::
+:::
+
+## Three-phase bridge (PD3)
+
+```{=html}
+<div class="pd3"></div>
+```
+
+::: {.remarques}
+- Same rules as the single-phase bridge: **highest** potential at the top, **lowest** at the bottom
+- Between phase ($V$) and line-to-line ($U$) voltages: $\boldsymbol{U = \sqrt3\,V}$
+:::
+
+::: {.notes}
+To draw on the board: pause, hide the output u, then show it again. Drag the cursor on the timing diagram to move from one interval to the next.
+
+Colours: one colour per phase. Line-to-line voltages take the colour of their first letter, i.e. that of the phase whose top diode conducts. The dots on the cursor mark the highest phase, the lowest phase, and the output voltage, which is their difference.
+
+The load is assumed inductive enough for its current to be constant.
+:::
+
+## Three-phase bridge: average voltage
+
+::: {.columns .calcul .etapes}
+::: {.column width="57%"}
+```{=html}
+<div class="pd3-fixe"><svg class="schema" viewBox="0 14 800 496" role="img" aria-label="Output voltage of the three-phase bridge over the phase and line-to-line voltages, interval used to compute the average">
+  <defs><marker id="m53" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker></defs>
+  <path class="grille-x forte" d="M62.0,66 V450"/><text class="milieu" x="62.0" y="473">0</text><path class="grille-x forte" d="M177.0,66 V450"/><text class="milieu" x="177.0" y="473">π/3</text><path class="grille-x forte" d="M292.0,66 V450"/><text class="milieu" x="292.0" y="473">2π/3</text><path class="grille-x forte" d="M407.0,66 V450"/><text class="milieu" x="407.0" y="473">π</text><path class="grille-x forte" d="M522.0,66 V450"/><text class="milieu" x="522.0" y="473">4π/3</text><path class="grille-x forte" d="M637.0,66 V450"/><text class="milieu" x="637.0" y="473">5π/3</text><path class="grille-x forte" d="M752.0,66 V450"/><text class="milieu" x="752.0" y="473">2π</text><g class="fragment" data-fragment-index="3"><path d="M119.5,106.0L121.4,104.5L123.3,103.0L125.2,101.5L127.2,100.1L129.1,98.7L131.0,97.4L132.9,96.2L134.8,95.0L136.8,93.8L138.7,92.7L140.6,91.7L142.5,90.7L144.4,89.7L146.3,88.8L148.2,88.0L150.2,87.2L152.1,86.5L154.0,85.8L155.9,85.2L157.8,84.6L159.8,84.1L161.7,83.6L163.6,83.2L165.5,82.9L167.4,82.6L169.3,82.3L171.2,82.1L173.2,82.0L175.1,81.9L177.0,81.9L177.0,262L119.5,262z" style="fill:rgba(99,0,60,0.30)"/><path d="M177.0,81.9L178.9,81.9L180.8,82.0L182.8,82.1L184.7,82.3L186.6,82.6L188.5,82.9L190.4,83.2L192.3,83.6L194.2,84.1L196.2,84.6L198.1,85.2L200.0,85.8L201.9,86.5L203.8,87.2L205.8,88.0L207.7,88.8L209.6,89.7L211.5,90.7L213.4,91.7L215.3,92.7L217.2,93.8L219.2,95.0L221.1,96.2L223.0,97.4L224.9,98.7L226.8,100.1L228.8,101.5L230.7,103.0L232.6,104.5L234.5,106.0L234.5,262L177.0,262z" style="fill:rgba(232,78,15,0.32)"/></g>
+  <path class="fin-trait" d="M62,262 H785" marker-end="url(#m53)"/><text class="var" x="778" y="286">θ</text><text class="fin" x="54" y="268.0">0</text><text class="fin" x="54" y="164.0">V̂</text><text class="fin" x="54" y="372.0">−V̂</text><text class="fin" x="54" y="87.9">Û</text><text class="fin" x="54" y="448.1">−Û</text>
+  <path class="simple moins" style="stroke:#00ACA9" d="M62.0,262.0L65.8,265.6L69.7,269.3L73.5,272.9L77.3,276.5L81.2,280.1L85.0,283.6L88.8,287.2L92.7,290.7L96.5,294.1L100.3,297.6L104.2,301.0L108.0,304.3L111.8,307.6L115.7,310.8L119.5,314.0L123.3,317.1L127.2,320.2L131.0,323.1L134.8,326.0L138.7,328.8L142.5,331.6L146.3,334.2L150.2,336.8L154.0,339.3L157.8,341.7L161.7,344.0L165.5,346.1L169.3,348.2L173.2,350.2L177.0,352.1L180.8,353.8L184.7,355.5L188.5,357.0L192.3,358.4L196.2,359.7L200.0,360.9L203.8,362.0L207.7,362.9L211.5,363.7L215.3,364.4L219.2,365.0L223.0,365.4L226.8,365.7L230.7,365.9L234.5,366.0L238.3,365.9L242.2,365.7L246.0,365.4L249.8,365.0L253.7,364.4L257.5,363.7L261.3,362.9L265.2,362.0L269.0,360.9L272.8,359.7L276.7,358.4L280.5,357.0L284.3,355.5L288.2,353.8L292.0,352.1L295.8,350.2L299.7,348.2L303.5,346.1L307.3,344.0L311.2,341.7L315.0,339.3L318.8,336.8L322.7,334.2L326.5,331.6L330.3,328.8L334.2,326.0L338.0,323.1L341.8,320.2L345.7,317.1L349.5,314.0L353.3,310.8L357.2,307.6L361.0,304.3L364.8,301.0L368.7,297.6L372.5,294.1L376.3,290.7L380.2,287.2L384.0,283.6L387.8,280.1L391.7,276.5L395.5,272.9L399.3,269.3L403.2,265.6L407.0,262.0L410.8,258.4L414.7,254.7L418.5,251.1L422.3,247.5L426.2,243.9L430.0,240.4L433.8,236.8L437.7,233.3L441.5,229.9L445.3,226.4L449.2,223.0L453.0,219.7L456.8,216.4L460.7,213.2L464.5,210.0L468.3,206.9L472.2,203.8L476.0,200.9L479.8,198.0L483.7,195.2L487.5,192.4L491.3,189.8L495.2,187.2L499.0,184.7L502.8,182.3L506.7,180.0L510.5,177.9L514.3,175.8L518.2,173.8L522.0,171.9L525.8,170.2L529.7,168.5L533.5,167.0L537.3,165.6L541.2,164.3L545.0,163.1L548.8,162.0L552.7,161.1L556.5,160.3L560.3,159.6L564.2,159.0L568.0,158.6L571.8,158.3L575.7,158.1L579.5,158.0L583.3,158.1L587.2,158.3L591.0,158.6L594.8,159.0L598.7,159.6L602.5,160.3L606.3,161.1L610.2,162.0L614.0,163.1L617.8,164.3L621.7,165.6L625.5,167.0L629.3,168.5L633.2,170.2L637.0,171.9L640.8,173.8L644.7,175.8L648.5,177.9L652.3,180.0L656.2,182.3L660.0,184.7L663.8,187.2L667.7,189.8L671.5,192.4L675.3,195.2L679.2,198.0L683.0,200.9L686.8,203.8L690.7,206.9L694.5,210.0L698.3,213.2L702.2,216.4L706.0,219.7L709.8,223.0L713.7,226.4L717.5,229.9L721.3,233.3L725.2,236.8L729.0,240.4L732.8,243.9L736.7,247.5L740.5,251.1L744.3,254.7L748.2,258.4L752.0,262.0"/><path class="simple" style="stroke:#00ACA9" d="M62.0,262.0L65.8,258.4L69.7,254.7L73.5,251.1L77.3,247.5L81.2,243.9L85.0,240.4L88.8,236.8L92.7,233.3L96.5,229.9L100.3,226.4L104.2,223.0L108.0,219.7L111.8,216.4L115.7,213.2L119.5,210.0L123.3,206.9L127.2,203.8L131.0,200.9L134.8,198.0L138.7,195.2L142.5,192.4L146.3,189.8L150.2,187.2L154.0,184.7L157.8,182.3L161.7,180.0L165.5,177.9L169.3,175.8L173.2,173.8L177.0,171.9L180.8,170.2L184.7,168.5L188.5,167.0L192.3,165.6L196.2,164.3L200.0,163.1L203.8,162.0L207.7,161.1L211.5,160.3L215.3,159.6L219.2,159.0L223.0,158.6L226.8,158.3L230.7,158.1L234.5,158.0L238.3,158.1L242.2,158.3L246.0,158.6L249.8,159.0L253.7,159.6L257.5,160.3L261.3,161.1L265.2,162.0L269.0,163.1L272.8,164.3L276.7,165.6L280.5,167.0L284.3,168.5L288.2,170.2L292.0,171.9L295.8,173.8L299.7,175.8L303.5,177.9L307.3,180.0L311.2,182.3L315.0,184.7L318.8,187.2L322.7,189.8L326.5,192.4L330.3,195.2L334.2,198.0L338.0,200.9L341.8,203.8L345.7,206.9L349.5,210.0L353.3,213.2L357.2,216.4L361.0,219.7L364.8,223.0L368.7,226.4L372.5,229.9L376.3,233.3L380.2,236.8L384.0,240.4L387.8,243.9L391.7,247.5L395.5,251.1L399.3,254.7L403.2,258.4L407.0,262.0L410.8,265.6L414.7,269.3L418.5,272.9L422.3,276.5L426.2,280.1L430.0,283.6L433.8,287.2L437.7,290.7L441.5,294.1L445.3,297.6L449.2,301.0L453.0,304.3L456.8,307.6L460.7,310.8L464.5,314.0L468.3,317.1L472.2,320.2L476.0,323.1L479.8,326.0L483.7,328.8L487.5,331.6L491.3,334.2L495.2,336.8L499.0,339.3L502.8,341.7L506.7,344.0L510.5,346.1L514.3,348.2L518.2,350.2L522.0,352.1L525.8,353.8L529.7,355.5L533.5,357.0L537.3,358.4L541.2,359.7L545.0,360.9L548.8,362.0L552.7,362.9L556.5,363.7L560.3,364.4L564.2,365.0L568.0,365.4L571.8,365.7L575.7,365.9L579.5,366.0L583.3,365.9L587.2,365.7L591.0,365.4L594.8,365.0L598.7,364.4L602.5,363.7L606.3,362.9L610.2,362.0L614.0,360.9L617.8,359.7L621.7,358.4L625.5,357.0L629.3,355.5L633.2,353.8L637.0,352.1L640.8,350.2L644.7,348.2L648.5,346.1L652.3,344.0L656.2,341.7L660.0,339.3L663.8,336.8L667.7,334.2L671.5,331.6L675.3,328.8L679.2,326.0L683.0,323.1L686.8,320.2L690.7,317.1L694.5,314.0L698.3,310.8L702.2,307.6L706.0,304.3L709.8,301.0L713.7,297.6L717.5,294.1L721.3,290.7L725.2,287.2L729.0,283.6L732.8,280.1L736.7,276.5L740.5,272.9L744.3,269.3L748.2,265.6L752.0,262.0"/><path class="composee" style="stroke:#00ACA9" d="M62.0,171.9L65.8,166.5L69.7,161.3L73.5,156.1L77.3,151.1L81.2,146.2L85.0,141.5L88.8,136.9L92.7,132.4L96.5,128.1L100.3,124.0L104.2,120.1L108.0,116.3L111.8,112.7L115.7,109.2L119.5,106.0L123.3,103.0L127.2,100.1L131.0,97.4L134.8,95.0L138.7,92.7L142.5,90.7L146.3,88.8L150.2,87.2L154.0,85.8L157.8,84.6L161.7,83.6L165.5,82.9L169.3,82.3L173.2,82.0L177.0,81.9L180.8,82.0L184.7,82.3L188.5,82.9L192.3,83.6L196.2,84.6L200.0,85.8L203.8,87.2L207.7,88.8L211.5,90.7L215.3,92.7L219.2,95.0L223.0,97.4L226.8,100.1L230.7,103.0L234.5,106.0L238.3,109.2L242.2,112.7L246.0,116.3L249.8,120.1L253.7,124.0L257.5,128.1L261.3,132.4L265.2,136.9L269.0,141.5L272.8,146.2L276.7,151.1L280.5,156.1L284.3,161.3L288.2,166.5L292.0,171.9L295.8,177.4L299.7,183.0L303.5,188.7L307.3,194.5L311.2,200.4L315.0,206.3L318.8,212.3L322.7,218.4L326.5,224.5L330.3,230.7L334.2,236.9L338.0,243.2L341.8,249.4L345.7,255.7L349.5,262.0L353.3,268.3L357.2,274.6L361.0,280.8L364.8,287.1L368.7,293.3L372.5,299.5L376.3,305.6L380.2,311.7L384.0,317.7L387.8,323.6L391.7,329.5L395.5,335.3L399.3,341.0L403.2,346.6L407.0,352.1L410.8,357.5L414.7,362.7L418.5,367.9L422.3,372.9L426.2,377.8L430.0,382.5L433.8,387.1L437.7,391.6L441.5,395.9L445.3,400.0L449.2,403.9L453.0,407.7L456.8,411.3L460.7,414.8L464.5,418.0L468.3,421.0L472.2,423.9L476.0,426.6L479.8,429.0L483.7,431.3L487.5,433.3L491.3,435.2L495.2,436.8L499.0,438.2L502.8,439.4L506.7,440.4L510.5,441.1L514.3,441.7L518.2,442.0L522.0,442.1L525.8,442.0L529.7,441.7L533.5,441.1L537.3,440.4L541.2,439.4L545.0,438.2L548.8,436.8L552.7,435.2L556.5,433.3L560.3,431.3L564.2,429.0L568.0,426.6L571.8,423.9L575.7,421.0L579.5,418.0L583.3,414.8L587.2,411.3L591.0,407.7L594.8,403.9L598.7,400.0L602.5,395.9L606.3,391.6L610.2,387.1L614.0,382.5L617.8,377.8L621.7,372.9L625.5,367.9L629.3,362.7L633.2,357.5L637.0,352.1L640.8,346.6L644.7,341.0L648.5,335.3L652.3,329.5L656.2,323.6L660.0,317.7L663.8,311.7L667.7,305.6L671.5,299.5L675.3,293.3L679.2,287.1L683.0,280.8L686.8,274.6L690.7,268.3L694.5,262.0L698.3,255.7L702.2,249.4L706.0,243.2L709.8,236.9L713.7,230.7L717.5,224.5L721.3,218.4L725.2,212.3L729.0,206.3L732.8,200.4L736.7,194.5L740.5,188.7L744.3,183.0L748.2,177.4L752.0,171.9"/><path class="composee" style="stroke:#00ACA9" d="M62.0,352.1L65.8,346.6L69.7,341.0L73.5,335.3L77.3,329.5L81.2,323.6L85.0,317.7L88.8,311.7L92.7,305.6L96.5,299.5L100.3,293.3L104.2,287.1L108.0,280.8L111.8,274.6L115.7,268.3L119.5,262.0L123.3,255.7L127.2,249.4L131.0,243.2L134.8,236.9L138.7,230.7L142.5,224.5L146.3,218.4L150.2,212.3L154.0,206.3L157.8,200.4L161.7,194.5L165.5,188.7L169.3,183.0L173.2,177.4L177.0,171.9L180.8,166.5L184.7,161.3L188.5,156.1L192.3,151.1L196.2,146.2L200.0,141.5L203.8,136.9L207.7,132.4L211.5,128.1L215.3,124.0L219.2,120.1L223.0,116.3L226.8,112.7L230.7,109.2L234.5,106.0L238.3,103.0L242.2,100.1L246.0,97.4L249.8,95.0L253.7,92.7L257.5,90.7L261.3,88.8L265.2,87.2L269.0,85.8L272.8,84.6L276.7,83.6L280.5,82.9L284.3,82.3L288.2,82.0L292.0,81.9L295.8,82.0L299.7,82.3L303.5,82.9L307.3,83.6L311.2,84.6L315.0,85.8L318.8,87.2L322.7,88.8L326.5,90.7L330.3,92.7L334.2,95.0L338.0,97.4L341.8,100.1L345.7,103.0L349.5,106.0L353.3,109.2L357.2,112.7L361.0,116.3L364.8,120.1L368.7,124.0L372.5,128.1L376.3,132.4L380.2,136.9L384.0,141.5L387.8,146.2L391.7,151.1L395.5,156.1L399.3,161.3L403.2,166.5L407.0,171.9L410.8,177.4L414.7,183.0L418.5,188.7L422.3,194.5L426.2,200.4L430.0,206.3L433.8,212.3L437.7,218.4L441.5,224.5L445.3,230.7L449.2,236.9L453.0,243.2L456.8,249.4L460.7,255.7L464.5,262.0L468.3,268.3L472.2,274.6L476.0,280.8L479.8,287.1L483.7,293.3L487.5,299.5L491.3,305.6L495.2,311.7L499.0,317.7L502.8,323.6L506.7,329.5L510.5,335.3L514.3,341.0L518.2,346.6L522.0,352.1L525.8,357.5L529.7,362.7L533.5,367.9L537.3,372.9L541.2,377.8L545.0,382.5L548.8,387.1L552.7,391.6L556.5,395.9L560.3,400.0L564.2,403.9L568.0,407.7L571.8,411.3L575.7,414.8L579.5,418.0L583.3,421.0L587.2,423.9L591.0,426.6L594.8,429.0L598.7,431.3L602.5,433.3L606.3,435.2L610.2,436.8L614.0,438.2L617.8,439.4L621.7,440.4L625.5,441.1L629.3,441.7L633.2,442.0L637.0,442.1L640.8,442.0L644.7,441.7L648.5,441.1L652.3,440.4L656.2,439.4L660.0,438.2L663.8,436.8L667.7,435.2L671.5,433.3L675.3,431.3L679.2,429.0L683.0,426.6L686.8,423.9L690.7,421.0L694.5,418.0L698.3,414.8L702.2,411.3L706.0,407.7L709.8,403.9L713.7,400.0L717.5,395.9L721.3,391.6L725.2,387.1L729.0,382.5L732.8,377.8L736.7,372.9L740.5,367.9L744.3,362.7L748.2,357.5L752.0,352.1"/><path class="simple moins" style="stroke:#F08A00" d="M62.0,171.9L65.8,170.2L69.7,168.5L73.5,167.0L77.3,165.6L81.2,164.3L85.0,163.1L88.8,162.0L92.7,161.1L96.5,160.3L100.3,159.6L104.2,159.0L108.0,158.6L111.8,158.3L115.7,158.1L119.5,158.0L123.3,158.1L127.2,158.3L131.0,158.6L134.8,159.0L138.7,159.6L142.5,160.3L146.3,161.1L150.2,162.0L154.0,163.1L157.8,164.3L161.7,165.6L165.5,167.0L169.3,168.5L173.2,170.2L177.0,171.9L180.8,173.8L184.7,175.8L188.5,177.9L192.3,180.0L196.2,182.3L200.0,184.7L203.8,187.2L207.7,189.8L211.5,192.4L215.3,195.2L219.2,198.0L223.0,200.9L226.8,203.8L230.7,206.9L234.5,210.0L238.3,213.2L242.2,216.4L246.0,219.7L249.8,223.0L253.7,226.4L257.5,229.9L261.3,233.3L265.2,236.8L269.0,240.4L272.8,243.9L276.7,247.5L280.5,251.1L284.3,254.7L288.2,258.4L292.0,262.0L295.8,265.6L299.7,269.3L303.5,272.9L307.3,276.5L311.2,280.1L315.0,283.6L318.8,287.2L322.7,290.7L326.5,294.1L330.3,297.6L334.2,301.0L338.0,304.3L341.8,307.6L345.7,310.8L349.5,314.0L353.3,317.1L357.2,320.2L361.0,323.1L364.8,326.0L368.7,328.8L372.5,331.6L376.3,334.2L380.2,336.8L384.0,339.3L387.8,341.7L391.7,344.0L395.5,346.1L399.3,348.2L403.2,350.2L407.0,352.1L410.8,353.8L414.7,355.5L418.5,357.0L422.3,358.4L426.2,359.7L430.0,360.9L433.8,362.0L437.7,362.9L441.5,363.7L445.3,364.4L449.2,365.0L453.0,365.4L456.8,365.7L460.7,365.9L464.5,366.0L468.3,365.9L472.2,365.7L476.0,365.4L479.8,365.0L483.7,364.4L487.5,363.7L491.3,362.9L495.2,362.0L499.0,360.9L502.8,359.7L506.7,358.4L510.5,357.0L514.3,355.5L518.2,353.8L522.0,352.1L525.8,350.2L529.7,348.2L533.5,346.1L537.3,344.0L541.2,341.7L545.0,339.3L548.8,336.8L552.7,334.2L556.5,331.6L560.3,328.8L564.2,326.0L568.0,323.1L571.8,320.2L575.7,317.1L579.5,314.0L583.3,310.8L587.2,307.6L591.0,304.3L594.8,301.0L598.7,297.6L602.5,294.1L606.3,290.7L610.2,287.2L614.0,283.6L617.8,280.1L621.7,276.5L625.5,272.9L629.3,269.3L633.2,265.6L637.0,262.0L640.8,258.4L644.7,254.7L648.5,251.1L652.3,247.5L656.2,243.9L660.0,240.4L663.8,236.8L667.7,233.3L671.5,229.9L675.3,226.4L679.2,223.0L683.0,219.7L686.8,216.4L690.7,213.2L694.5,210.0L698.3,206.9L702.2,203.8L706.0,200.9L709.8,198.0L713.7,195.2L717.5,192.4L721.3,189.8L725.2,187.2L729.0,184.7L732.8,182.3L736.7,180.0L740.5,177.9L744.3,175.8L748.2,173.8L752.0,171.9"/><path class="simple" style="stroke:#F08A00" d="M62.0,352.1L65.8,353.8L69.7,355.5L73.5,357.0L77.3,358.4L81.2,359.7L85.0,360.9L88.8,362.0L92.7,362.9L96.5,363.7L100.3,364.4L104.2,365.0L108.0,365.4L111.8,365.7L115.7,365.9L119.5,366.0L123.3,365.9L127.2,365.7L131.0,365.4L134.8,365.0L138.7,364.4L142.5,363.7L146.3,362.9L150.2,362.0L154.0,360.9L157.8,359.7L161.7,358.4L165.5,357.0L169.3,355.5L173.2,353.8L177.0,352.1L180.8,350.2L184.7,348.2L188.5,346.1L192.3,344.0L196.2,341.7L200.0,339.3L203.8,336.8L207.7,334.2L211.5,331.6L215.3,328.8L219.2,326.0L223.0,323.1L226.8,320.2L230.7,317.1L234.5,314.0L238.3,310.8L242.2,307.6L246.0,304.3L249.8,301.0L253.7,297.6L257.5,294.1L261.3,290.7L265.2,287.2L269.0,283.6L272.8,280.1L276.7,276.5L280.5,272.9L284.3,269.3L288.2,265.6L292.0,262.0L295.8,258.4L299.7,254.7L303.5,251.1L307.3,247.5L311.2,243.9L315.0,240.4L318.8,236.8L322.7,233.3L326.5,229.9L330.3,226.4L334.2,223.0L338.0,219.7L341.8,216.4L345.7,213.2L349.5,210.0L353.3,206.9L357.2,203.8L361.0,200.9L364.8,198.0L368.7,195.2L372.5,192.4L376.3,189.8L380.2,187.2L384.0,184.7L387.8,182.3L391.7,180.0L395.5,177.9L399.3,175.8L403.2,173.8L407.0,171.9L410.8,170.2L414.7,168.5L418.5,167.0L422.3,165.6L426.2,164.3L430.0,163.1L433.8,162.0L437.7,161.1L441.5,160.3L445.3,159.6L449.2,159.0L453.0,158.6L456.8,158.3L460.7,158.1L464.5,158.0L468.3,158.1L472.2,158.3L476.0,158.6L479.8,159.0L483.7,159.6L487.5,160.3L491.3,161.1L495.2,162.0L499.0,163.1L502.8,164.3L506.7,165.6L510.5,167.0L514.3,168.5L518.2,170.2L522.0,171.9L525.8,173.8L529.7,175.8L533.5,177.9L537.3,180.0L541.2,182.3L545.0,184.7L548.8,187.2L552.7,189.8L556.5,192.4L560.3,195.2L564.2,198.0L568.0,200.9L571.8,203.8L575.7,206.9L579.5,210.0L583.3,213.2L587.2,216.4L591.0,219.7L594.8,223.0L598.7,226.4L602.5,229.9L606.3,233.3L610.2,236.8L614.0,240.4L617.8,243.9L621.7,247.5L625.5,251.1L629.3,254.7L633.2,258.4L637.0,262.0L640.8,265.6L644.7,269.3L648.5,272.9L652.3,276.5L656.2,280.1L660.0,283.6L663.8,287.2L667.7,290.7L671.5,294.1L675.3,297.6L679.2,301.0L683.0,304.3L686.8,307.6L690.7,310.8L694.5,314.0L698.3,317.1L702.2,320.2L706.0,323.1L709.8,326.0L713.7,328.8L717.5,331.6L721.3,334.2L725.2,336.8L729.0,339.3L732.8,341.7L736.7,344.0L740.5,346.1L744.3,348.2L748.2,350.2L752.0,352.1"/><path class="composee" style="stroke:#F08A00" d="M62.0,352.1L65.8,357.5L69.7,362.7L73.5,367.9L77.3,372.9L81.2,377.8L85.0,382.5L88.8,387.1L92.7,391.6L96.5,395.9L100.3,400.0L104.2,403.9L108.0,407.7L111.8,411.3L115.7,414.8L119.5,418.0L123.3,421.0L127.2,423.9L131.0,426.6L134.8,429.0L138.7,431.3L142.5,433.3L146.3,435.2L150.2,436.8L154.0,438.2L157.8,439.4L161.7,440.4L165.5,441.1L169.3,441.7L173.2,442.0L177.0,442.1L180.8,442.0L184.7,441.7L188.5,441.1L192.3,440.4L196.2,439.4L200.0,438.2L203.8,436.8L207.7,435.2L211.5,433.3L215.3,431.3L219.2,429.0L223.0,426.6L226.8,423.9L230.7,421.0L234.5,418.0L238.3,414.8L242.2,411.3L246.0,407.7L249.8,403.9L253.7,400.0L257.5,395.9L261.3,391.6L265.2,387.1L269.0,382.5L272.8,377.8L276.7,372.9L280.5,367.9L284.3,362.7L288.2,357.5L292.0,352.1L295.8,346.6L299.7,341.0L303.5,335.3L307.3,329.5L311.2,323.6L315.0,317.7L318.8,311.7L322.7,305.6L326.5,299.5L330.3,293.3L334.2,287.1L338.0,280.8L341.8,274.6L345.7,268.3L349.5,262.0L353.3,255.7L357.2,249.4L361.0,243.2L364.8,236.9L368.7,230.7L372.5,224.5L376.3,218.4L380.2,212.3L384.0,206.3L387.8,200.4L391.7,194.5L395.5,188.7L399.3,183.0L403.2,177.4L407.0,171.9L410.8,166.5L414.7,161.3L418.5,156.1L422.3,151.1L426.2,146.2L430.0,141.5L433.8,136.9L437.7,132.4L441.5,128.1L445.3,124.0L449.2,120.1L453.0,116.3L456.8,112.7L460.7,109.2L464.5,106.0L468.3,103.0L472.2,100.1L476.0,97.4L479.8,95.0L483.7,92.7L487.5,90.7L491.3,88.8L495.2,87.2L499.0,85.8L502.8,84.6L506.7,83.6L510.5,82.9L514.3,82.3L518.2,82.0L522.0,81.9L525.8,82.0L529.7,82.3L533.5,82.9L537.3,83.6L541.2,84.6L545.0,85.8L548.8,87.2L552.7,88.8L556.5,90.7L560.3,92.7L564.2,95.0L568.0,97.4L571.8,100.1L575.7,103.0L579.5,106.0L583.3,109.2L587.2,112.7L591.0,116.3L594.8,120.1L598.7,124.0L602.5,128.1L606.3,132.4L610.2,136.9L614.0,141.5L617.8,146.2L621.7,151.1L625.5,156.1L629.3,161.3L633.2,166.5L637.0,171.9L640.8,177.4L644.7,183.0L648.5,188.7L652.3,194.5L656.2,200.4L660.0,206.3L663.8,212.3L667.7,218.4L671.5,224.5L675.3,230.7L679.2,236.9L683.0,243.2L686.8,249.4L690.7,255.7L694.5,262.0L698.3,268.3L702.2,274.6L706.0,280.8L709.8,287.1L713.7,293.3L717.5,299.5L721.3,305.6L725.2,311.7L729.0,317.7L732.8,323.6L736.7,329.5L740.5,335.3L744.3,341.0L748.2,346.6L752.0,352.1"/><path class="composee" style="stroke:#F08A00" d="M62.0,442.1L65.8,442.0L69.7,441.7L73.5,441.1L77.3,440.4L81.2,439.4L85.0,438.2L88.8,436.8L92.7,435.2L96.5,433.3L100.3,431.3L104.2,429.0L108.0,426.6L111.8,423.9L115.7,421.0L119.5,418.0L123.3,414.8L127.2,411.3L131.0,407.7L134.8,403.9L138.7,400.0L142.5,395.9L146.3,391.6L150.2,387.1L154.0,382.5L157.8,377.8L161.7,372.9L165.5,367.9L169.3,362.7L173.2,357.5L177.0,352.1L180.8,346.6L184.7,341.0L188.5,335.3L192.3,329.5L196.2,323.6L200.0,317.7L203.8,311.7L207.7,305.6L211.5,299.5L215.3,293.3L219.2,287.1L223.0,280.8L226.8,274.6L230.7,268.3L234.5,262.0L238.3,255.7L242.2,249.4L246.0,243.2L249.8,236.9L253.7,230.7L257.5,224.5L261.3,218.4L265.2,212.3L269.0,206.3L272.8,200.4L276.7,194.5L280.5,188.7L284.3,183.0L288.2,177.4L292.0,171.9L295.8,166.5L299.7,161.3L303.5,156.1L307.3,151.1L311.2,146.2L315.0,141.5L318.8,136.9L322.7,132.4L326.5,128.1L330.3,124.0L334.2,120.1L338.0,116.3L341.8,112.7L345.7,109.2L349.5,106.0L353.3,103.0L357.2,100.1L361.0,97.4L364.8,95.0L368.7,92.7L372.5,90.7L376.3,88.8L380.2,87.2L384.0,85.8L387.8,84.6L391.7,83.6L395.5,82.9L399.3,82.3L403.2,82.0L407.0,81.9L410.8,82.0L414.7,82.3L418.5,82.9L422.3,83.6L426.2,84.6L430.0,85.8L433.8,87.2L437.7,88.8L441.5,90.7L445.3,92.7L449.2,95.0L453.0,97.4L456.8,100.1L460.7,103.0L464.5,106.0L468.3,109.2L472.2,112.7L476.0,116.3L479.8,120.1L483.7,124.0L487.5,128.1L491.3,132.4L495.2,136.9L499.0,141.5L502.8,146.2L506.7,151.1L510.5,156.1L514.3,161.3L518.2,166.5L522.0,171.9L525.8,177.4L529.7,183.0L533.5,188.7L537.3,194.5L541.2,200.4L545.0,206.3L548.8,212.3L552.7,218.4L556.5,224.5L560.3,230.7L564.2,236.9L568.0,243.2L571.8,249.4L575.7,255.7L579.5,262.0L583.3,268.3L587.2,274.6L591.0,280.8L594.8,287.1L598.7,293.3L602.5,299.5L606.3,305.6L610.2,311.7L614.0,317.7L617.8,323.6L621.7,329.5L625.5,335.3L629.3,341.0L633.2,346.6L637.0,352.1L640.8,357.5L644.7,362.7L648.5,367.9L652.3,372.9L656.2,377.8L660.0,382.5L663.8,387.1L667.7,391.6L671.5,395.9L675.3,400.0L679.2,403.9L683.0,407.7L686.8,411.3L690.7,414.8L694.5,418.0L698.3,421.0L702.2,423.9L706.0,426.6L709.8,429.0L713.7,431.3L717.5,433.3L721.3,435.2L725.2,436.8L729.0,438.2L732.8,439.4L736.7,440.4L740.5,441.1L744.3,441.7L748.2,442.0L752.0,442.1"/><path class="simple moins" style="stroke:#3F5FBF" d="M62.0,352.1L65.8,350.2L69.7,348.2L73.5,346.1L77.3,344.0L81.2,341.7L85.0,339.3L88.8,336.8L92.7,334.2L96.5,331.6L100.3,328.8L104.2,326.0L108.0,323.1L111.8,320.2L115.7,317.1L119.5,314.0L123.3,310.8L127.2,307.6L131.0,304.3L134.8,301.0L138.7,297.6L142.5,294.1L146.3,290.7L150.2,287.2L154.0,283.6L157.8,280.1L161.7,276.5L165.5,272.9L169.3,269.3L173.2,265.6L177.0,262.0L180.8,258.4L184.7,254.7L188.5,251.1L192.3,247.5L196.2,243.9L200.0,240.4L203.8,236.8L207.7,233.3L211.5,229.9L215.3,226.4L219.2,223.0L223.0,219.7L226.8,216.4L230.7,213.2L234.5,210.0L238.3,206.9L242.2,203.8L246.0,200.9L249.8,198.0L253.7,195.2L257.5,192.4L261.3,189.8L265.2,187.2L269.0,184.7L272.8,182.3L276.7,180.0L280.5,177.9L284.3,175.8L288.2,173.8L292.0,171.9L295.8,170.2L299.7,168.5L303.5,167.0L307.3,165.6L311.2,164.3L315.0,163.1L318.8,162.0L322.7,161.1L326.5,160.3L330.3,159.6L334.2,159.0L338.0,158.6L341.8,158.3L345.7,158.1L349.5,158.0L353.3,158.1L357.2,158.3L361.0,158.6L364.8,159.0L368.7,159.6L372.5,160.3L376.3,161.1L380.2,162.0L384.0,163.1L387.8,164.3L391.7,165.6L395.5,167.0L399.3,168.5L403.2,170.2L407.0,171.9L410.8,173.8L414.7,175.8L418.5,177.9L422.3,180.0L426.2,182.3L430.0,184.7L433.8,187.2L437.7,189.8L441.5,192.4L445.3,195.2L449.2,198.0L453.0,200.9L456.8,203.8L460.7,206.9L464.5,210.0L468.3,213.2L472.2,216.4L476.0,219.7L479.8,223.0L483.7,226.4L487.5,229.9L491.3,233.3L495.2,236.8L499.0,240.4L502.8,243.9L506.7,247.5L510.5,251.1L514.3,254.7L518.2,258.4L522.0,262.0L525.8,265.6L529.7,269.3L533.5,272.9L537.3,276.5L541.2,280.1L545.0,283.6L548.8,287.2L552.7,290.7L556.5,294.1L560.3,297.6L564.2,301.0L568.0,304.3L571.8,307.6L575.7,310.8L579.5,314.0L583.3,317.1L587.2,320.2L591.0,323.1L594.8,326.0L598.7,328.8L602.5,331.6L606.3,334.2L610.2,336.8L614.0,339.3L617.8,341.7L621.7,344.0L625.5,346.1L629.3,348.2L633.2,350.2L637.0,352.1L640.8,353.8L644.7,355.5L648.5,357.0L652.3,358.4L656.2,359.7L660.0,360.9L663.8,362.0L667.7,362.9L671.5,363.7L675.3,364.4L679.2,365.0L683.0,365.4L686.8,365.7L690.7,365.9L694.5,366.0L698.3,365.9L702.2,365.7L706.0,365.4L709.8,365.0L713.7,364.4L717.5,363.7L721.3,362.9L725.2,362.0L729.0,360.9L732.8,359.7L736.7,358.4L740.5,357.0L744.3,355.5L748.2,353.8L752.0,352.1"/><path class="simple" style="stroke:#3F5FBF" d="M62.0,171.9L65.8,173.8L69.7,175.8L73.5,177.9L77.3,180.0L81.2,182.3L85.0,184.7L88.8,187.2L92.7,189.8L96.5,192.4L100.3,195.2L104.2,198.0L108.0,200.9L111.8,203.8L115.7,206.9L119.5,210.0L123.3,213.2L127.2,216.4L131.0,219.7L134.8,223.0L138.7,226.4L142.5,229.9L146.3,233.3L150.2,236.8L154.0,240.4L157.8,243.9L161.7,247.5L165.5,251.1L169.3,254.7L173.2,258.4L177.0,262.0L180.8,265.6L184.7,269.3L188.5,272.9L192.3,276.5L196.2,280.1L200.0,283.6L203.8,287.2L207.7,290.7L211.5,294.1L215.3,297.6L219.2,301.0L223.0,304.3L226.8,307.6L230.7,310.8L234.5,314.0L238.3,317.1L242.2,320.2L246.0,323.1L249.8,326.0L253.7,328.8L257.5,331.6L261.3,334.2L265.2,336.8L269.0,339.3L272.8,341.7L276.7,344.0L280.5,346.1L284.3,348.2L288.2,350.2L292.0,352.1L295.8,353.8L299.7,355.5L303.5,357.0L307.3,358.4L311.2,359.7L315.0,360.9L318.8,362.0L322.7,362.9L326.5,363.7L330.3,364.4L334.2,365.0L338.0,365.4L341.8,365.7L345.7,365.9L349.5,366.0L353.3,365.9L357.2,365.7L361.0,365.4L364.8,365.0L368.7,364.4L372.5,363.7L376.3,362.9L380.2,362.0L384.0,360.9L387.8,359.7L391.7,358.4L395.5,357.0L399.3,355.5L403.2,353.8L407.0,352.1L410.8,350.2L414.7,348.2L418.5,346.1L422.3,344.0L426.2,341.7L430.0,339.3L433.8,336.8L437.7,334.2L441.5,331.6L445.3,328.8L449.2,326.0L453.0,323.1L456.8,320.2L460.7,317.1L464.5,314.0L468.3,310.8L472.2,307.6L476.0,304.3L479.8,301.0L483.7,297.6L487.5,294.1L491.3,290.7L495.2,287.2L499.0,283.6L502.8,280.1L506.7,276.5L510.5,272.9L514.3,269.3L518.2,265.6L522.0,262.0L525.8,258.4L529.7,254.7L533.5,251.1L537.3,247.5L541.2,243.9L545.0,240.4L548.8,236.8L552.7,233.3L556.5,229.9L560.3,226.4L564.2,223.0L568.0,219.7L571.8,216.4L575.7,213.2L579.5,210.0L583.3,206.9L587.2,203.8L591.0,200.9L594.8,198.0L598.7,195.2L602.5,192.4L606.3,189.8L610.2,187.2L614.0,184.7L617.8,182.3L621.7,180.0L625.5,177.9L629.3,175.8L633.2,173.8L637.0,171.9L640.8,170.2L644.7,168.5L648.5,167.0L652.3,165.6L656.2,164.3L660.0,163.1L663.8,162.0L667.7,161.1L671.5,160.3L675.3,159.6L679.2,159.0L683.0,158.6L686.8,158.3L690.7,158.1L694.5,158.0L698.3,158.1L702.2,158.3L706.0,158.6L709.8,159.0L713.7,159.6L717.5,160.3L721.3,161.1L725.2,162.0L729.0,163.1L732.8,164.3L736.7,165.6L740.5,167.0L744.3,168.5L748.2,170.2L752.0,171.9"/><path class="composee" style="stroke:#3F5FBF" d="M62.0,171.9L65.8,177.4L69.7,183.0L73.5,188.7L77.3,194.5L81.2,200.4L85.0,206.3L88.8,212.3L92.7,218.4L96.5,224.5L100.3,230.7L104.2,236.9L108.0,243.2L111.8,249.4L115.7,255.7L119.5,262.0L123.3,268.3L127.2,274.6L131.0,280.8L134.8,287.1L138.7,293.3L142.5,299.5L146.3,305.6L150.2,311.7L154.0,317.7L157.8,323.6L161.7,329.5L165.5,335.3L169.3,341.0L173.2,346.6L177.0,352.1L180.8,357.5L184.7,362.7L188.5,367.9L192.3,372.9L196.2,377.8L200.0,382.5L203.8,387.1L207.7,391.6L211.5,395.9L215.3,400.0L219.2,403.9L223.0,407.7L226.8,411.3L230.7,414.8L234.5,418.0L238.3,421.0L242.2,423.9L246.0,426.6L249.8,429.0L253.7,431.3L257.5,433.3L261.3,435.2L265.2,436.8L269.0,438.2L272.8,439.4L276.7,440.4L280.5,441.1L284.3,441.7L288.2,442.0L292.0,442.1L295.8,442.0L299.7,441.7L303.5,441.1L307.3,440.4L311.2,439.4L315.0,438.2L318.8,436.8L322.7,435.2L326.5,433.3L330.3,431.3L334.2,429.0L338.0,426.6L341.8,423.9L345.7,421.0L349.5,418.0L353.3,414.8L357.2,411.3L361.0,407.7L364.8,403.9L368.7,400.0L372.5,395.9L376.3,391.6L380.2,387.1L384.0,382.5L387.8,377.8L391.7,372.9L395.5,367.9L399.3,362.7L403.2,357.5L407.0,352.1L410.8,346.6L414.7,341.0L418.5,335.3L422.3,329.5L426.2,323.6L430.0,317.7L433.8,311.7L437.7,305.6L441.5,299.5L445.3,293.3L449.2,287.1L453.0,280.8L456.8,274.6L460.7,268.3L464.5,262.0L468.3,255.7L472.2,249.4L476.0,243.2L479.8,236.9L483.7,230.7L487.5,224.5L491.3,218.4L495.2,212.3L499.0,206.3L502.8,200.4L506.7,194.5L510.5,188.7L514.3,183.0L518.2,177.4L522.0,171.9L525.8,166.5L529.7,161.3L533.5,156.1L537.3,151.1L541.2,146.2L545.0,141.5L548.8,136.9L552.7,132.4L556.5,128.1L560.3,124.0L564.2,120.1L568.0,116.3L571.8,112.7L575.7,109.2L579.5,106.0L583.3,103.0L587.2,100.1L591.0,97.4L594.8,95.0L598.7,92.7L602.5,90.7L606.3,88.8L610.2,87.2L614.0,85.8L617.8,84.6L621.7,83.6L625.5,82.9L629.3,82.3L633.2,82.0L637.0,81.9L640.8,82.0L644.7,82.3L648.5,82.9L652.3,83.6L656.2,84.6L660.0,85.8L663.8,87.2L667.7,88.8L671.5,90.7L675.3,92.7L679.2,95.0L683.0,97.4L686.8,100.1L690.7,103.0L694.5,106.0L698.3,109.2L702.2,112.7L706.0,116.3L709.8,120.1L713.7,124.0L717.5,128.1L721.3,132.4L725.2,136.9L729.0,141.5L732.8,146.2L736.7,151.1L740.5,156.1L744.3,161.3L748.2,166.5L752.0,171.9"/><path class="composee" style="stroke:#3F5FBF" d="M62.0,81.9L65.8,82.0L69.7,82.3L73.5,82.9L77.3,83.6L81.2,84.6L85.0,85.8L88.8,87.2L92.7,88.8L96.5,90.7L100.3,92.7L104.2,95.0L108.0,97.4L111.8,100.1L115.7,103.0L119.5,106.0L123.3,109.2L127.2,112.7L131.0,116.3L134.8,120.1L138.7,124.0L142.5,128.1L146.3,132.4L150.2,136.9L154.0,141.5L157.8,146.2L161.7,151.1L165.5,156.1L169.3,161.3L173.2,166.5L177.0,171.9L180.8,177.4L184.7,183.0L188.5,188.7L192.3,194.5L196.2,200.4L200.0,206.3L203.8,212.3L207.7,218.4L211.5,224.5L215.3,230.7L219.2,236.9L223.0,243.2L226.8,249.4L230.7,255.7L234.5,262.0L238.3,268.3L242.2,274.6L246.0,280.8L249.8,287.1L253.7,293.3L257.5,299.5L261.3,305.6L265.2,311.7L269.0,317.7L272.8,323.6L276.7,329.5L280.5,335.3L284.3,341.0L288.2,346.6L292.0,352.1L295.8,357.5L299.7,362.7L303.5,367.9L307.3,372.9L311.2,377.8L315.0,382.5L318.8,387.1L322.7,391.6L326.5,395.9L330.3,400.0L334.2,403.9L338.0,407.7L341.8,411.3L345.7,414.8L349.5,418.0L353.3,421.0L357.2,423.9L361.0,426.6L364.8,429.0L368.7,431.3L372.5,433.3L376.3,435.2L380.2,436.8L384.0,438.2L387.8,439.4L391.7,440.4L395.5,441.1L399.3,441.7L403.2,442.0L407.0,442.1L410.8,442.0L414.7,441.7L418.5,441.1L422.3,440.4L426.2,439.4L430.0,438.2L433.8,436.8L437.7,435.2L441.5,433.3L445.3,431.3L449.2,429.0L453.0,426.6L456.8,423.9L460.7,421.0L464.5,418.0L468.3,414.8L472.2,411.3L476.0,407.7L479.8,403.9L483.7,400.0L487.5,395.9L491.3,391.6L495.2,387.1L499.0,382.5L502.8,377.8L506.7,372.9L510.5,367.9L514.3,362.7L518.2,357.5L522.0,352.1L525.8,346.6L529.7,341.0L533.5,335.3L537.3,329.5L541.2,323.6L545.0,317.7L548.8,311.7L552.7,305.6L556.5,299.5L560.3,293.3L564.2,287.1L568.0,280.8L571.8,274.6L575.7,268.3L579.5,262.0L583.3,255.7L587.2,249.4L591.0,243.2L594.8,236.9L598.7,230.7L602.5,224.5L606.3,218.4L610.2,212.3L614.0,206.3L617.8,200.4L621.7,194.5L625.5,188.7L629.3,183.0L633.2,177.4L637.0,171.9L640.8,166.5L644.7,161.3L648.5,156.1L652.3,151.1L656.2,146.2L660.0,141.5L663.8,136.9L667.7,132.4L671.5,128.1L675.3,124.0L679.2,120.1L683.0,116.3L686.8,112.7L690.7,109.2L694.5,106.0L698.3,103.0L702.2,100.1L706.0,97.4L709.8,95.0L713.7,92.7L717.5,90.7L721.3,88.8L725.2,87.2L729.0,85.8L732.8,84.6L736.7,83.6L740.5,82.9L744.3,82.3L748.2,82.0L752.0,81.9"/><path class="sortie" d="M62.0,81.9L63.9,81.9L65.8,82.0L67.8,82.1L69.7,82.3L71.6,82.6L73.5,82.9L75.4,83.2L77.3,83.6L79.2,84.1L81.2,84.6L83.1,85.2L85.0,85.8L86.9,86.5L88.8,87.2L90.8,88.0L92.7,88.8L94.6,89.7L96.5,90.7L98.4,91.7L100.3,92.7L102.2,93.8L104.2,95.0L106.1,96.2L108.0,97.4L109.9,98.7L111.8,100.1L113.8,101.5L115.7,103.0L117.6,104.5L119.5,106.0L121.4,104.5L123.3,103.0L125.2,101.5L127.2,100.1L129.1,98.7L131.0,97.4L132.9,96.2L134.8,95.0L136.8,93.8L138.7,92.7L140.6,91.7L142.5,90.7L144.4,89.7L146.3,88.8L148.2,88.0L150.2,87.2L152.1,86.5L154.0,85.8L155.9,85.2L157.8,84.6L159.8,84.1L161.7,83.6L163.6,83.2L165.5,82.9L167.4,82.6L169.3,82.3L171.2,82.1L173.2,82.0L175.1,81.9L177.0,81.9L178.9,81.9L180.8,82.0L182.8,82.1L184.7,82.3L186.6,82.6L188.5,82.9L190.4,83.2L192.3,83.6L194.2,84.1L196.2,84.6L198.1,85.2L200.0,85.8L201.9,86.5L203.8,87.2L205.8,88.0L207.7,88.8L209.6,89.7L211.5,90.7L213.4,91.7L215.3,92.7L217.2,93.8L219.2,95.0L221.1,96.2L223.0,97.4L224.9,98.7L226.8,100.1L228.8,101.5L230.7,103.0L232.6,104.5L234.5,106.0L236.4,104.5L238.3,103.0L240.2,101.5L242.2,100.1L244.1,98.7L246.0,97.4L247.9,96.2L249.8,95.0L251.8,93.8L253.7,92.7L255.6,91.7L257.5,90.7L259.4,89.7L261.3,88.8L263.2,88.0L265.2,87.2L267.1,86.5L269.0,85.8L270.9,85.2L272.8,84.6L274.8,84.1L276.7,83.6L278.6,83.2L280.5,82.9L282.4,82.6L284.3,82.3L286.2,82.1L288.2,82.0L290.1,81.9L292.0,81.9L293.9,81.9L295.8,82.0L297.8,82.1L299.7,82.3L301.6,82.6L303.5,82.9L305.4,83.2L307.3,83.6L309.2,84.1L311.2,84.6L313.1,85.2L315.0,85.8L316.9,86.5L318.8,87.2L320.8,88.0L322.7,88.8L324.6,89.7L326.5,90.7L328.4,91.7L330.3,92.7L332.2,93.8L334.2,95.0L336.1,96.2L338.0,97.4L339.9,98.7L341.8,100.1L343.8,101.5L345.7,103.0L347.6,104.5L349.5,106.0L351.4,104.5L353.3,103.0L355.2,101.5L357.2,100.1L359.1,98.7L361.0,97.4L362.9,96.2L364.8,95.0L366.8,93.8L368.7,92.7L370.6,91.7L372.5,90.7L374.4,89.7L376.3,88.8L378.2,88.0L380.2,87.2L382.1,86.5L384.0,85.8L385.9,85.2L387.8,84.6L389.8,84.1L391.7,83.6L393.6,83.2L395.5,82.9L397.4,82.6L399.3,82.3L401.2,82.1L403.2,82.0L405.1,81.9L407.0,81.9L408.9,81.9L410.8,82.0L412.8,82.1L414.7,82.3L416.6,82.6L418.5,82.9L420.4,83.2L422.3,83.6L424.3,84.1L426.2,84.6L428.1,85.2L430.0,85.8L431.9,86.5L433.8,87.2L435.7,88.0L437.7,88.8L439.6,89.7L441.5,90.7L443.4,91.7L445.3,92.7L447.3,93.8L449.2,95.0L451.1,96.2L453.0,97.4L454.9,98.7L456.8,100.1L458.7,101.5L460.7,103.0L462.6,104.5L464.5,106.0L466.4,104.5L468.3,103.0L470.2,101.5L472.2,100.1L474.1,98.7L476.0,97.4L477.9,96.2L479.8,95.0L481.8,93.8L483.7,92.7L485.6,91.7L487.5,90.7L489.4,89.7L491.3,88.8L493.2,88.0L495.2,87.2L497.1,86.5L499.0,85.8L500.9,85.2L502.8,84.6L504.8,84.1L506.7,83.6L508.6,83.2L510.5,82.9L512.4,82.6L514.3,82.3L516.2,82.1L518.2,82.0L520.1,81.9L522.0,81.9L523.9,81.9L525.8,82.0L527.8,82.1L529.7,82.3L531.6,82.6L533.5,82.9L535.4,83.2L537.3,83.6L539.2,84.1L541.2,84.6L543.1,85.2L545.0,85.8L546.9,86.5L548.8,87.2L550.8,88.0L552.7,88.8L554.6,89.7L556.5,90.7L558.4,91.7L560.3,92.7L562.2,93.8L564.2,95.0L566.1,96.2L568.0,97.4L569.9,98.7L571.8,100.1L573.8,101.5L575.7,103.0L577.6,104.5L579.5,106.0L581.4,104.5L583.3,103.0L585.2,101.5L587.2,100.1L589.1,98.7L591.0,97.4L592.9,96.2L594.8,95.0L596.8,93.8L598.7,92.7L600.6,91.7L602.5,90.7L604.4,89.7L606.3,88.8L608.2,88.0L610.2,87.2L612.1,86.5L614.0,85.8L615.9,85.2L617.8,84.6L619.8,84.1L621.7,83.6L623.6,83.2L625.5,82.9L627.4,82.6L629.3,82.3L631.2,82.1L633.2,82.0L635.1,81.9L637.0,81.9L638.9,81.9L640.8,82.0L642.8,82.1L644.7,82.3L646.6,82.6L648.5,82.9L650.4,83.2L652.3,83.6L654.2,84.1L656.2,84.6L658.1,85.2L660.0,85.8L661.9,86.5L663.8,87.2L665.8,88.0L667.7,88.8L669.6,89.7L671.5,90.7L673.4,91.7L675.3,92.7L677.2,93.8L679.2,95.0L681.1,96.2L683.0,97.4L684.9,98.7L686.8,100.1L688.8,101.5L690.7,103.0L692.6,104.5L694.5,106.0L696.4,104.5L698.3,103.0L700.2,101.5L702.2,100.1L704.1,98.7L706.0,97.4L707.9,96.2L709.8,95.0L711.7,93.8L713.7,92.7L715.6,91.7L717.5,90.7L719.4,89.7L721.3,88.8L723.3,88.0L725.2,87.2L727.1,86.5L729.0,85.8L730.9,85.2L732.8,84.6L734.8,84.1L736.7,83.6L738.6,83.2L740.5,82.9L742.4,82.6L744.3,82.3L746.2,82.1L748.2,82.0L750.1,81.9L752.0,81.9"/><text class="nom-courbe" x="177.0" y="72.9" style="fill:#00ACA9">u<tspan class="ind" dy="4">AB</tspan></text><text class="nom-courbe" x="292.0" y="72.9" style="fill:#00ACA9">u<tspan class="ind" dy="4">AC</tspan></text><text class="nom-courbe" x="522.0" y="72.9" style="fill:#F08A00">u<tspan class="ind" dy="4">BA</tspan></text><text class="nom-courbe" x="407.0" y="72.9" style="fill:#F08A00">u<tspan class="ind" dy="4">BC</tspan></text><text class="nom-courbe" x="637.0" y="72.9" style="fill:#3F5FBF">u<tspan class="ind" dy="4">CA</tspan></text><text class="nom-courbe" x="79.6" y="72.9" style="fill:#3F5FBF">u<tspan class="ind" dy="4">CB</tspan></text>
+  <g class="fragment" data-fragment-index="1"><path class="commutation fort" d="M119.5,40 V262 M234.5,40 V262"/><path class="fin-trait" d="M121.5,48 H232.5" marker-start="url(#m53)" marker-end="url(#m53)"/><text class="gras milieu" x="177.0" y="38">period π/3</text></g>
+  <g class="fragment" data-fragment-index="2"><path class="axe-sym" d="M177.0,81.9 V478"/><text class="t-sym milieu" x="119.5" y="500">−π/6</text><text class="t-sym milieu" x="177.0" y="500">0</text><text class="t-sym milieu" x="234.5" y="500">π/6</text><text class="t-sym fin" x="54" y="500">α</text></g>
+  <g class="fragment" data-fragment-index="4"><path class="moy" d="M62,90.0 H752.0"/><text class="t-sym" x="757.0" y="96.0">⟨u⟩</text></g>
+</svg></div>
+```
+:::
+::: {.column width="43%"}
+::: {.fragment fragment-index=1}
+**1. Periodicity**: six identical arcs, so one period of $\pi/3$ is enough
+:::
+
+::: {.fragment fragment-index=2}
+**2. Origin on a crest**: $\alpha = \theta - \frac{\pi}{3}$
+
+$$u = u_{AB} = \hat U\cos\alpha, \quad \alpha\in\left[-\tfrac{\pi}{6},\tfrac{\pi}{6}\right]$$
+:::
+
+::: {.fragment fragment-index=3}
+**3. Parity**: both halves are equal
+
+$$\langle u\rangle = \frac{1}{\pi/3}\times 2\int_0^{\pi/6}\hat U\cos\alpha\,\mathrm{d}\alpha$$
+
+$$\langle u\rangle = \frac{6\hat U}{\pi}\sin\frac{\pi}{6}, \quad \sin\frac{\pi}{6} = \frac12$$
+:::
+
+::: {.fragment .result fragment-index=4}
+$$\langle u\rangle = \frac{3\hat U}{\pi} = \frac{3\sqrt2}{\pi}\,U \approx 1.35\,U$$
+:::
+:::
+:::
+
+::: {.notes}
+The calculation will be done again in tutorials. Ripple: u varies between 0.87 Û (= Û cos π/6) and Û, versus 0 to V̂ in single-phase.
+
+Diodes: maximum reverse voltage U√2, conduction during 1/3 of the time.
+:::
+
+## Three-phase bridge: input current {#pd3-courant}
+
+```{=html}
+<div class="pd3" data-mode="courant"></div>
+```
+
+::: {.fragment .analogie}
+Same shape as the **line-to-line voltages** of the three-phase inverter, same calculation ([details](#fondamental-u)): $\hat I_1 = \frac{2\sqrt3}{\pi}\,I_{dc}$
+:::
+
+::: {.columns .calcul .fp3}
+::: {.column .fragment width="30%"}
+**RMS current**
+
+$\pm I_{dc}$ during $2/3$ of the time:
+
+$$I = \sqrt{\tfrac{2}{3}}\,I_{dc}$$
+:::
+::: {.column .fragment width="37%"}
+**Powers**
+
+$$P = \langle u\rangle I_{dc} = \tfrac{3\sqrt2}{\pi}\,U I_{dc}$$
+
+$$S = \sqrt3\,U I = \sqrt2\,U I_{dc}$$
+:::
+::: {.column .fragment width="33%"}
+**Power factor**
+
+::: {.result}
+$$f_p = \frac{P}{S} = \frac{3}{\pi} \approx 0.955$$
+:::
+
+PD2: 0.90 · [12-pulse](#annexe-dodeca): 0.99
+:::
+:::
+
+
+::: {.notes}
+The current of a line equals + I_dc when its top diode conducts, − I_dc when the bottom one conducts, and 0 the rest of the time. Buttons A, B, C show that the three currents are identical, shifted by 2π/3.
+
+Analogy with the full-wave three-phase inverter: the line-to-line voltage also equals + E, 0 or − E, with steps of 2π/3, and its fundamental is 2√3/π E. Just replace E with I_dc. (The phase voltages, on the other hand, have four levels: ± E/3 and ± 2E/3.)
+
+The fundamental is in phase with the phase voltage: cos φ₁ = 1. Amplitude 2√3/π I_dc, i.e. I₁ = √6/π I_dc. We find again f_p = I₁/I = 3/π. Harmonics 3 and multiples of 3 are zero.
+
+Ideal source and diodes, constant load current.
+:::
+
+## Controlled rectification {.annonce rubrique="Controlled rectification"}
+
+## Reminder: the thyristor
+
+<!-- copie de « Interrupteurs : le thyristor » (introduction), avec ses propres identifiants SVG -->
+
+::: {.columns}
+::: {.column width="50%"}
+```{=html}
+<div class="composant" data-composant="thyristor">
+<svg id="sw-thyristor-rappel" class="schema" viewBox="0 0 500 430" role="img" aria-label="Symbol and ideal characteristic of the thyristor">
+  <defs>
+    <marker id="sw-thyristor-rappel-noir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+    <marker id="sw-thyristor-rappel-or" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E84E0F"/></marker>
+  </defs>
+  <!-- symbole -->
+  <g class="trait">
+    <circle class="plein" cx="60" cy="70" r="5"/><circle class="plein" cx="440" cy="70" r="5"/>
+    <path d="M60,70 H440 M272,42 V98"/><path class="grille" d="M272,70 L304,30 H330"/><path class="plein" d="M228,42 V98 L272,70 z"/>
+  </g>
+  <text class="borne fin" x="46" y="78">A</text><text class="borne" x="454" y="78">K</text>
+  <path class="fin-trait" d="M75,70 H125" marker-end="url(#sw-thyristor-rappel-noir)"/><text class="var milieu" x="105" y="58">i</text>
+  <path class="fin-trait" d="M425,122 H75" marker-end="url(#sw-thyristor-rappel-noir)"/><text class="var milieu" x="250" y="142">v</text>
+  <!-- trajets suivis par les flèches de courant -->
+  <path class="chemin" data-chemin="principal" d="M60,70 H440"/>
+  <text class="borne grille" x="338" y="38">G</text>
+  <text class="petit milieu" x="250" y="192">A: anode · K: cathode · G: gate</text>
+  <!-- caractéristique : origine en (250, 325) -->
+  <path class="fin-trait" d="M30,325 H485" marker-end="url(#sw-thyristor-rappel-noir)"/><text class="var" x="472" y="313">v</text>
+  <path class="fin-trait" d="M250,425 V207" marker-end="url(#sw-thyristor-rappel-noir)"/><text class="var fin" x="238" y="222">i</text>
+  <path class="bloque" d="M45,325 H455"/>
+  <text class="t-bloque milieu" x="150" y="313">off</text>
+  <path class="passant" d="M250,325 V225"/><text class="t-passant" x="262" y="240">on</text>
+  <!-- amorçage commandé -->
+  <g class="fragment" data-fragment-index="1">
+    <path class="transition tirets" d="M418,318 C330,313 272,313 258,262" marker-end="url(#sw-thyristor-rappel-or)"/>
+    <text class="t-transition" x="318" y="285">pulse <tspan class="var">i</tspan><tspan class="ind" dy="5">G</tspan></text>
+  </g>
+  <g class="fragment" data-fragment-index="2"><path class="fin-trait" d="M62,315 V335"/><text class="milieu" x="62" y="358">−<tspan class="var">V</tspan><tspan class="ind" dy="5">RRM</tspan></text></g>
+  <g class="fragment" data-fragment-index="2"><path class="fin-trait" d="M440,315 V335"/><text class="milieu" x="440" y="358"><tspan class="var">V</tspan><tspan class="ind" dy="5">DRM</tspan></text></g>
+</svg>
+</div>
+```
+:::
+::: {.column width="50%"}
+::: {.fragment fragment-index=1}
+**Control: turn-on only**
+
+- turn-on: $v>0$ **and** a current pulse $i_G$ on the gate
+- turn-off: spontaneous, when $i$ falls to zero
+:::
+
+::: {.fragment fragment-index=2}
+**Maximum ratings**
+
+```{=html}
+<table class="limites thyristor">
+<thead><tr><th>Quantity</th><th>Symbol</th><th>Definition</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td rowspan="2">Voltage</td><td><i>V</i><sub>RRM</sub></td><td>repetitive reverse</td><td>—</td></tr>
+<tr><td><i>V</i><sub>DRM</sub></td><td>repetitive forward (off-state)</td><td>—</td></tr>
+<tr><td rowspan="3">Forward current</td><td><i>I</i><sub>T(AV)</sub></td><td>average (half-wave, R load)</td><td>1045 A</td></tr>
+<tr><td><i>I</i><sub>T(RMS)</sub></td><td>RMS</td><td>1641 A</td></tr>
+<tr><td><i>I</i><sub>T</sub></td><td>continuous DC</td><td>1450 A</td></tr>
+<tr><td>Temperature</td><td><i>T</i><sub>j</sub></td><td>junction, in operation</td><td>—</td></tr>
+</tbody>
+</table>
+<p class="note-limites">Example: power thyristor, <i>T</i><sub>case</sub> = 60 °C, double-side cooled. Single-side cooled: 675 A, 1060 A and 862 A. Cooling sets the allowed current.</p>
+```
+:::
+:::
+:::
+
+## Three-phase thyristor bridge (PD3)
+
+```{=html}
+<div class="pd3" data-mode="thyristor"></div>
+```
+
+::: {.fragment .analogie}
+[Firing delay angle]{.alert} $\psi$: counted from the **natural** commutation, that of the diodes
+:::
+
+::: {.notes}
+To define ψ: pause, show « Diode bridge and ψ », then move the delay slider. With ψ = 0, we get exactly the diode bridge.
+
+The thyristor being fired takes over the current, and the one that was conducting in the same group turns off.
+
+Gate Gₙ controls thyristor Tₙ, one pulse every π/3, in the order T₁, T₂, …, T₆. In practice, a confirmation pulse is also sent to the previous thyristor, so that two thyristors are fired at start-up.
+
+Ideal grid and thyristors, constant load current. In reality, ψ stays below 180° to give the thyristor time to turn off.
+:::
+
+## Thyristor bridge: average voltage
+
+::: {.columns .calcul .etapes}
+::: {.column width="55%"}
+```{=html}
+<div class="pd3-fixe pd3-moy"><svg class="schema" viewBox="0 -4 800 532" role="img" aria-label="Output voltage of the thyristor bridge over the voltages, averaging interval shifted by the delay">
+  <g class="fragment" data-fragment-index="3" data-r="aire"></g><g data-r="canevas"></g><g data-r="sortie"></g><g class="fragment" data-fragment-index="1" data-r="periode"></g><g class="fragment" data-fragment-index="2" data-r="origine"></g><g class="fragment" data-fragment-index="4" data-r="moyenne"></g>
+</svg><div class="etat-anim fragment" data-fragment-index="4" data-r="texte"></div></div>
+```
+:::
+::: {.column width="45%"}
+::: {.fragment fragment-index=1}
+**1. Periodicity**: one arc of $u_{AB}$ is enough, the one where $T_1$ and $T_6$ conduct
+:::
+
+::: {.fragment fragment-index=2}
+**2. Origin on the crest of $u_{AB}$**
+
+$$u = \hat U\cos\alpha, \quad \alpha\in\left[\psi-\tfrac{\pi}{6},\ \psi+\tfrac{\pi}{6}\right]$$
+:::
+
+::: {.fragment fragment-index=3}
+**3. Integration**: no more parity here
+
+$$\langle u\rangle = \frac{1}{\pi/3}\int_{\psi-\pi/6}^{\psi+\pi/6}\hat U\cos\alpha\,\mathrm{d}\alpha$$
+
+$$= \tfrac{3\hat U}{\pi}\left[\sin\!\left(\psi+\tfrac{\pi}{6}\right)-\sin\!\left(\psi-\tfrac{\pi}{6}\right)\right]$$
+
+$$= \tfrac{3\hat U}{\pi}\times 2\sin\tfrac{\pi}{6}\,\cos\psi$$
+:::
+
+::: {.fragment .result fragment-index=4}
+$$\langle u\rangle = \frac{3\hat U}{\pi}\cos\psi \approx 1.35\,U\cos\psi$$
+:::
+:::
+:::
+
+::: {.notes}
+Formula used: sin(a+b) − sin(a−b) = 2 sin b cos a, with a = ψ and b = π/6.
+
+The « Diode bridge and ψ » button overlays the diode bridge voltage and shows ψ, counted from the natural commutation (θ = π/6), as on the animation slide.
+
+With ψ = 0, we get the diode bridge back. Move the slider: at 60°, u touches zero; at 90°, the two areas cancel out and the average is zero; beyond, it is negative.
+
+Continuous conduction is assumed (constant load current).
+:::
+
+## Thyristor bridge: input current
+
+```{=html}
+<div class="pd3" data-mode="thyristor-courant"></div>
+```
+
+::: {.fragment .analogie}
+Same current as with diodes, **delayed by $\psi$**: phase shift of the fundamental $\varphi_1 = \psi$
+:::
+
+::: {.notes}
+Show « Fundamental »: the orange marks show the phase shift between the crest of v and that of the fundamental of i. Buttons A, B, C show the three phases.
+:::
+
+## Thyristor bridge: power factor
+
+::: {.columns .calcul .etapes}
+::: {.column width="50%"}
+::: {.fragment fragment-index=1}
+**1. Fundamental of the current**
+
+Origin at the middle of the $+I_{dc}$ step:
+
+$$\hat I_1 = \frac{2}{\pi}\int_{-\pi/3}^{\pi/3} I_{dc}\cos\alpha\,\mathrm{d}\alpha = \frac{2\sqrt3}{\pi}\,I_{dc}$$
+
+$$I_1 = \frac{\hat I_1}{\sqrt2} = \frac{\sqrt6}{\pi}\,I_{dc}, \qquad \varphi_1 = \psi$$
+:::
+
+::: {.fragment fragment-index=2}
+**2. Active power**: only $i_1$ contributes
+
+$$P = \sqrt3\,U I_1\cos\varphi_1 = \frac{3\sqrt2}{\pi}\,U I_{dc}\cos\psi$$
+
+[Check on the DC side: $P = \langle u\rangle I_{dc}$]{.legende}
+:::
+
+::: {.fragment fragment-index=3}
+**3. Apparent power**
+
+$$I = \sqrt{\tfrac{2}{3}}\,I_{dc} \quad\Rightarrow\quad S = \sqrt3\,U I = \sqrt2\,U I_{dc}$$
+:::
+:::
+::: {.column width="50%"}
+::: {.fragment fragment-index=4}
+**4. Power factor**
+
+::: {.result}
+$$f_p = \frac{P}{S} = \underbrace{\frac{3}{\pi}}_{\text{harmonics}}\ \underbrace{\cos\psi}_{\text{phase shift}} \approx 0.955\cos\psi$$
+:::
+:::
+
+::: {.fragment fragment-index=5}
+**5. Reactive power**: maximum at $\psi = \pi/2$
+
+$$Q = \sqrt3\,U I_1\sin\psi = P\tan\psi$$
+:::
+
+::: {.fragment fragment-index=6}
+**6. Distortion power**: $S^2 = P^2 + Q^2 + D^2$
+
+$$D = \sqrt3\,U\sqrt{I^2 - I_1^2} \approx 0.30\,S$$
+
+Due to the current **harmonics**: it does not depend on $\psi$
+:::
+:::
+:::
+
+::: {.notes}
+Integral: two identical half-cycles, hence the factor 2/π; ∫cos α between −π/3 and π/3 equals 2 sin(π/3) = √3.
+
+I₁/I = 3/π does not depend on ψ: the shape of the current does not change, only the phase shift does.
+
+Q is maximum at ψ = π/2 for a given current I_dc. Beyond, P becomes negative: f_p < 0 reflects power being sent back to the grid.
+
+Distortion power: D = S √(1 − 9/π²) ≈ 0.30 S. The delay ψ only shares the rest between P and Q: P² + Q² = (3/π)² S² is constant for a given I_dc. At ψ = π/2, P = 0: only Q and D remain. Same value of D as with diodes (ψ = 0).
+:::
+
+## Rectifier or line-commutated inverter {#onduleur-assiste}
+
+::: {.columns .calcul}
+::: {.column width="45%"}
+```{=html}
+<svg class="schema" viewBox="-22 -24 500 354" role="img" aria-label="Average voltage versus firing delay: positive before 90 degrees, negative after">
+  <rect x="60" y="35" width="175" height="240" style="fill:rgba(99,0,60,0.10)"/><rect x="235" y="35" width="175" height="240" style="fill:rgba(0,172,169,0.16)"/>
+  <text class="gras milieu" x="147" y="3" style="fill:#63003C">voltage<tspan x="147" dy="22">rectifier</tspan></text><text class="gras milieu" x="322" y="3" style="fill:#00827F">current<tspan x="322" dy="22">inverter</tspan></text>
+  <path class="fin-trait" d="M60,155 H440 M60,285 V30"/><path d="M60.0,45.0L65.8,45.2L71.7,45.6L77.5,46.4L83.3,47.4L89.2,48.7L95.0,50.4L100.8,52.3L106.7,54.5L112.5,57.0L118.3,59.7L124.2,62.7L130.0,66.0L135.8,69.5L141.7,73.3L147.5,77.2L153.3,81.4L159.2,85.8L165.0,90.3L170.8,95.1L176.7,100.0L182.5,105.1L188.3,110.3L194.2,115.6L200.0,121.0L205.8,126.5L211.7,132.1L217.5,137.8L223.3,143.5L229.2,149.2L235.0,155.0L240.8,160.8L246.7,166.5L252.5,172.2L258.3,177.9L264.2,183.5L270.0,189.0L275.8,194.4L281.7,199.7L287.5,204.9L293.3,210.0L299.2,214.9L305.0,219.7L310.8,224.2L316.7,228.6L322.5,232.8L328.3,236.7L334.2,240.5L340.0,244.0L345.8,247.3L351.7,250.3L357.5,253.0L363.3,255.5L369.2,257.7L375.0,259.6L380.8,261.3L386.7,262.6L392.5,263.6L398.3,264.4L404.2,264.8L410.0,265.0" fill="none" stroke="#63003C" stroke-width="5"/>
+  <text class="fin" x="52" y="161">0</text><text class="fin" x="52" y="51">1.35 U</text><text class="fin" x="52" y="271">−1.35 U</text>
+  <text class="milieu" x="60" y="308">0</text><text class="milieu" x="235" y="308">π/2</text><text class="milieu" x="410" y="308">π</text><text class="var" x="446" y="161">ψ</text><text class="gras" x="188" y="80" style="fill:#63003C">⟨u⟩</text>
+</svg>
+```
+:::
+::: {.column width="55%"}
+$$\langle u\rangle \approx 1.35\,U\cos\psi, \qquad I_{dc} > 0$$
+
+::: {.fragment}
+- $\psi < \pi/2$: **voltage rectifier**, $P>0$: the grid (voltage source) supplies the energy
+- $\psi > \pi/2$: $\langle u\rangle<0$, so $P<0$: **line-commutated current inverter**: the DC side (current source) supplies the energy, the grid imposes the commutations
+:::
+:::
+:::
+
+::: {.result .fragment style="margin-top: 0.2em; font-size: 0.9em;"}
+**Thyristor bridge: power-reversible.** $\langle u\rangle$ changes sign, $I_{dc}$ keeps the same direction.
+
+**Diode bridge: not reversible.** $\langle u\rangle \approx 1.35\,U$ and $I_{dc}$ are always positive, so $P>0$.
+:::
+
+
+[Non-reversible variant: the [half-controlled bridge](#annexe-pont-mixte) (appendix)]{.lien-annexe}
+
+::: {.notes}
+The converter is named after the source that supplies the energy. The circuit does not change and I_dc keeps the same direction: only the sign of ⟨u⟩ changes. The DC side needs a source able to supply energy.
+
+Reversibility: the thyristor bridge works in two quadrants, ⟨u⟩ positive or negative with I_dc > 0. This is voltage reversibility: to also reverse the current, two antiparallel bridges are needed. The diode bridge only works in one quadrant: braking a machine through it is impossible, the energy must be dissipated or the rectifier changed. The half-controlled bridge (in the appendix) is not reversible either.
+
+“Line-commutated”, or non-autonomous: the grid imposes the frequency and turns the thyristors off. An autonomous current inverter sets its own frequency.
+:::
+
+## Key takeaways {partie="Conclusion"}
+
+```{=html}
+<table class="bilan" data-quarto-disable-processing="true">
+<thead><tr><th></th><th class="ond">Inverters: DC → AC</th><th class="red">Rectifiers: AC → DC</th></tr></thead>
+<tbody>
+<tr class="fragment"><th>Circuits</th>
+<td>Half bridge, <b>full bridge</b>, <b>three-phase bridge</b><br>IGBT or MOSFET with antiparallel diode</td>
+<td><b>Single-phase</b> (PD2) and <b>three-phase</b> (PD3) bridges<br>with diodes, thyristors or half-controlled</td></tr>
+<tr class="fragment"><th>Key concepts</th>
+<td><ul><li><b>Full-wave</b> or <b>PWM</b>, average model</li><li>Fundamental, harmonics, <b>THD</b></li><li>Phase shift δ: power exchanged with the grid</li></ul></td>
+<td><ul><li><b>Common cathodes / anodes</b>, delay ψ</li><li>Powers P, Q, D and <b>power factor</b></li><li><b>Reversible</b> with thyristors, not with diodes</li></ul></td></tr>
+<tr class="fragment"><th>Formulas</th>
+<td>Full bridge, full-wave: \(\hat V_1 = \frac{4E}{\pi}\)<br>PWM: \(\langle v_s\rangle = mE\sin\omega t\)</td>
+<td>PD3: \(\langle u\rangle \approx 1.35\,U\cos\psi\)<br>\(f_p \approx 0.955\cos\psi\)&ensp;(diodes: \(\psi = 0\))</td></tr>
+<tr class="fragment"><th>Applications</th>
+<td><b>Electric vehicle</b>, variable speed drives<br>Photovoltaics, wind power, receiving end of HVDC links</td>
+<td><b>Electrolysis</b>, chargers, electronic devices<br>Wind power, sending end of HVDC links</td></tr>
+</tbody>
+</table>
+```
+
+::: {.notes}
+One row per click. Students can be asked to fill in each cell before showing it.
+
+Other formulas from the lecture:
+
+- Single-phase full-wave: THD ≈ 48 %.
+- Three-phase full-wave: Û₁ = 2√3 E/π, v_NM = ±E/6.
+- Grid: P = V_ac V_grid sin δ / X.
+- PD2 : ⟨u⟩ = 2 V̂/π, f_p = 2√2/π ≈ 0,90.
+
+To link the two parts: the thyristor bridge becomes a line-commutated inverter when ψ > π/2. Many applications chain a rectifier and an inverter around a DC bus (wind turbine, drive, HVDC).
+:::
+
+# Appendix {background-color="#4a4a4a"}
+
+Grid connection
+
+## Power exchange with the grid {#annexe-reseau}
+
+:::: {.columns .reseau-haut}
+::: {.column width="40%"}
+$$P = \frac{V_{ac}V_{\mathrm{grid}}}{X}\sin\delta$$
+$$Q = \frac{V_{\mathrm{grid}}\left(V_{ac}\cos\delta - V_{\mathrm{grid}}\right)}{X}$$
+:::
+::: {.column width="60%"}
+```{=html}
+<svg class="schema schema-reseau" viewBox="0 0 640 165" role="img" aria-label="Inverter, voltage source Vac, connected to the grid, voltage source Vgrid, through a line inductor of reactance X">
+  <defs><marker id="sr-noir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker></defs>
+  <g class="trait">
+    <path d="M120,62 V30 H262 M262,30 a12,12 0 0 1 24,0 a12,12 0 0 1 24,0 a12,12 0 0 1 24,0 a12,12 0 0 1 24,0 H500 V62 M120,114 V146 H500 V114"/>
+    <circle cx="120" cy="88" r="26"/><path d="M106,88 q7,-14 14,0 t14,0"/>
+    <circle cx="500" cy="88" r="26"/><path d="M486,88 q7,-14 14,0 t14,0"/>
+  </g>
+  <path class="fin-trait" d="M70,128 V48" marker-end="url(#sr-noir)"/><text class="var fin" x="62" y="94">V<tspan class="ind" dy="5">ac</tspan></text>
+  <path class="fin-trait" d="M550,128 V48" marker-end="url(#sr-noir)"/><text class="var" x="560" y="94">V<tspan class="ind" dy="5">grid</tspan></text>
+  <path class="fin-trait" d="M170,30 H212" marker-end="url(#sr-noir)"/><text class="var" x="184" y="20">I</text>
+  <text class="milieu" x="310" y="62"><tspan class="var">X</tspan> = <tspan class="var">L</tspan>ω</text>
+  <text class="milieu petit" x="120" y="162">inverter</text><text class="milieu petit" x="500" y="162">grid</text>
+</svg>
+```
+
+[$P$ set by the **phase shift** $\delta$, $Q$ by the **amplitude**: like a synchronous machine]{.small}
+:::
+::::
+
+```{=html}
+<div class="reseau-pq" data-prevent-swipe></div>
+```
+
+[↩ back](#recap-onduleurs){.retour}
+
+## Dead time {#annexe-bandes-mortes}
+
+::: {.small}
+- An IGBT does not turn off instantly: if $K_4$ turns on too early, [transient short circuit]{.alert} with $K_1$
+- **Dead time** $t_m$: the **turn-on** is delayed, not the turn-off; only the diodes can conduct meanwhile
+:::
+
+```{=html}
+<div class="onde-rl" data-mode="mortes" data-prevent-swipe></div>
+```
+
+::: {.remarques}
+- **Nonlinear** behaviour, sometimes hard to predict, especially in **discontinuous conduction** ($i$ falls to zero). Fortunately, dead times are usually **very short** compared to $T$: they can be **neglected**
+:::
+
+
+[↩ back](#modele-moyen){.retour}
+
+::: {.notes}
+Durations deliberately exaggerated: in practice, the dead time of an IGBT is of the order of one to a few microseconds.
+
+Two cases to discover. Inductive enough load: the current does not fall to zero during $t_m$, the diodes impose the voltage and the dead time has no effect. Weakly inductive load: the current falls to zero before turn-on, $v_s = 0$ until the end of $t_m$, and the voltage is distorted.
+:::
+
+## 12-pulse rectifier {#annexe-dodeca}
+
+```{=html}
+<div class="dodeca"></div>
+```
+
+::: {.columns .calcul .fp3}
+::: {.column .fragment width="35%"}
+**Average voltage**
+
+$$\langle u\rangle = 2\times\frac{3\sqrt2}{\pi}\,U \approx 2.70\,U$$
+
+Ripple: 3.4 % (one bridge: 14 %)
+:::
+::: {.column .fragment width="32%"}
+**Input current**
+
+Harmonics 5 and 7 **cancelled**
+
+Orders 11, 13, 23, 25… remain
+:::
+::: {.column .fragment width="33%"}
+**Power factor**
+
+::: {.result}
+$$f_p \approx 0.989$$
+:::
+
+One bridge only: 0.955
+:::
+:::
+
+
+[↩ back: three-phase bridge, input current](#pd3-courant){.retour}
+
+::: {.notes}
+Idea: two three-phase bridges in series, fed by two transformers with clock numbers shifted by 30° (Yy0 and Yd11). The arcs of u₁ fall in the troughs of u₂: the sum has twelve arcs per period.
+
+U is the secondary line-to-line voltage, the same for both transformers. The current i_A is drawn for a turns ratio of 1; ideal transformers, constant load current.
+
+Peak-to-peak ripple relative to the average. Maximum 2 Û cos(π/12) = 1.93 Û, minimum 2 Û cos²(π/12) = 1.87 Û.
+
+Harmonics 5 and 7: present in each transformer, in opposition between the two, hence absent from the grid current. Exact value: f_p = 6√2 / (π(1+√3)).
+
+The two bridges can also be connected in parallel (high currents), with an interphase reactor between the bridges.
+:::
+
+## Half-controlled bridge {#annexe-pont-mixte}
+
+```{=html}
+<div class="mixte"></div>
+```
+
+::: {.columns .calcul .fp3}
+::: {.column .fragment width="34%"}
+**Average voltage**
+
+$$\langle u\rangle \approx 1.35\,U\;\frac{1+\cos\psi}{2}$$
+
+Always $\geq 0$: **no inverter operation**
+:::
+::: {.column .fragment width="32%"}
+**Freewheeling** if $\psi > \pi/3$
+
+$T$ and $D$ of the **same leg**: $u = 0$
+
+Ripple with period $2\pi/3$
+:::
+::: {.column .fragment width="34%"}
+**Power factor**
+
+::: {.result}
+$$f_p \approx 0.955\;\frac{1+\cos\psi}{2}$$
+:::
+
+**Even** harmonics if $\psi\neq 0$
+:::
+:::
+
+
+[↩ back](#onduleur-assiste){.retour}
+
+::: {.notes}
+Circuit studied in tutorial 4: give only the results. The tutorial takes ψ = 30° then ψ = 75°: the two values show the regimes without and with freewheeling. In the tutorial, u is called v_red and I_dc is called I_red.
+
+The top group (thyristors, common cathodes) is delayed by ψ. The bottom group (diodes, common anodes) commutates naturally. Hence the average: one half in cos ψ, one half fixed.
+
+Beyond 60°, the diode of the same leg conducts before the next thyristor is fired: u = 0 instead of becoming negative, and the current no longer flows through the grid.
+
+Ripple with period 2π/3 (T/3 in the tutorial), versus π/3 for the diode bridge or the fully controlled bridge: smoothing requires a larger inductor.
+
+Power factor at ψ = 30°: 0.89 versus 0.83 with six thyristors. Beyond 60°, the current steps get shorter: I = I_dc √((π − ψ)/π), and the formula for f_p changes.
+
+The current loses its half-wave symmetry for ψ ≠ 0: even harmonics. This is the drawback of the half-controlled bridge compared to the fully controlled bridge.
+
+Constant load current, ideal grid and components.
+:::

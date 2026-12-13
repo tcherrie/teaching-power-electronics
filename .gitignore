@@ -1,0 +1,13 @@
+# Rendu Quarto (publié sur la branche gh-pages par quarto publish)
+/_site/
+/.quarto/
+_site.zip
+
+# Fichiers temporaires
+__pycache__/
+*.pyc
+.Rhistory
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

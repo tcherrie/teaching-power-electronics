@@ -1,0 +1,81 @@
+/*
+ * Charte graphique CentraleSupélec (Brandbook 2025) — CSS autonome
+ *
+ * Pour toute page HTML (hors thème Quarto) ou en complément :
+ *   <link rel="stylesheet" href="charte/cs.css">
+ * ou dans Quarto :  css: charte/cs.css
+ *
+ * Fournit : variables de couleur, polices, classes utilitaires.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Aleo:ital,wght@0,400;0,600;0,700;1,400&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+  /* Teintes principales */
+  --cs-rouge:        #B51227; /* Pantone 200  */
+  --cs-prune:        #63003C; /* Pantone 2357 */
+  --cs-lavande:      #967DAB; /* Pantone 2079 */
+  /* Teintes secondaires */
+  --cs-rose:         #F5B5D2; /* Pantone 1895 */
+  --cs-mauve:        #BB7CB3; /* Pantone 2351 */
+  --cs-turquoise-cl: #88CDD3; /* Pantone 6134 */
+  --cs-turquoise:    #00ACA9; /* Pantone 326  */
+  --cs-jaune:        #FBBC43; /* Pantone 136  */
+  --cs-or:           #F7A600; /* Pantone 130  */
+  --cs-orange-cl:    #F07F3C; /* Pantone 6018 */
+  --cs-orange:       #E84E0F; /* Pantone 166  */
+
+  /* Typographies web (repli bureautique : Times New Roman / Arial) */
+  --cs-font-titres: "Aleo", "Times New Roman", Georgia, serif;
+  --cs-font-texte:  "Open Sans", Arial, "Helvetica Neue", sans-serif;
+}
+
+body { font-family: var(--cs-font-texte); color: #2b2b2b; }
+
+h1, h2, h3, h4, h5, h6,
+.title, .subtitle { font-family: var(--cs-font-titres); }
+h1, .title { color: var(--cs-rouge); }
+h2, h3, h4, .subtitle { color: var(--cs-prune); }
+
+a { color: var(--cs-prune); }
+a:hover { color: var(--cs-rouge); }
+
+/* Pastille or devant un titre : <h2 class="cs-dot"> */
+.cs-dot::before {
+  content: "";
+  display: inline-block;
+  width: 0.45em; height: 0.45em;
+  margin-right: 0.35em;
+  border-radius: 50%;
+  background: var(--cs-or);
+  vertical-align: 0.12em;
+}
+
+/* Mise en évidence */
+.alert { color: var(--cs-rouge); font-weight: 600; }
+.result {
+  border-left: 6px solid var(--cs-rouge);
+  background: rgba(150, 125, 171, 0.12);
+  padding: 0.3em 0.8em;
+  margin: 0.6em 0;
+  border-radius: 4px;
+}
+.cs-filet { border: 0; border-top: 2px dotted rgba(99, 0, 60, 0.45); }
+
+/* Couleurs de texte et de fond */
+.text-cs-rouge { color: var(--cs-rouge); }         .bg-cs-rouge { background-color: var(--cs-rouge); color: #fff; }
+.text-cs-prune { color: var(--cs-prune); }         .bg-cs-prune { background-color: var(--cs-prune); color: #fff; }
+.text-cs-lavande { color: var(--cs-lavande); }     .bg-cs-lavande { background-color: var(--cs-lavande); color: #fff; }
+.text-cs-rose { color: var(--cs-rose); }           .bg-cs-rose { background-color: var(--cs-rose); }
+.text-cs-mauve { color: var(--cs-mauve); }         .bg-cs-mauve { background-color: var(--cs-mauve); }
+.text-cs-turquoise-cl { color: var(--cs-turquoise-cl); } .bg-cs-turquoise-cl { background-color: var(--cs-turquoise-cl); }
+.text-cs-turquoise { color: var(--cs-turquoise); } .bg-cs-turquoise { background-color: var(--cs-turquoise); color: #fff; }
+.text-cs-jaune { color: var(--cs-jaune); }         .bg-cs-jaune { background-color: var(--cs-jaune); }
+.text-cs-or { color: var(--cs-or); }               .bg-cs-or { background-color: var(--cs-or); }
+.text-cs-orange-cl { color: var(--cs-orange-cl); } .bg-cs-orange-cl { background-color: var(--cs-orange-cl); }
+.text-cs-orange { color: var(--cs-orange); }       .bg-cs-orange { background-color: var(--cs-orange); color: #fff; }
+
+/* Logo : respecter les tailles minimales du brandbook
+   (3 cm de large en vertical, 5,6 cm en horizontal) */
+.cs-logo-h { min-width: 5.6cm; height: auto; }
+.cs-logo-v { min-width: 3cm; height: auto; }

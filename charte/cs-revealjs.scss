@@ -1,0 +1,740 @@
+/*
+ * Thème Quarto reveal.js — charte graphique CentraleSupélec (Brandbook 2025)
+ *
+ * Activation :
+ *   format:
+ *     revealjs:
+ *       theme: [default, charte/cs-revealjs.scss]
+ *       logo: charte/logo-cs-horizontal.png
+ *
+ * Diapo de section rouge : # Titre {background-color="#B51227"}
+ * Classes disponibles : .alert, .result, .small, .cs-dot, .bg-cs-* / .text-cs-*
+ */
+
+/*-- scss:defaults --*/
+
+// ---- Palette officielle -------------------------------------------------
+$cs-rouge:        #B51227;
+$cs-prune:        #63003C;
+$cs-lavande:      #967DAB;
+$cs-rose:         #F5B5D2;
+$cs-mauve:        #BB7CB3;
+$cs-turquoise-cl: #88CDD3;
+$cs-turquoise:    #00ACA9;
+$cs-jaune:        #FBBC43;
+$cs-or:           #F7A600;
+$cs-orange-cl:    #F07F3C;
+$cs-orange:       #E84E0F;
+
+// ---- Polices --------------------------------------------------------------
+@import url('https://fonts.googleapis.com/css2?family=Aleo:ital,wght@0,400;0,600;0,700;1,400&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+$font-family-sans-serif:     "Open Sans", Arial, "Helvetica Neue", sans-serif;
+$presentation-heading-font:  "Aleo", "Times New Roman", Georgia, serif;
+$presentation-heading-font-weight: 700;
+$presentation-heading-text-transform: none;
+$presentation-heading-letter-spacing: normal;
+
+$presentation-font-size-root: 32px;
+$presentation-h1-font-size: 2.1em;
+$presentation-h2-font-size: 1.45em;
+$presentation-h3-font-size: 1.15em;
+
+// ---- Couleurs ---------------------------------------------------------------
+$body-bg:                    #ffffff;
+$body-color:                 #2b2b2b;
+$presentation-heading-color: $cs-rouge;
+$link-color:                 $cs-prune;
+$selection-bg:               $cs-rose;
+$code-color:                 $cs-prune;
+
+$callout-color-note:      $cs-lavande;
+$callout-color-tip:       $cs-turquoise;
+$callout-color-important: $cs-rouge;
+$callout-color-warning:   $cs-or;
+$callout-color-caution:   $cs-orange;
+
+/*-- scss:rules --*/
+
+// ---- Titres -------------------------------------------------------------------
+// Titre de diapo : Aleo rouge, pastille or (cf. pages du brandbook), filet pointillé prune
+.reveal .slides section:not(#title-slide) > h2 {
+  position: relative;
+  padding-left: 0.7em;
+  padding-bottom: 0.15em;
+  border-bottom: 2px dotted rgba($cs-prune, 0.45);
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.38em;
+    width: 0.38em;
+    height: 0.38em;
+    border-radius: 50%;
+    background: $cs-or;
+  }
+}
+
+// Annonce d'une sous-section : ## Titre {.annonce rubrique="Titre"} ; sommaire rempli par animations.html
+.reveal .slides section.annonce {
+  > h2 { font-size: 2.1em; border: 0; margin: 2.1em 0 0.5em; }
+  .nom-partie { position: absolute; top: 2.6em; left: 1.5em; color: $cs-prune; font-weight: 700; }
+  ol.sommaire {
+    margin: 0 0 0 1.5em; padding: 0; list-style: none; border-left: 4px solid rgba($cs-prune, 0.2);
+    li { padding: 0.28em 0 0.28em 1em; margin: 0 0 0 -4px; border-left: 4px solid transparent; color: #8d8593; cursor: pointer; }
+    li.ici { border-left-color: $cs-rouge; color: $cs-rouge; font-weight: 700; }
+  }
+}
+// Diapo de plan : mêmes codes que les diapos d'annonce, un volet par partie
+.reveal .slides section.plan-general > h2 { font-size: 2.1em; border: 0; margin: 0.75em 0 0.7em; }
+.reveal .plan {
+  display: flex; justify-content: space-between; gap: 18px;
+  .volet { --teinte: #{$cs-or}; font-size: 24px; white-space: nowrap; }
+  .volet.ond { --teinte: #{$cs-rouge}; }
+  .volet.red { --teinte: #{$cs-prune}; }
+  h3 { margin: 0; font-size: 34px; font-weight: 700; }
+  h3 a { color: $cs-prune; font-weight: 700; }
+  .ond h3 a { color: $cs-rouge; }
+  p { margin: 0.15em 0 0.9em; color: #6b6b6b; font-size: 21px; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  ol li { margin: 0 !important; padding: 0; }
+  a { text-decoration: none; }
+  li a { display: block; padding: 0.5em 0.5em 0.5em 0.8em; border-left: 4px solid var(--teinte); color: $body-color; transition: background 0.15s, color 0.15s; }
+  li a:hover, li a:focus-visible { background: rgba($cs-lavande, 0.18); color: $cs-rouge; }
+  h3 a:hover, h3 a:focus-visible { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+}
+.reveal .reference { font-size: 0.5em; color: #6b6b6b; margin-top: 0.4em; p { margin: 0; } }
+
+// Diapos de section (# Titre) : rouge par défaut via background-color,
+// texte blanc automatiquement grâce à has-dark-background.
+.reveal .slides section.has-dark-background {
+  h1, h2, h3, p, li { color: #ffffff; }
+}
+.reveal .slides section.level1 > h1 {
+  font-size: $presentation-h1-font-size;
+}
+
+// ---- Diapo de titre -----------------------------------------------------------
+// Fond blanc, texte centré, logo co-brandé centré sous le texte.
+#title-slide {
+  text-align: center !important;
+
+  .title {
+    color: $cs-rouge;
+    font-size: 2.2em;
+    line-height: 1.1;
+  }
+  .subtitle {
+    display: inline-block;
+    color: $cs-prune;
+    font-family: $presentation-heading-font;
+    font-weight: 400;
+    font-size: 1.1em;
+    padding: 0 1em 0.5em;
+    border-bottom: 2px dotted rgba($cs-prune, 0.45);
+  }
+  .quarto-title-authors { justify-content: center; }
+  .quarto-title-author-name, .author { color: $cs-prune; font-weight: 600; }
+  .institute, .quarto-title-affiliation { color: $cs-lavande; }
+  .date { color: #6b6b6b; }
+
+  // logo : chemin relatif à <document>_files/libs/revealjs/dist/theme/
+  &::after {
+    content: "";
+    display: block;
+    width: 500px;
+    height: 111px;
+    margin: 70px auto 0;
+    background: url("../../../../../charte/logo-cs-horizontal.png") center / contain no-repeat;
+  }
+}
+
+// ---- Logo en haut à droite ; bas de page : titre au centre, icônes et numéro à droite
+// Repère de progression (widgets/animations.html) : une colonne par partie, un point par diapo
+.reveal .reperes {
+  position: absolute;
+  z-index: 31;
+  left: 14px;
+  bottom: 11px;
+  display: flex;
+  gap: 2.2em;
+  &.serre { gap: 0.6em; .point { width: 0.8em; } .point.debut { margin-left: 0.4em; } }
+  font: 400 calc(14px * var(--echelle, 1)) / 1.25 $font-family-sans-serif;
+  color: $cs-prune;
+  user-select: none;
+  -webkit-user-select: none;
+  button { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
+  .partie { opacity: 0.5; transition: opacity 0.2s; white-space: nowrap; }
+  .partie.active, .partie:hover { opacity: 1; }
+  .partie.active .nom { font-weight: 700; }
+  .points { display: flex; height: 1.15em; }
+  .point { width: 0.95em; height: 1.15em; display: flex; align-items: center; justify-content: center; }
+  .point.debut { margin-left: 0.6em; }
+  .point::before { content: ""; width: 0.6em; height: 0.6em; box-sizing: border-box; border: 1.5px solid currentColor; border-radius: 50%; }
+  .point.vue::before { background: currentColor; opacity: 0.45; }
+  .point:hover::before { background: $cs-or; border-color: $cs-or; opacity: 1; }
+  .point.ici::before { background: $cs-rouge; border-color: $cs-rouge; width: 0.85em; height: 0.85em; opacity: 1; }
+  .bulle {
+    position: absolute; left: 0; bottom: 100%; margin-bottom: 4px; padding: 2px 8px;
+    background: $cs-prune; color: #ffffff; border-radius: 4px; white-space: nowrap; pointer-events: none; visibility: hidden;
+  }
+}
+.reveal .footer {
+  color: $cs-prune;
+  font-size: 0.45em;
+  bottom: 14px;
+}
+.reveal .slide-logo {
+  max-height: 2.6rem !important;
+  top: 12px !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: 14px !important;
+}
+// widgets/animations.html place le logo dans le cadre des diapos : il suit alors leur échelle
+// et reste au niveau du titre, au-dessus des pointillés
+.reveal .slides > .slide-logo {
+  position: absolute;
+  z-index: 5;
+  height: 40px !important;
+  max-height: none !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0;
+  top: 8px !important;
+  right: 0 !important;
+}
+.reveal .slide-number,
+.reveal.has-logo .slide-number {
+  top: auto !important;
+  bottom: 14px !important;
+  right: 14px !important;
+  background: $cs-rouge !important;
+  color: #ffffff !important;
+  border-radius: 1em;
+  min-width: 3.6em;
+  padding: 5px 8px;
+  text-align: center;
+  font-family: $font-family-sans-serif;
+}
+// tableau des valeurs limites d'un composant
+.reveal table.limites {
+  width: 100%;
+  margin: 0.3em 0 0;
+  border-collapse: collapse;
+  font-size: 0.58em;
+  th, td { padding: 0.35em 0.5em; border: 2px solid rgba($cs-prune, 0.5); text-align: left; vertical-align: middle; }
+  th { color: #ffffff; background: $cs-prune; }
+  td { white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: 2px solid rgba($cs-prune, 0.5) !important; }
+  td:nth-last-child(2) { color: $cs-rouge; font-weight: 600; white-space: nowrap; }
+  sub { font-size: 0.75em; }
+}
+// menu, tableau, pinceau : discrets, à gauche du numéro
+.reveal .slide-menu-button {
+  left: auto !important;
+  right: 172px !important;
+  bottom: 10px !important;
+}
+.reveal .slide-chalkboard-buttons,
+.reveal .slide-chalkboard-buttons.slide-menu-offset {
+  left: auto !important;
+  right: 90px !important;
+  bottom: 10px !important;
+}
+.reveal .slide-menu-button, .reveal .slide-chalkboard-buttons {
+  opacity: 0.45;
+  transition: opacity 0.2s;
+  &:hover { opacity: 1; }
+}
+// diapo de titre : le logo est déjà au centre, ni petit logo, ni pied de page, ni numéro
+.reveal:has(#title-slide.present) {
+  .slide-logo, .footer, .slide-number, .reperes { display: none !important; }
+}
+// diapos à fond sombre (sections) : pas de logo sur la couleur, textes et icônes blancs
+.reveal.has-dark-background {
+  .slide-logo { display: none !important; }
+  .footer, .reperes { color: #ffffff; }
+  .reperes .point.ici::before { background: $cs-or; border-color: $cs-or; }
+  .slide-number { background: #ffffff !important; color: $cs-rouge !important; }
+  .slide-menu-button, .slide-chalkboard-buttons { filter: brightness(0) invert(1); opacity: 0.8; }
+}
+// filet rouge en bas de l'écran (bandeau du modèle PowerPoint, version légère)
+.reveal::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 6px;
+  background: $cs-rouge;
+  z-index: 30;
+  pointer-events: none;
+}
+
+// ---- Listes -------------------------------------------------------------------
+.reveal ul li::marker { color: $cs-rouge; }
+.reveal ol li::marker { color: $cs-rouge; font-weight: 700; }
+
+// bloc pleine largeur au-dessus de colonnes (diapo de plan)
+.reveal .introduction {
+  width: fit-content;
+  margin: 0 auto 0.6em;
+  > ol, > ul { display: block; }
+}
+
+// ---- Schémas dessinés en SVG dans les diapos (classe .schema) ---------------------
+.reveal svg.schema {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  margin: 0 auto;
+  text { font-size: 20px; fill: $body-color; }
+  .petit { font-size: 17px; fill: #6b6b6b; }
+  .var { font-style: italic; }
+  .ind { font-size: 13px; }
+  .milieu { text-anchor: middle; }
+  .fin { text-anchor: end; }
+  .borne { font-size: 23px; font-weight: 700; fill: $cs-prune; }
+  .trait > * { fill: none; stroke: $body-color; stroke-width: 2.5; }
+  .trait > rect, .trait > circle:not(.plein) { fill: none; }
+  .trait > .plein { fill: $body-color; }
+  .fin-trait { fill: none; stroke: $body-color; stroke-width: 1.8; }
+  .passant { stroke: $cs-rouge; stroke-width: 6; }
+  .bloque { stroke: $cs-lavande; stroke-width: 6; }
+  .t-passant { fill: $cs-rouge; font-weight: 600; }
+  .t-bloque { fill: $cs-lavande; font-weight: 600; }
+  .transition { fill: none; stroke: $cs-orange; stroke-width: 2.5; }
+  .tirets { stroke-dasharray: 7 5; }
+  .t-transition { fill: $cs-orange; font-weight: 600; font-size: 18px; }
+  .passant-diode { stroke: $cs-turquoise; stroke-width: 6; }
+  .t-diode { fill: $cs-turquoise; font-weight: 600; }
+  .trait > .parasite { stroke: #c2c2c2; stroke-width: 2; stroke-dasharray: 6 4; &.plein { fill: #d0d0d0; stroke: #c2c2c2; stroke-dasharray: none; } }
+  .t-parasite { fill: #a8a8a8; font-size: 16px; font-style: italic; }
+  .trait > .diode-ap { stroke: $cs-turquoise; &.plein { fill: $cs-turquoise; } }
+  .chemin { fill: none; stroke: none; }
+  .point-fonctionnement { fill: $cs-or; stroke: $body-color; stroke-width: 2; }
+  &.grille-active .trait > .grille { stroke: $cs-orange; stroke-width: 4; }
+  &.grille-active text.grille { fill: $cs-orange; }
+
+  // blocs, fils, machines
+  .gras { font-weight: 700; }
+  .blanc { fill: #ffffff; font-weight: 600; }
+  .fil { fill: none; stroke: $body-color; stroke-width: 2.5; }
+  .bloc { fill: $cs-lavande; stroke: $cs-prune; stroke-width: 1.5; }
+  .bloc.source { fill: $cs-prune; }
+  .bloc.clair { fill: #ffffff; }
+  .machine { fill: #ffffff; stroke: $body-color; stroke-width: 2.5; }
+  .transfo { fill: none; stroke: $body-color; stroke-width: 2.5; }
+  .noeud, .contact { fill: $body-color; }
+
+  // véhicule, panneau, mer
+  .carrosserie { fill: $cs-lavande; stroke: $cs-prune; stroke-width: 2.5; }
+  .vitre { fill: #eaf5f6; stroke: $cs-prune; stroke-width: 1.5; }
+  .phare { fill: $cs-jaune; }
+  .pack { fill: $cs-turquoise; stroke: #ffffff; stroke-width: 1.5; }
+  .moteur { fill: $cs-orange; stroke: #ffffff; stroke-width: 1.5; }
+  .pneu { fill: #ffffff; stroke: #2b2b2b; stroke-width: 10; }
+  .rayons { stroke: #6b6b6b; stroke-width: 3; }
+  .sol { stroke: #9a9a9a; stroke-width: 2; }
+  .roue { transform-box: fill-box; transform-origin: center; }
+  .roue[data-sens="1"], .roue[data-sens="-1"] { animation: cs-roue 1.6s linear infinite; }
+  .roue[data-sens="-1"] { animation-duration: 3.2s; }
+  .soleil { fill: $cs-jaune; }
+  .rayon { stroke: $cs-jaune; stroke-width: 4; stroke-linecap: round; }
+  .panneau { fill: #27406b; stroke: #2b2b2b; stroke-width: 2.5; }
+  .cellules { stroke: #ffffff; stroke-width: 1.5; fill: none; }
+  .mer { fill: rgba($cs-turquoise-cl, 0.35); }
+
+  // graphique de coût
+  .zone { fill: rgba($cs-turquoise-cl, 0.25); }
+  .courbe-ac { stroke: $cs-prune; stroke-width: 4; }
+  .courbe-dc { stroke: $cs-rouge; stroke-width: 4; }
+  .t-ac { fill: $cs-prune; font-weight: 700; }
+  .t-dc { fill: $cs-rouge; font-weight: 700; }
+
+  .point-mesure { fill: $cs-orange; }
+  .etat-machine { font-weight: 600; fill: $cs-prune; }
+  .etat-energie { font-weight: 700; fill: $cs-orange; &.retour { fill: $cs-turquoise; } &.nul { fill: #6b6b6b; } }
+
+  // chronogramme interactif
+  .k-haut { fill: $cs-turquoise; }
+  .k-bas { fill: rgba($cs-lavande, 0.45); }
+  .t-k { font-size: 15px; font-weight: 600; text-anchor: middle; }
+  .grille-x { stroke: rgba(#2b2b2b, 0.14); stroke-width: 1; &.forte { stroke: rgba(#2b2b2b, 0.35); } }
+  .onde-v { fill: none; stroke: $cs-prune; stroke-width: 4; stroke-linejoin: round; }
+  .aire-v { fill: rgba($cs-prune, 0.08); }
+  .symetrie { fill: none; stroke: $cs-orange; stroke-width: 2; stroke-dasharray: 5 4; }
+  .symetrie.glisse { stroke-width: 3.5; stroke-dasharray: 8 3; }
+  .aire-ip { fill: rgba($cs-rouge, 0.38); }
+  .aire-in { fill: rgba($cs-turquoise, 0.45); }
+  .aire-mixte { fill: url(#chrono-mixte); }
+  .onde-f { fill: none; stroke: $cs-prune; stroke-width: 1.8; stroke-dasharray: 7 5; }
+  .onde-i { fill: none; stroke: $cs-orange; stroke-width: 4; }
+  .t-v { fill: $cs-prune; font-weight: 700; }
+  .t-i { fill: $cs-orange; font-weight: 700; }
+  .cote { stroke: $body-color; stroke-width: 1.6; fill: none; }
+  .curseur-t { stroke: $cs-or; stroke-width: 2.5; }
+  .glissable { fill: transparent; cursor: ew-resize; }
+  .plan-ouvert { stroke: $cs-lavande; stroke-width: 7; }
+  .plan-ip { stroke: $cs-rouge; stroke-width: 7; }
+  .plan-in { stroke: $cs-turquoise; stroke-width: 7; }
+  .barre-h { fill: $cs-prune; }
+
+  // charge R-L : zones de conduction et pont à IGBT
+  .zone-d { fill: rgba($cs-turquoise, 0.13); }
+  .zone-t { fill: rgba($cs-rouge, 0.07); }
+  .zone-0 { fill: rgba($cs-or, 0.25); }
+  .t-zone { font-size: 16px; font-weight: 700; text-anchor: middle; }
+  .t-zone.d { fill: $cs-turquoise; }
+  .t-zone.t { fill: $cs-rouge; }
+  .risque { stroke: #D4001A; stroke-width: 4; }
+  .igbt path { fill: none; stroke: #8a8a8a; stroke-width: 2.5; }
+  .igbt .plein { fill: #8a8a8a; stroke-width: 1; }
+  .igbt .t.passe path { stroke: $cs-rouge; stroke-width: 4; }
+  .igbt .t.passe .plein { fill: $cs-rouge; }
+  .igbt .d.passe path { stroke: $cs-turquoise; stroke-width: 4; }
+  .igbt .d.passe .plein { fill: $cs-turquoise; }
+  .igbt.commande .g path { stroke: $cs-orange; stroke-width: 4; }
+  .igbt.commande text { fill: $cs-orange; }
+  .echelle-i { stroke: $cs-orange; stroke-width: 2.5; }
+  .filtre { fill: none; stroke: $cs-orange; stroke-width: 3; stroke-dasharray: 8 5; }
+  .porteuse { fill: none; stroke: #8a8a8a; stroke-width: 1.4; }
+  .modulante { fill: none; stroke: #2E8B57; stroke-width: 3; }
+  .t-m { fill: #2E8B57; font-weight: 700; }
+  // applications des redresseurs
+  .mat { fill: #d9d4de; stroke: $cs-prune; stroke-width: 1.5; }
+  .pale { fill: #ffffff; stroke: $cs-prune; stroke-width: 2; }
+  .moyeu { fill: $cs-prune; }
+  .onde-ac { fill: none; stroke: $cs-rouge; stroke-width: 2.5; }
+  .sym { fill: none; stroke: #ffffff; stroke-width: 2.5; }
+  .app { fill: #ffffff; stroke: $cs-prune; stroke-width: 3; }
+  .ecran { fill: #263c66; }
+  .eclair { fill: $cs-jaune; }
+  .eau { fill: rgba($cs-turquoise, 0.25); }
+  .electrode { stroke: #6b6b6b; stroke-width: 8; }
+  .bulle-gaz { fill: #ffffff; stroke: $cs-turquoise; stroke-width: 1.5; }
+  .culasse { fill: none; stroke: #d9d4de; stroke-width: 26; }
+  .pole-n { fill: $cs-rouge; }
+  .pole-s { fill: $cs-turquoise; }
+  .bobine { fill: $cs-or; stroke: #ffffff; }
+  .induit { fill: #f3f0f5; stroke: $cs-prune; stroke-width: 2.5; }
+  .lame { stroke: #ffffff; stroke-width: 2; fill: #c77b30; }
+  .arbre { stroke: #6b6b6b; stroke-width: 4; fill: none; }
+  .balai { fill: #2b2b2b; }
+  .conducteur { stroke-width: 2.5; fill: #ffffff; }
+  .barre-v { fill: $cs-prune; }
+  .barre-i { fill: $cs-orange; }
+  .barre-ref { fill: none; stroke: $cs-prune; stroke-width: 1.5; stroke-dasharray: 4 3; }
+
+  // pont en H : interrupteurs cliquables
+  .interrupteur { cursor: pointer; }
+  .zone-clic { fill: transparent; }
+  .interrupteur:hover .zone-clic { fill: rgba($cs-lavande, 0.18); }
+  .levier { stroke: #6b6b6b; stroke-width: 5; stroke-linecap: round; transform-origin: 0 28px; transform: rotate(-32deg); transition: transform 0.2s; }
+  .interrupteur.ferme .levier { stroke: $cs-turquoise; transform: none; }
+  .message rect { fill: none; }
+  .message .m1 { font-size: 24px; font-weight: 700; .ind { font-size: 16px; } }
+  .message .m2 { font-size: 13px; fill: #6b6b6b; }
+  .message.interdit rect { fill: #D4001A; }
+  .message.interdit .m1 { font-size: 19px; fill: #ffffff; }
+  .message.interdit .m2 { font-size: 13px; fill: #ffffff; }
+  &.court-circuit .interrupteur.ferme .levier { stroke: #D4001A; }
+}
+@keyframes cs-roue { to { transform: rotate(360deg); } }
+
+// ---- Commandes des animations ---------------------------------------------------
+.reveal .cote-a-cote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  svg.schema { margin: 0; }
+}
+.reveal .commandes-anim {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 20px;
+  margin-top: 4px;
+  label { display: flex; align-items: center; gap: 8px; }
+  input[type="range"] { width: 230px; }
+}
+.reveal .bouton-anim {
+  font: 600 18px $font-family-sans-serif;
+  color: $cs-prune;
+  background: #ffffff;
+  border: 2px solid $cs-prune;
+  border-radius: 1em;
+  padding: 3px 14px;
+  cursor: pointer;
+  &:hover { background: rgba($cs-lavande, 0.2); }
+  &.actif { background: $cs-prune; color: #ffffff; }
+}
+.reveal .composant, .reveal .pont-h, .reveal .vehicule, .reveal .chronogramme, .reveal .onde-rl, .reveal .onde-mli, .reveal .demi-pont { user-select: none; -webkit-user-select: none; }
+.reveal .bouton-anim, .reveal .interrupteur { touch-action: manipulation; }
+.reveal .cle {
+  display: inline-block; width: 1em; height: 0.8em; margin-left: 0.8em;
+  &.ip { background: rgba($cs-rouge, 0.38); }
+  &.in { background: rgba($cs-turquoise, 0.45); }
+  &.mixte { background: repeating-linear-gradient(135deg, rgba($cs-rouge, 0.38) 0 4px, rgba($cs-turquoise, 0.45) 4px 8px); }
+}
+.reveal .chronogramme, .reveal .onde-rl, .reveal .demi-pont { .cote-a-cote { align-items: flex-start; } .glissable { touch-action: none; } }
+.reveal .etat-anim { text-align: center; font-size: 19px; line-height: 1.3; }
+.reveal svg.schema text.boum { fill: $cs-rouge; stroke: #ffffff; stroke-width: 5px; paint-order: stroke; font-family: $presentation-heading-font; font-size: 34px; font-weight: 700; text-anchor: middle; }
+
+// diapo « À retenir » : onduleurs et redresseurs en regard
+.reveal table.bilan {
+  width: 100%; margin: 0; font-size: 23px; line-height: 1.35; border-collapse: collapse; table-layout: fixed;
+  th, td { border: none; border-bottom: 1px solid rgba($cs-prune, 0.25); padding: 9px 14px; text-align: left; vertical-align: middle; }
+  thead th { color: #ffffff; font-size: 25px; background: transparent; border: none; }
+  thead th:first-child { width: 160px; }
+  thead th.ond { background: $cs-rouge; border-right: 6px solid #ffffff; }
+  thead th.red { background: $cs-prune; }
+  tbody th { color: $cs-prune; font-weight: 700; padding-left: 0; }
+  tbody tr:last-child > * { border-bottom: none; }
+  ul { margin: 0 0 0 1em; } li { margin: 0; }
+}
+// tableau de synthèse des composants
+.reveal table.synthese {
+  width: 100%;
+  margin: 0.2em 0 0.4em;
+  border-collapse: collapse;
+  font-size: 0.75em;
+  th, td { padding: 0.2em 0.6em; border-bottom: 1px solid rgba($cs-prune, 0.35); text-align: left; vertical-align: middle; }
+  .commande { color: #2E8B57; font-weight: 700; }
+  .spontane { color: $cs-rouge; font-weight: 700; }
+  .symbole { display: block; height: 66px; }
+  .symbole path { fill: none; stroke: $body-color; stroke-width: 4; }
+  .symbole .plein { fill: $body-color; stroke-width: 1; }
+}
+.reveal .calcul { font-size: 0.8em; p { margin: 0.3em 0; } mjx-container[display="true"] { margin: 0.4em 0 !important; } }
+.reveal .onde-mli svg.schema { max-height: 285px; }
+.reveal .remarques { font-size: 0.78em; li { margin-bottom: 0.15em; } }
+.reveal .remarques.grand { font-size: 0.86em; }
+.reveal .onde-mli svg.schema { text { font-size: 22px; } .petit { font-size: 19px; } .ind { font-size: 15px; } }
+.reveal .modele { font-size: 0.88em; p { margin: 0.35em 0; } mjx-container[display="true"] { margin: 0.5em 0 !important; } }
+.reveal .redresseur {
+  user-select: none; -webkit-user-select: none;
+  .cote-a-cote { align-items: center; }
+  .glissable { touch-action: none; }
+  .commandes-anim { margin: 8px 0 6px; }
+  .etat-anim { font-size: 21px; }
+  .choisi { background: $cs-rouge; color: #ffffff; border-color: $cs-rouge; }
+  .valeur { display: inline-block; min-width: 2.2em; font-weight: 700; }
+  .eteint { opacity: 0.35; }
+  .diode-d { fill: #ffffff; stroke: #2b2b2b; stroke-width: 2.5; }
+  .diode-d.passe { fill: $cs-orange; stroke: $cs-orange; }
+  .source-v { fill: none; stroke: #8d8593; stroke-width: 2; stroke-dasharray: 6 5; }
+  .aire-neg { fill: rgba($cs-turquoise, 0.4); }
+}
+.reveal .pd3 svg.schema { max-height: 440px !important; }
+.reveal .pd3[data-mode="courant"] svg.schema { max-height: 300px !important; }
+.reveal .pd3[data-mode="thyristor-courant"] svg.schema { max-height: 400px !important; }
+.reveal .pd3[data-mode^="thyristor"], .reveal .pd3-moy, .reveal .mixte {
+  .commandes-anim { gap: 10px; input[type="range"] { width: 170px; } }
+  .val-psi { display: inline-block; min-width: 2.4em; }
+  .gachette { path { fill: none; stroke: #8d8593; stroke-width: 2.2; } circle { fill: #ffffff; stroke: #8d8593; stroke-width: 2; } text { fill: #6b6b6b; font-size: 16px; } }
+  .gachette.impulsion { path { stroke: $cs-orange; stroke-width: 4; } circle { fill: $cs-orange; stroke: $cs-orange; r: 6px; } text { fill: $cs-orange; font-weight: 700; } }
+  .sortie-diodes { fill: none; stroke: #2b2b2b; stroke-width: 3; stroke-dasharray: 9 5; }
+  .repere-psi { stroke: $cs-orange; stroke-width: 2; stroke-dasharray: 6 4; }
+  .fleche-psi { fill: none; stroke: $cs-orange; stroke-width: 3; }
+  .t-psi { fill: $cs-orange; font-weight: 700; font-size: 22px; }
+  .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 5px; }
+}
+.reveal .analogie { text-align: center; font-size: 0.8em; p { margin: 0.2em 0 0; } }
+.reveal .fp3 { margin-top: 0.3em; text-align: center; .result { text-align: center; margin: 0.1em 0; } }
+.reveal .pd3-fixe {
+  svg.schema { max-height: 500px !important; width: 100%; }
+  .commutation.fort { stroke: #2b2b2b; }
+  .repere-a { stroke: $cs-orange; stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .axe-sym { stroke: $cs-orange; stroke-width: 2.5; stroke-dasharray: 8 4 2 4; }
+  .t-sym { fill: $cs-orange; font-weight: 700; }
+  .moy { stroke: $cs-orange; stroke-width: 3; stroke-dasharray: 9 5; }
+}
+.reveal .dodeca {
+  svg.schema { max-height: 385px !important; }
+  .groupe { font-size: 16px; }
+  .etat-anim { font-size: 20px !important; }
+}
+.reveal .mixte { svg.schema { max-height: 385px !important; } .simple.fine { stroke-width: 1.8; } .sortie { stroke-width: 4; } }
+.reveal .graetz, .reveal .pd3, .reveal .pd3-fixe, .reveal .dodeca, .reveal .mixte {
+  user-select: none; -webkit-user-select: none;
+  .cote-a-cote { align-items: center; }
+  .glissable { touch-action: none; }
+  svg.schema { max-height: 330px; }
+  &[data-mode="courant"] svg.schema { max-height: 385px; }
+  .aire-i { fill: rgba($cs-orange, 0.12); }
+  .commandes-anim { margin: 4px 0 2px; }
+  .etat-anim { font-size: 21px; }
+  .d-g path { fill: #D4001A; stroke: #D4001A; stroke-width: 3; }
+  .d-g text { fill: #D4001A; }
+  .d-g.passe path { fill: #2E8B57; stroke: #2E8B57; }
+  .d-g.passe text { fill: #2E8B57; }
+  .bande-d { fill: #2E8B57; }
+  .simple { fill: none; stroke-width: 2.6; }
+  .simple.moins { stroke-width: 1.8; opacity: 0.5; }
+  .composee { fill: none; stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
+  .nom-courbe { font-size: 17px; font-weight: 700; font-style: italic; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 5px; .ind { font-size: 12px; } }
+  .sortie { fill: none; stroke: $cs-prune; stroke-width: 5; stroke-linejoin: round; }
+  .commutation { stroke: #8d8593; stroke-width: 1; stroke-dasharray: 2 4; }
+  .source-v { fill: none; stroke: #8d8593; stroke-width: 2; stroke-dasharray: 6 5; }
+  .onde-1 { fill: none; stroke: #2b2b2b; stroke-width: 2.5; stroke-dasharray: 8 5; }
+  .cle-d { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%; margin: 0 0.3em 0 1em; background: #2E8B57; }
+  .cle-d.non { background: #D4001A; }
+}
+.reveal .etapes .column > .fragment:not(:first-child) { margin-top: 1.15em; }
+.reveal .regles { font-size: 0.8em; p { margin: 0.2em 0; } li { margin-bottom: 0.1em; } }
+.reveal .legende { font-size: 0.88em; color: #6b6b6b; }
+.reveal svg.moyenne { max-height: 235px; .ligne-moy { fill: none; stroke: $cs-orange; stroke-width: 3; stroke-dasharray: 9 5; } }
+.reveal .demi-pont svg.schema { max-height: 320px; .interrupteur { cursor: default; } }
+.reveal .onde-rl[data-mode="charge"] svg.schema { max-height: 310px; }
+// symétries des séries de Fourier : quatre cas en grille
+.reveal .astuces {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.5em 1em; font-size: 0.79em; padding-left: 1em;
+  p { margin: 0.1em 0; }
+  svg.schema { max-height: 128px; display: block; margin: 0; }
+}
+.reveal .onde-rl[data-mode="mortes"] svg.schema { max-height: 330px; }
+.reveal .etats { text-align: center; margin-top: 0.4em; }
+.reveal .sources { font-size: 0.42em; color: #6b6b6b; margin-top: 0.2em; }
+.reveal .questions { font-size: 0.8em; margin-top: 0.5em; p { margin: 0.1em 0; } }
+// titre long : il doit laisser la place du logo
+.reveal .slides section.titre-long > h2 { font-size: 1.24em; }
+
+// ---- Tableaux -----------------------------------------------------------------
+.reveal table thead th {
+  border-bottom: 2px solid $cs-rouge;
+  color: $cs-prune;
+}
+
+// ---- Classes utilitaires ----------------------------------------------------------
+.reveal .alert { color: $cs-rouge; font-weight: 600; }
+.reveal .small { font-size: 0.75em; }
+.reveal table.small, .reveal .small table { font-size: 0.7em; }
+.reveal .result {
+  border-left: 6px solid $cs-rouge;
+  background: rgba($cs-lavande, 0.14);
+  padding: 0.3em 0.8em;
+  margin: 0.4em 0;
+  border-radius: 4px;
+}
+.reveal .cs-dot::before {
+  content: "●";
+  color: $cs-or;
+  margin-right: 0.3em;
+}
+
+$cs-palette: (
+  "rouge": $cs-rouge, "prune": $cs-prune, "lavande": $cs-lavande,
+  "rose": $cs-rose, "mauve": $cs-mauve, "turquoise-cl": $cs-turquoise-cl,
+  "turquoise": $cs-turquoise, "jaune": $cs-jaune, "or": $cs-or,
+  "orange-cl": $cs-orange-cl, "orange": $cs-orange
+);
+@each $nom, $c in $cs-palette {
+  .reveal .text-cs-#{$nom} { color: $c; }
+  .reveal .bg-cs-#{$nom}   { background-color: $c; }
+}
+
+// ---- Figures interactives (OJS) ---------------------------------------------------
+.reveal input[type="range"] { accent-color: $cs-rouge; }
+.reveal form { font-size: 20px; }
+.reveal form label { min-width: 280px; }
+.reveal .observablehq form { width: 640px; max-width: 100%; }
+.reveal .cell-output-display { font-size: 22px; }
+.reveal .callout { font-size: 0.8em; }
+.reveal form input[type="number"] { width: 4.5em !important; font-size: 18px; }
+
+// ---- Tableau « astuces de calcul » (diapo série de Fourier) ----------------------------
+.reveal .tableau-astuces {
+  font-size: 0.68em;
+  .entete, .ligne { display: grid; grid-template-columns: 24% 34% 42%; align-items: center; column-gap: 0.6em; }
+  .entete { font-weight: 700; color: $cs-prune; border-bottom: 2px solid $cs-prune; padding-bottom: 0.1em; }
+  .ligne { border-bottom: 1px dotted rgba($cs-prune, 0.45); padding: 0.1em 0; }
+  p { margin: 0.05em 0; }
+  svg.schema { max-height: 92px; margin: 0; }
+  .produit { font-size: 0.85em; color: $cs-orange; }
+  .produit.nul { color: $cs-turquoise; }
+  mjx-container[display="true"] { margin: 0.1em 0 !important; }
+}
+.reveal svg.schema {
+  .harmonique { fill: none; stroke: $cs-turquoise; stroke-width: 2.5; stroke-dasharray: 7 4; }
+  .prod-pos { fill: rgba($cs-turquoise, 0.35); }
+  .prod-neg { fill: rgba($cs-orange, 0.35); }
+}
+.reveal .superpose { font-size: 18px; justify-content: flex-start; margin: 0.1em 0 0.3em; gap: 8px;
+  .choisi { background: $cs-rouge; color: #ffffff; border-color: $cs-rouge; } }
+.reveal .questions.recap { display: flex; margin-top: 1cm !important; align-items: flex-start; }
+// Diapo 26 : « b1 = … » remplacé par le calcul complet
+.reveal .fragment.remplace.fade-out.visible { display: none; }
+.reveal .fragment.revele:not(.visible) { display: none; }
+.reveal .column.col-astuces { padding-left: 1.2em; box-sizing: border-box; }
+// Diapo 30 : spectres pleine onde / MLI
+.reveal .spectre-mli {
+  user-select: none; -webkit-user-select: none;
+  .commandes-anim { margin: 2px 0; gap: 10px; font-size: 18px; input[type="range"] { width: 160px; } }
+  .groupe-anim { display: inline-flex; align-items: center; gap: 4px; margin-right: 8px; }
+  .bouton-anim { font-size: 16px; padding: 2px 10px; }
+  .etat-anim { font-size: 16px; color: #6b6b6b; }
+}
+// Diapo 31 : espace entre les trois blocs
+.reveal .bloc-mli { margin-top: 0.6em !important; }
+// Diapo 32 : blocs du modèle moyen
+.reveal .modele .espace-modele { margin-top: 0.5em !important; }
+.reveal .modele .ouverture { margin-top: 0.6em; font-size: 0.78em; color: #6b6b6b; }
+.reveal .spectre-mli { margin-bottom: 0.7em; }
+.reveal .remarques.espace-dp { margin-top: 0.9em !important; }
+// Diapo 35 : onduleur triphasé (trois demi-ponts)
+.reveal .onduleur-tri {
+  user-select: none; -webkit-user-select: none;
+  .cote-a-cote { align-items: flex-start; }
+  .glissable { touch-action: none; }
+  svg.schema { max-height: 330px; .interrupteur { cursor: default; } }
+  .onde-tri { fill: none; stroke-width: 3.5; }
+  .onde-tri.a { stroke-width: 4.5; }
+  .t-k { font-size: 20px; }
+}
+// Diapo 37 : schéma statique de l'onduleur triphasé
+.reveal .onduleur-tri[data-mode="schema"] svg.schema { max-height: 300px; }
+.reveal .remarques.serre ul { margin-top: 0.15em !important; margin-bottom: 0 !important; }
+// diapo « Triphasé : récapitulatif »
+.reveal table.recap-tri { font-size: 21px; th, td { padding: 6px 14px; } thead th { font-size: 23px; } thead th:first-child { width: 200px; } thead th.ond:last-child { border-right: none; } }
+.reveal .ouverture-mmc { margin-top: 1.2em; font-size: 0.72em; color: #6b6b6b; line-height: 1.35; }
+// diapo « Crédits »
+.reveal .credits ul { margin-top: 1.2em; li { margin-bottom: 0.7em; } }
+// MLI triphasée
+.reveal .mli-tri { user-select: none; -webkit-user-select: none; .cote-a-cote { align-items: flex-start; justify-content: center; } svg.schema { max-height: 305px; text { font-size: 22px; } .petit { font-size: 18px; } .ind { font-size: 15px; } } .limite { stroke: #8a8a8a; stroke-width: 1; stroke-dasharray: 4 4; fill: none; } .commandes-anim { margin: 4px 0 2px; } .etat-anim { font-size: 17px; } }
+.reveal .espace-conv { margin-top: 1.1em; .result { margin-top: 0.6em; } }
+.reveal table.limites.thyristor { font-size: 0.5em; th, td { padding: 0.28em 0.5em; } td:nth-last-child(2) { color: inherit; font-weight: 400; } td.sym { color: $cs-rouge; font-weight: 600; } td:last-child { text-align: right; } }
+.reveal .note-limites { font-size: 0.5em; color: #6b6b6b; margin-top: 0.4em; }
+.reveal .mli-tri .commandes-anim { gap: 0.4em 1em; input[type="range"] { width: 130px; } .bouton-anim { white-space: nowrap; padding: 1px 10px; } }
+// annexe : échange de puissance avec le réseau
+.reveal .reseau-haut { font-size: 0.8em; align-items: center; svg.schema-reseau { max-height: 150px; text { font-size: 22px; } .petit { font-size: 17px; } .ind { font-size: 15px; } } .small { display: block; text-align: center; } }
+.reveal .reseau-pq {
+  user-select: none; -webkit-user-select: none; margin-top: 0.2em;
+  .cote-a-cote { align-items: center; gap: 1em; }
+  svg.schema { max-height: 360px; text { font-size: 21px; font-weight: 700; } .ind { font-size: 14px; } .var { font-style: italic; } }
+  .rpq-vg { stroke: $cs-prune; stroke-width: 3.5; fill: none; } .rpq-va { stroke: $cs-rouge; stroke-width: 3.5; fill: none; }
+  .rpq-jx { stroke: #2b2b2b; stroke-width: 2.5; fill: none; } .rpq-i { stroke: $cs-orange; stroke-width: 3; fill: none; }
+  .rpq-imp { stroke: rgba($cs-turquoise, 0.55); stroke-width: 9; fill: none; } .rpq-imq { stroke: rgba($cs-or, 0.7); stroke-width: 9; fill: none; }
+  .rpq-arc-d { stroke: $cs-rouge; stroke-width: 1.8; fill: none; } .rpq-arc-p, .rpq-arc-p2 { stroke: $cs-orange; stroke-width: 1.8; fill: none; }
+  .rpq-axe-p { stroke: rgba($cs-turquoise, 0.8); stroke-width: 1.5; stroke-dasharray: 4 4; fill: none; }
+  .t-g { fill: $cs-prune; } .t-a { fill: $cs-rouge; } .t-i { fill: $cs-orange; } .t-p { fill: $cs-turquoise; } .t-q { fill: #c98a00; }
+  .rpq-panneau { font-size: 20px; line-height: 1.35; flex: 1; p { margin: 0.35em 0; } .petit { font-size: 15px; color: #6b6b6b; } .rpq-val { font-size: 24px; } }
+  .rpq-modes { margin-bottom: 0.3em; }
+  .rpq-curseurs label { display: flex; align-items: center; justify-content: space-between; gap: 0.6em; margin: 0.15em 0; input { width: 190px; } }
+}
+// liens vers les annexes et retours
+.reveal .lien-annexe { display: block; text-align: right; font-size: 0.6em; margin-top: 0.3em; color: #6b6b6b; }
+.reveal .retour { position: absolute; top: 0.5em; right: 350px; font-size: 0.55em; }
+// bouton FR / EN, juste à gauche du logo (placé dans le cadre des diapos par widgets/animations.html)
+.reveal .slides > .bascule-langue {
+  position: absolute; z-index: 40; top: 22px; right: 196px; pointer-events: auto;
+  display: flex; align-items: center; gap: 6px;
+  font-family: $font-family-sans-serif; font-size: 15px; font-weight: 400; line-height: 1;
+  color: #6b6b6b; text-decoration: none; padding: 4px 7px; border-radius: 6px;
+  span { display: inline-flex; align-items: center; gap: 4px; opacity: 0.55; }
+  span.actif { opacity: 1; font-weight: 700; color: $cs-prune; }
+  .sep { opacity: 0.4; }
+  svg { display: block; border-radius: 2px; }
+  &:hover { background: rgba($cs-prune, 0.08); span { opacity: 1; } }
+}
+.reveal.has-dark-background .slides > .bascule-langue { color: #fff; span.actif { color: #fff; } }

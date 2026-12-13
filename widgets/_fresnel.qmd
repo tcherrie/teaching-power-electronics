@@ -1,0 +1,34 @@
+```{ojs}
+//| echo: false
+viewof delta_deg = Inputs.range([-40, 40], {value: 20, step: 1, label: "Déphasage δ (°)"})
+viewof vac_ratio = Inputs.range([0.6, 1.3], {value: 1.1, step: 0.01, label: "V_ac / V_grid"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const X = 0.5, Vg = 1, d = delta_deg * PI / 180, Va = vac_ratio;
+  const vac = [Va * Math.cos(d), Va * Math.sin(d)];
+  // I = (Vac - Vg) / (jX)
+  const dr = vac[0] - Vg, di = vac[1];
+  const I = [di / X, -dr / X];
+  const P = Va * Vg * Math.sin(d) / X, Q = Vg * (Va * Math.cos(d) - Vg) / X;
+  const s = 0.4; // échelle d'affichage du courant
+  const arrows = [
+    {x1: 0, y1: 0, x2: Vg, y2: 0, c: colE, lab: "V_grid"},
+    {x1: 0, y1: 0, x2: vac[0], y2: vac[1], c: colE, lab: "V_ac"},
+    {x1: Vg, y1: 0, x2: vac[0], y2: vac[1], c: "#333", lab: "jX·I"},
+    {x1: 0, y1: 0, x2: s * I[0], y2: s * I[1], c: colI, lab: "I"}];
+  const w = isSlides ? 470 : Math.min(width, 520);
+  const plot = Plot.plot({style: pstyle, width: w, height: w * 0.8, marginLeft: 30 * (isSlides ? 1.4 : 1), x: {domain: [-0.6, 1.6], label: null}, y: {domain: [-0.88, 0.88], label: null},
+    marks: [Plot.ruleX([0], {stroke: "#ddd"}), Plot.ruleY([0], {stroke: "#ddd"}),
+      Plot.arrow(arrows, {x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: "c", strokeWidth: 2.5, headLength: 10}),
+      Plot.text(arrows, {x: d => d.lab === "jX·I" ? (d.x1 + d.x2) / 2 : d.x2, y: d => d.lab === "jX·I" ? (d.y1 + d.y2) / 2 : d.y2, text: "lab", fill: "c", dx: d => d.lab === "jX·I" ? 28 : 0, dy: d => d.lab === "V_ac" ? -12 : (d.lab === "jX·I" ? 0 : 14), fontSize: 14, fontWeight: "bold"})]});
+  const mode = P >= 0 ? "onduleur : l'énergie va du bus continu vers le réseau" : "redresseur : l'énergie va du réseau vers le bus continu";
+  const qmode = Q >= 0 ? "fournit de la puissance réactive au réseau" : "absorbe de la puissance réactive";
+  return html`<div style="display:flex;flex-wrap:wrap;gap:1em;align-items:center">${plot}
+  <div style="font-size:0.95em;max-width:330px">
+   <p><b>P = ${fmt(P)}</b> &nbsp; <b>Q = ${fmt(Q)}</b><br><span style="font-size:0.8em">(grandeurs réduites : V<sub>grid</sub> = 1, X = 0,5)</span></p>
+   <p>• ${mode}<br>• le convertisseur ${qmode}</p></div></div>`;
+}
+```

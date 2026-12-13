@@ -1,0 +1,8 @@
+project:
+  type: default
+  output-dir: _site
+  render:
+    - cours.qmd
+    - presentation.qmd
+    - presentation-en.qmd
+    - animations_reserve.qmd
