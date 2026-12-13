@@ -138,14 +138,14 @@ $callout-color-caution:   $cs-orange;
   .institute, .quarto-title-affiliation { color: $cs-lavande; }
   .date { color: #6b6b6b; }
 
-  // logo : chemin relatif à <document>_files/libs/revealjs/dist/theme/
+  // logo : chemin relatif à site_libs/revealjs/dist/theme/ (projet website : 4 niveaux jusqu'à la racine)
   &::after {
     content: "";
     display: block;
     width: 500px;
     height: 111px;
     margin: 70px auto 0;
-    background: url("../../../../../charte/logo-cs-horizontal.png") center / contain no-repeat;
+    background: url("../../../../charte/logo-cs-horizontal.png") center / contain no-repeat;
   }
 }
 
@@ -738,3 +738,9 @@ $cs-palette: (
   &:hover { background: rgba($cs-prune, 0.08); span { opacity: 1; } }
 }
 .reveal.has-dark-background .slides > .bascule-langue { color: #fff; span.actif { color: #fff; } }
+
+// ---- Diapo « Version en ligne » : grand QR code centré
+.reveal .slides section.version-en-ligne .qr-bloc { text-align: center; margin-top: 0.2em; }
+.reveal .slides section.version-en-ligne img.qr-code { width: 440px; height: 440px; margin: 0 auto; display: block; }
+.reveal .slides section.version-en-ligne .qr-lien { font-size: 1.15em; font-weight: 700; }
+.reveal .slides section.version-en-ligne .qr-bloc p { margin: 0.35em 0; }

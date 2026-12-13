@@ -35,6 +35,16 @@ format:
 - **Relecture** : …
 -->
 
+## Version en ligne {.version-en-ligne}
+
+::: {.qr-bloc}
+![](figures/qr_site.svg){.qr-code fig-alt="QR code vers la version en ligne du cours"}
+
+[tcherrie.github.io/teaching-power-electronics](https://tcherrie.github.io/teaching-power-electronics/){.qr-lien}
+
+Diapos interactives, en français et en anglais
+:::
+
 ## Plan {.plan-general}
 
 {{< include widgets/_helpers.qmd >}}

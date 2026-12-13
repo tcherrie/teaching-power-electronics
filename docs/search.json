@@ -21,6 +21,13 @@
     "text": "Crédits\n\nAuteur : T. Cherrière, grandement assisté par Claude (Anthropic)\nBasé sur des notes de cours manuscrites et sur le cours de Marc Petit\nAnimations et widgets interactifs inspirés des simulateurs de Paul Falstad : falstad.com"
   },
   {
+    "objectID": "presentation.html#version-en-ligne",
+    "href": "presentation.html#version-en-ligne",
+    "title": "Électronique de puissance",
+    "section": "Version en ligne",
+    "text": "Version en ligne\n\n\ntcherrie.github.io/teaching-power-electronics\nDiapos interactives, en français et en anglais"
+  },
+  {
     "objectID": "presentation.html#plan",
     "href": "presentation.html#plan",
     "title": "Électronique de puissance",
@@ -572,6 +579,13 @@
     "title": "Power electronics",
     "section": "Credits",
     "text": "Credits\n\nAuthor: T. Cherrière, with extensive help from Claude (Anthropic)\nBased on handwritten lecture notes and on the course by Marc Petit\nAnimations and interactive widgets inspired by Paul Falstad’s simulators: falstad.com"
+  },
+  {
+    "objectID": "presentation-en.html#online-version",
+    "href": "presentation-en.html#online-version",
+    "title": "Power electronics",
+    "section": "Online version",
+    "text": "Online version\n\n\ntcherrie.github.io/teaching-power-electronics\nInteractive slides, in French and English"
   },
   {
     "objectID": "presentation-en.html#outline",
