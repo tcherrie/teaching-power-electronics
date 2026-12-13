@@ -1,0 +1,1038 @@
+[
+  {
+    "objectID": "animations_reserve.html#machine-à-courant-continu",
+    "href": "animations_reserve.html#machine-à-courant-continu",
+    "title": "Animations en réserve",
+    "section": "Machine à courant continu",
+    "text": "Machine à courant continu\n\n\nLe courant s’inverse dans un conducteur quand il passe la ligne neutre (verticale), grâce au collecteur et aux balais. Le couple garde donc toujours le même sens."
+  },
+  {
+    "objectID": "animations_reserve.html#changer-une-tension-dc-le-groupe-tournant",
+    "href": "animations_reserve.html#changer-une-tension-dc-le-groupe-tournant",
+    "title": "Animations en réserve",
+    "section": "Changer une tension DC : le groupe tournant",
+    "text": "Changer une tension DC : le groupe tournant\n\n  \n  Ω\n  DCU1réseau 1MCCmoteurMCCgénératriceDCU2réseau 2\n  électriqueliaison mécaniqueélectrique\n\n\nMoteur et génératrice sur le même arbre : l’énergie passe par une liaison mécanique\n\\(U_2\\) se règle avec l’excitation de la génératrice\nAujourd’hui, ce rôle est tenu par le hacheur"
+  },
+  {
+    "objectID": "presentation.html#crédits",
+    "href": "presentation.html#crédits",
+    "title": "Électronique de puissance",
+    "section": "Crédits",
+    "text": "Crédits\n\nAuteur : T. Cherrière, grandement assisté par Claude (Anthropic)\nBasé sur des notes de cours manuscrites et sur le cours de Marc Petit\nAnimations et widgets interactifs inspirés des simulateurs de Paul Falstad : falstad.com"
+  },
+  {
+    "objectID": "presentation.html#plan",
+    "href": "presentation.html#plan",
+    "title": "Électronique de puissance",
+    "section": "Plan",
+    "text": "Plan\n\nPI = Math.PI\nlinspace = (a, b, n) =&gt; Array.from({length: n}, (_, i) =&gt; a + (b - a) * i / (n - 1))\nwrap2pi = (x) =&gt; ((x % (2 * PI)) + 2 * PI) % (2 * PI)\ncolE = \"#1F5FA8\"\ncolI = \"#C0392B\"\ncolF = \"#2E8B57\"\ncolG = \"#A0A0A0\"\nfmt = (x, d = 2) =&gt; x.toLocaleString(\"fr-FR\", {minimumFractionDigits: d, maximumFractionDigits: d})\npiTicks = [0, 0.5, 1, 1.5, 2]\nisSlides = document.querySelector(\".reveal\") !== null\nhs = isSlides ? 1.3 : 1\nmaxW = isSlides ? 1180 : 900\npstyle = isSlides ? {fontSize: \"15px\"} : {fontSize: \"11px\"}\npiFormat = (t) =&gt; ({0: \"0\", 0.5: \"π/2\", 1: \"π\", 1.5: \"3π/2\", 2: \"2π\"})[t] ?? \"\"\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  ≈ 10 min\n  DC → AC · ≈ 1 h 30 + pause\n  AC → DC · ≈ 1 h 05"
+  },
+  {
+    "objectID": "presentation.html#convertisseurs-statiques",
+    "href": "presentation.html#convertisseurs-statiques",
+    "title": "Électronique de puissance",
+    "section": "Convertisseurs statiques",
+    "text": "Convertisseurs statiques"
+  },
+  {
+    "objectID": "presentation.html#convertisseurs-statiques-1",
+    "href": "presentation.html#convertisseurs-statiques-1",
+    "title": "Électronique de puissance",
+    "section": "Convertisseurs statiques",
+    "text": "Convertisseurs statiques\n\n\n  \n  \n    \n  \n\n  \n  \n    \n    DC=\n    U₁\n    \n    DC=\n    U₂ ≠ U₁\n    \n    Hacheur\n    cours précédent\n  \n\n  \n  \n    \n    AC~\n    V₂, f₂\n    \n    Onduleur\n  \n\n  \n  \n    \n    AC~\n    V₁, f₁\n    \n    Redresseur\n  \n\n  \n  \n    Gradateur : f₁ = f₂\n    \n    \n    Cyclo-convertisseur :\n    f₁ ≠ f₂\n  \n\n\n\nInterrupteurs à semi-conducteurs + éléments passifs, sans pièce en mouvement\n\n\nObjectif : mettre en forme l’énergie avec le meilleur rendement\n\n\n\nAC → AC à fréquence variable : on passe presque toujours par un bus continu (redresseur + onduleur), par exemple dans les variateurs de vitesse. Sur la figure : les deux flèches du bas (gradateur, cyclo-convertisseur) et le chemin redresseur puis onduleur vont du même réseau 1 au même réseau 2 ; le second remplace donc les premières.\nGradateur : même fréquence en entrée et en sortie, seule la valeur efficace change. Encore courant pour le chauffage, l’éclairage, les démarreurs progressifs et la compensation d’énergie réactive.\nCyclo-convertisseur : usage de niche, très fortes puissances à très basse vitesse (broyeurs miniers sans réducteur)."
+  },
+  {
+    "objectID": "presentation.html#sources",
+    "href": "presentation.html#sources",
+    "title": "Électronique de puissance",
+    "section": "Sources",
+    "text": "Sources"
+  },
+  {
+    "objectID": "presentation.html#sources-électriques",
+    "href": "presentation.html#sources-électriques",
+    "title": "Électronique de puissance",
+    "section": "Sources électriques",
+    "text": "Sources électriques\n\n\nSource de tension (DC ou AC)\n\n  \n    \n    \n  \n  \n    \n    \n    \n    \n    \n    \n    \n    \n  \n  v\n  v\n  v\n  v\n  +C\n  idéalebatteriecondensateurréseau (AC)\n\n\nla tension est imposée, quel que soit le courant\nen pratique : condensateur en parallèle\nne jamais la court-circuiter\n\n\n\nSource de courant\n\n  \n    \n    \n  \n  \n    \n    \n    \n    \n    \n    \n  \n  i\n  i\n  i\n  LRL\n  idéaleinductancemachine (R-L)\n\n\nle courant ne peut pas varier brusquement\nen pratique : inductance en série\nne jamais l’ouvrir"
+  },
+  {
+    "objectID": "presentation.html#interrupteurs",
+    "href": "presentation.html#interrupteurs",
+    "title": "Électronique de puissance",
+    "section": "Interrupteurs",
+    "text": "Interrupteurs"
+  },
+  {
+    "objectID": "presentation.html#interrupteurs-la-diode",
+    "href": "presentation.html#interrupteurs-la-diode",
+    "title": "Électronique de puissance",
+    "section": "Interrupteurs : la diode",
+    "text": "Interrupteurs : la diode\n\n\n\n\n  \n    \n    \n  \n  \n  \n    \n    \n  \n  AK\n  i\n  v\n  \n  \n  A : anode · K : cathode\n  \n  v\n  i\n  \n  ouvert\n  fermé\n  −VRRM\n\n\n\nCommande : aucune\n\ns’amorce seule dès que \\(v\\) tend à devenir positive\nse bloque seule quand \\(i\\) s’annule\n\n\nValeurs maximales à respecter\n\n\n\nGrandeur\nSymbole\nDéfinition\n\n\n\n\nTension inverse\nVR, VRRM\nmaximum entre cathode et anode\n\n\nCourant direct\nIF\nmaximum permanent\n\n\nIF(pulse), IFSM\nmaximum en impulsion\n\n\nRésistance thermique\nRth(j-c)\nentre la jonction et le boîtier\n\n\nTempérature de jonction\nTj\nmaximum en fonctionnement\n\n\nTempérature de stockage\nTstg\nplage admise hors tension"
+  },
+  {
+    "objectID": "presentation.html#interrupteurs-le-thyristor",
+    "href": "presentation.html#interrupteurs-le-thyristor",
+    "title": "Électronique de puissance",
+    "section": "Interrupteurs : le thyristor",
+    "text": "Interrupteurs : le thyristor\n\n\n\n\n  \n    \n    \n  \n  \n  \n    \n    \n  \n  AK\n  i\n  v\n  \n  \n  G\n  A : anode · K : cathode · G : gâchette\n  \n  v\n  i\n  \n  ouvert\n  fermé\n  \n  \n    \n    impulsion iG\n  \n  −VRRM\n  VDRM\n\n\n\n\nCommande : à l’amorçage seulement\n\namorçage : \\(v&gt;0\\) et impulsion de courant \\(i_G\\) sur la gâchette\nblocage : spontané, quand \\(i\\) s’annule\n\n\n\nValeurs maximales à respecter\n\n\n\nGrandeur\nSymbole\nDéfinition\nExemple\n\n\n\n\nTension\nVRRM\ninverse répétitive\n—\n\n\nVDRM\ndirecte répétitive (bloqué)\n—\n\n\nCourant direct\nIT(AV)\nmoyen (demi-onde, charge R)\n1045 A\n\n\nIT(RMS)\nefficace\n1641 A\n\n\nIT\ncontinu permanent\n1450 A\n\n\nTempérature\nTj\nde jonction, en fonctionnement\n—\n\n\n\n\nExemple : thyristor de puissance, Tcase = 60 °C, refroidi sur les deux faces. Sur une seule face : 675 A, 1060 A et 862 A. Le refroidissement fixe le courant admissible."
+  },
+  {
+    "objectID": "presentation.html#interrupteurs-ligbt",
+    "href": "presentation.html#interrupteurs-ligbt",
+    "title": "Électronique de puissance",
+    "section": "Interrupteurs : l’IGBT",
+    "text": "Interrupteurs : l’IGBT\n\n\n\n\n  \n    \n    \n  \n  \n  \n    \n    \n    \n  \n  CE\n  i\n  v\n  \n  \n  G\n  C : collecteur · E : émetteur · G : grille\n  \n  v\n  i\n  ouvert\n  fermé\n  \n  \n    \n    \n    amorçage\n    blocage\n  \n  VCES\n  claquage inverse\n\n\n\n\nCommande : amorçage et blocage\n\ngrille isolée, commandée en tension\nfermé : \\(v_{GE} \\approx 15\\) V · ouvert : \\(v_{GE} \\leq 0\\)\n\n\n\nValeurs maximales à respecter\n\n\n\nGrandeur\nSymbole\nDéfinition\nExemple\n\n\n\n\nTension\nVCES\ncollecteur-émetteur, bloqué\n600 V\n\n\nCourant\nIC\ncontinu permanent\n250 A\n\n\nIC(PK)\ncrête\n500 A\n\n\nRésistance thermique\nRth(j-c)\njonction-boîtier (IGBT / diode)\n108 / 203 °C/kW\n\n\nRth(c-h)\nboîtier-radiateur, avec graisse\n15 °C/kW\n\n\nTempérature\nTj\nde jonction (IGBT / diode)\n150 / 125 °C\n\n\n\n\nExemple : module IGBT 600 V / 250 A, avec sa diode. Chute à l'état passant : VCE(sat) ≈ 2,1 V.\n\n\n\nSi \\(v_{CE} &lt; 0\\) : pas de conduction, claquage dès quelques dizaines de volts → diode antiparallèle\n\n\nTension inverse : la jonction côté collecteur (P+ / N−) se retrouve en inverse. Elle n’est pas conçue pour bloquer : la tenue est très inférieure à V_CES et n’est en général pas donnée dans les notices. Au-delà, claquage par avalanche, destructeur si l’énergie n’est pas limitée.\nDifférence avec le MOSFET (diapo suivante) : lui conduit en inverse, par le canal ou par sa diode parasite. L’IGBT n’a pas de diode parasite.\nAnimation : descendre le curseur « Source » sous −30 V (ordre de grandeur) fait exploser l’IGBT. « Remplacer l’IGBT » remet tout en état. La mise en scène est volontairement exagérée : en pratique, le composant finit souvent en court-circuit, parfois avec rupture du boîtier. Il existe des IGBT à blocage inverse (RB-IGBT), conçus pour tenir la tension dans les deux sens."
+  },
+  {
+    "objectID": "presentation.html#interrupteurs-le-mosfet",
+    "href": "presentation.html#interrupteurs-le-mosfet",
+    "title": "Électronique de puissance",
+    "section": "Interrupteurs : le MOSFET",
+    "text": "Interrupteurs : le MOSFET\n\n\n\n\n  \n    \n    \n  \n  \n  \n    \n    \n    \n    \n    \n  \n  DS\n  i\n  v\n  \n  \n  \n  G\n  D : drain · S : source · G : grillediode de structure\n  \n  v\n  i\n  ouvert\n  fermé\n  canal oudiode parasite\n  \n  \n    \n    \n    amorçage\n    blocage\n  \n  VDSS\n\n\n\n\nCommande : amorçage et blocage\n\ngrille isolée, commandée en tension\nfermé : \\(v_{GS} \\approx 10\\) à \\(15\\) V · ouvert : \\(v_{GS} = 0\\)\ndiode de structure parasite, peu performante : chute de tension élevée, blocage lent\n\n\n\nGrandeurs caractéristiques\n\n\\(V_{DSS}\\) : tension drain-source maximale\n\\(I_D\\) : courant de drain continu maximal\n\\(R_{DS(on)}\\) : résistance à l’état passant"
+  },
+  {
+    "objectID": "presentation.html#interrupteurs-ligbt-avec-diode-antiparallèle",
+    "href": "presentation.html#interrupteurs-ligbt-avec-diode-antiparallèle",
+    "title": "Électronique de puissance",
+    "section": "Interrupteurs : l’IGBT avec diode antiparallèle",
+    "text": "Interrupteurs : l’IGBT avec diode antiparallèle\n\n\n\n\n  \n    \n    \n  \n  \n  \n    \n    \n    \n    \n  \n  CE\n  i\n  v\n  \n  \n  \n  G\n  C : collecteur · E : émetteur · G : grille\n  \n  v\n  i\n  ouvert\n  diode\n  IGBT\n  \n  \n    \n    \n    amorçage\n    blocage\n  \n  VCES\n\n\n\n\nCommande\n\n\\(i&gt;0\\) : l’IGBT conduit, commandé\n\\(i&lt;0\\) : la diode conduit seule\n\n\n\nGrandeurs caractéristiques\n\nIGBT : \\(V_{CES}\\), \\(I_C\\), \\(V_{CE(sat)}\\)\ndiode rapide : \\(I_F\\), faible \\(Q_{rr}\\)\n\n\n\\(i\\gtrless 0\\), \\(v&gt;0\\) : c’est l’interrupteur des onduleurs de tension"
+  },
+  {
+    "objectID": "presentation.html#interrupteurs-synthèse",
+    "href": "presentation.html#interrupteurs-synthèse",
+    "title": "Électronique de puissance",
+    "section": "Interrupteurs : synthèse",
+    "text": "Interrupteurs : synthèse\n\n\n\n\n\n\n\n\n\n\nComposant\nSymbole\nQuadrants\nAmorçage\nBlocage\n\n\n\n\nDiode\n\n\n\ni &gt; 0, v &lt; 0\nspontané\nspontané\n\n\nThyristor\n\n\n\ni &gt; 0, v ≷ 0\ncommandé\nspontané\n\n\nIGBT seul\n\n\n\ni &gt; 0, v &gt; 0\ncommandé\ncommandé\n\n\nMOSFET\n\n\n\ni ≷ 0, v &gt; 0\ncommandé\ncommandé\n\n\nIGBT + diode antiparallèle\n\n\n\ni ≷ 0, v &gt; 0\ncommandé\ncommandé\n\n\n\n\nLe choix du composant découle des signes de \\(v\\) et de \\(i\\) que l’interrupteur doit supporter."
+  },
+  {
+    "objectID": "presentation.html#applications",
+    "href": "presentation.html#applications",
+    "title": "Électronique de puissance",
+    "section": "Applications",
+    "text": "Applications"
+  },
+  {
+    "objectID": "presentation.html#applications-embarquées-le-véhicule-électrique",
+    "href": "presentation.html#applications-embarquées-le-véhicule-électrique",
+    "title": "Électronique de puissance",
+    "section": "Applications embarquées : le véhicule électrique",
+    "text": "Applications embarquées : le véhicule électrique\n\n\n\n  bus DC\n  Batterie400 V\n  Hacheur\n  Onduleurtriphasé\n  M3 ~\n  \n  \n  \n\n\n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n  batterie (plancher)onduleur + machine\n\n\n\n\nBatterie 400 V (voire 800 V), hacheur, onduleur triphasé → machine de traction synchrone (fréquent) ou asynchrone (rare)\nConvertisseurs réversibles : au freinage, la machine recharge la batterie"
+  },
+  {
+    "objectID": "presentation.html#applications-stationnaires-le-photovoltaïque",
+    "href": "presentation.html#applications-stationnaires-le-photovoltaïque",
+    "title": "Électronique de puissance",
+    "section": "Applications stationnaires : le photovoltaïque",
+    "text": "Applications stationnaires : le photovoltaïque\n\n  \n    \n    \n  \n  \n  \n  \n  \n  panneaux (DC)\n  \n  \n    \n    HacheurMPPT\n    mesure de v et i → maximise P\n    \n  \n  \n  \n    bus DC\n    OnduleurDC → AC\n    \n    \n    réseau (AC)\n    \n    \n  \n  \n  \n    \n    \n    mesure de v et i du réseau→ contrôle Q et la tension du bus DC\n  \n\n\nPanneau : courant continu, puissance variable avec l’ensoleillement\nHacheur MPPT (Maximum Power Point Tracking) : maintient le panneau à son point de puissance maximale\nOnduleur : injecte un courant sinusoïdal synchronisé avec le réseau ; il contrôle \\(Q\\) et la tension du bus DC"
+  },
+  {
+    "objectID": "presentation.html#applications-stationnaires-les-liaisons-hvdc",
+    "href": "presentation.html#applications-stationnaires-les-liaisons-hvdc",
+    "title": "Électronique de puissance",
+    "section": "Applications stationnaires : les liaisons HVDC",
+    "text": "Applications stationnaires : les liaisons HVDC\n\n  \n  \n  \n  \n    \n    \n    réseau 1\n    \n    \n    redresseurpont à thyristors\n  \n  \n  câbles DCIFA 2000 : ±270 kV\n  \n  \n    \n    \n    onduleur assistépont à thyristors\n    \n    réseau 2\n  \n  \n\n\n\n\n\n  \n    \n    \n  \n  \n  \n  coûtdistance\n  \n  ACDC\n  distance critique\n  stations de conversion\n  DC moins cher\n\n\n\n\nStations plus chères, mais coût au km plus faible : le continu gagne au-delà de ≈ 600 à 800 km en aérien, ≈ 50 à 100 km en câble\nPas de courant capacitif dans le câble, réseaux non synchrones\nIFA 2000 (France–Angleterre) : 2 GW, 70 km dont 45 km sous la mer, thyristors\nINELFE (France–Espagne) : 2 × 1 GW, ±320 kV, 64,5 km souterrains, IGBT → \\(Q\\) réglable indépendamment de \\(P\\)\n\n\n\n\nSources : IFA 2000, RTE et GE Vernova · INELFE, REE et Siemens, T&D World 2015 · distances critiques, Alassi et al., 2019\n\n\nLe graphique donne l’allure, pas des coûts chiffrés. Ordres de grandeur des distances critiques : Alassi et al., HVDC transmission technology review, market trends and future outlook, Renewable and Sustainable Energy Reviews, 2019.\nIFA 2000 : https://www.rte-france.com/projets/nos-projets/ifa-1\nAvec des ponts à thyristors, le courant continu garde toujours le même sens : pour inverser la puissance, on inverse la tension."
+  },
+  {
+    "objectID": "presentation.html#onduleur-monophasé",
+    "href": "presentation.html#onduleur-monophasé",
+    "title": "Électronique de puissance",
+    "section": "Onduleur monophasé",
+    "text": "Onduleur monophasé"
+  },
+  {
+    "objectID": "presentation.html#onduleur-monophasé-en-pont-complet",
+    "href": "presentation.html#onduleur-monophasé-en-pont-complet",
+    "title": "Électronique de puissance",
+    "section": "Onduleur monophasé en pont complet",
+    "text": "Onduleur monophasé en pont complet\n\n\nRègles de conduction\n\nsource de tension \\(E\\) : ne pas la court-circuiter\ncharge, source de courant : ne pas l’ouvrir\n\n\nDans chaque bras, un interrupteur fermé et un seul : \\[K_1 = \\overline{K_4}, \\qquad K_2 = \\overline{K_3}\\]\n\n\n\n\n  \n    \n    \n  \n  \n  \n  E\n  \n  \n  AB\n  \n  charge\n  vs\n  i\n  \n  K1\n  K4\n  K3\n  K2\n  \n\n\n\n3 états possibles : \\(v_s\\in\\{+E,\\,-E,\\,0\\}\\)"
+  },
+  {
+    "objectID": "presentation.html#commande-pleine-onde",
+    "href": "presentation.html#commande-pleine-onde",
+    "title": "Électronique de puissance",
+    "section": "Commande pleine onde",
+    "text": "Commande pleine onde\n\n\n\nQuels interrupteurs choisir ?\n\nCas général : IGBT + diode antiparallèle (\\(i\\gtrless 0\\), \\(v&gt;0\\))\n\n\nQuelle commande choisir ?\n\n\\(\\beta = 0\\) ou \\(\\beta\\neq0\\) : les harmoniques ne sont pas les mêmes → calcul dans la suite pour \\(\\beta=0\\)\n\n\n\nOrigine des angles : passage par zéro du fondamental de \\(v_s\\). Commandes décalées de \\(\\pm\\beta/2\\). Le calcul des harmoniques pour \\(\\beta\\neq0\\) n’est volontairement pas détaillé. On peut aussi faire glisser le courant ou la ligne K2/K3 directement sur le chronogramme.\nQuestions à poser : pour quelles valeurs de \\(\\varphi\\) et de \\(\\beta\\) le courant d’un interrupteur change-t-il de signe pendant qu’il est fermé ? Avec \\(\\beta=0\\) et \\(\\varphi=0\\), il ne change pas de signe."
+  },
+  {
+    "objectID": "presentation.html#charge-r-l-réelle",
+    "href": "presentation.html#charge-r-l-réelle",
+    "title": "Électronique de puissance",
+    "section": "Charge R-L réelle",
+    "text": "Charge R-L réelle\n\n\n\nPhase de récupération (\\(D_1D_2\\) ou \\(D_3D_4\\)) : \\(v_s\\) change de signe, mais \\(L\\) impose la continuité de \\(i\\). Les transistors ne conduisent que dans un sens : le courant passe par les diodes et l’énergie stockée dans \\(L\\) retourne à la source\nSans diodes : \\(i\\) coupé brutalement → \\(L\\,\\dfrac{\\mathrm{d}i}{\\mathrm{d}t}\\) grand → surtension destructrice. Diodes antiparallèles indispensables\nAu zéro de \\(i\\), les transistors, déjà commandés, prennent le relais spontanément"
+  },
+  {
+    "objectID": "presentation.html#taux-de-distorsion-harmonique-thd",
+    "href": "presentation.html#taux-de-distorsion-harmonique-thd",
+    "title": "Électronique de puissance",
+    "section": "Taux de Distorsion Harmonique (THD)",
+    "text": "Taux de Distorsion Harmonique (THD)\n\nEn anglais : Total Harmonic Distortion\n\n\\[\\mathrm{THD}(s) = \\frac{\\sqrt{\\sum_{n\\geq2} S_n^2}}{S_1}\n\\qquad\\xrightarrow{\\text{Parseval}}\\qquad\nS_{\\mathrm{eff}}^2 = \\left(1 + \\mathrm{THD}^2\\right) S_1^2\\]\n\n\nPertes Joule : \\(P_J = R\\,I_{\\mathrm{eff}}^2 = R\\,(1+\\mathrm{THD}_i^2)\\,I_1^2\\)\nPuissance active sur une source sinusoïdale : \\(P = V I_1\\cos\\varphi_1\\) → seul le fondamental est utile\n\n\n\n\nOn veut un THD du courant le plus faible possible : filtrage, et surtout commande de l’onduleur."
+  },
+  {
+    "objectID": "presentation.html#valeur-efficace",
+    "href": "presentation.html#valeur-efficace",
+    "title": "Électronique de puissance",
+    "section": "Valeur efficace",
+    "text": "Valeur efficace\n\n\nDéfinition (signal \\(s\\) de période \\(T\\))\n\\[S_{\\mathrm{eff}} = \\sqrt{\\frac1T\\int_0^T s^2(t)\\,\\mathrm{d}t}\\]\n\nCréneau \\(\\pm E\\)\n\\[V_{\\mathrm{eff}}^2 = \\frac1T\\left[\\int_0^{T/2}\\! E^2\\,\\mathrm{d}t + \\int_{T/2}^{T}\\!(-E)^2\\,\\mathrm{d}t\\right]\\]\n\n\n\\[V_{\\mathrm{eff}}^2 = \\frac1T\\left[E^2\\,\\frac T2 + E^2\\,\\frac T2\\right] = E^2\n\\;\\Rightarrow\\; \\boxed{V_{\\mathrm{eff}} = E}\\]\n\n\n\n  \n  \n  +E−Evs\n  T/2Tt\n  \n    \n    E²vs²aire = E² × T\n  \n\n\n\nLien avec le THD (Parseval)\n\\[S_{\\mathrm{eff}}^2 = S_1^2 + \\sum_{n\\ge2} S_n^2\n\\quad\\Rightarrow\\quad\n\\mathrm{THD} = \\sqrt{\\frac{S_{\\mathrm{eff}}^2}{S_1^2}-1}\\]\nIl reste à calculer le fondamental \\(V_1\\)."
+  },
+  {
+    "objectID": "presentation.html#décomposition-en-série-de-fourier",
+    "href": "presentation.html#décomposition-en-série-de-fourier",
+    "title": "Électronique de puissance",
+    "section": "Décomposition en série de Fourier",
+    "text": "Décomposition en série de Fourier\n\n\nSignal de moyenne nulle\n\\[s(t) = \\sum_{n\\ge1}\\big(a_n\\cos n\\omega t + b_n\\sin n\\omega t\\big)\\]\n\\[a_n = \\frac2T\\int_0^T\\! s(t)\\cos(n\\omega t)\\,\\mathrm{d}t\\]\n\\[b_n = \\frac2T\\int_0^T\\! s(t)\\sin(n\\omega t)\\,\\mathrm{d}t\\]\nValeur efficace de l’harmonique \\(n\\)\n\\[S_n = \\sqrt{\\frac{a_n^2+b_n^2}{2}}\\]\n(\\(n=1\\) : fondamental)\n\nAstuces de calcul de DFT\nSuperposer :\nriensin ωtcos ωtsin 2ωtcos 2ωt\n\n\n\nSymétrie\n\n\nAllure\n\n\nCoefficients\n\n\n\n\nImpaire\\(s(-t)=-s(t)\\)\n\n\n−T/2T/2\n\n\n\\(a_n=0\\)\\(b_n=\\dfrac4T\\displaystyle\\int_0^{T/2}\\! s\\,\\sin(n\\omega t)\\,\\mathrm{d}t\\)\n\n\n\n\n\nPaire\\(s(-t)=s(t)\\)\n\n\n−T/2T/2\n\n\n\\(b_n=0\\)\\(a_n=\\dfrac4T\\displaystyle\\int_0^{T/2}\\! s\\,\\cos(n\\omega t)\\,\\mathrm{d}t\\)\n\n\n\n\n\nGlissement\\(s(t+\\frac T2)=-s(t)\\)\n\n\nT/2Ttt\n\n\n\\(a_n=b_n=0\\) pour \\(n\\) pair\n\n\n\n\n\nImpaire et symétrique / \\(\\frac T4\\)\n\n\nT/4T\n\n\n\\(a_n=0\\) ; \\(b_n=0\\) pour \\(n\\) pair\\(n\\) impair : \\(b_n=\\dfrac8T\\displaystyle\\int_0^{T/4}\\! s\\,\\sin(n\\omega t)\\,\\mathrm{d}t\\)\n\n\n\n\n\n\n\nZones colorées : intervalle sur lequel il suffit d’intégrer. Dernier cas : les \\(b_n\\) de rang pair sont nuls, car impaire et symétrique par rapport à \\(T/4\\) entraîne la symétrie de glissement."
+  },
+  {
+    "objectID": "presentation.html#série-de-fourier-du-créneau",
+    "href": "presentation.html#série-de-fourier-du-créneau",
+    "title": "Électronique de puissance",
+    "section": "Série de Fourier du créneau",
+    "text": "Série de Fourier du créneau\n\n\n\n  \n  \n  \n  \n  \n  +E−Evsfondamental\n  T/4T/2Tt\n\n\n\n\\(v_s\\) impaire → \\(a_n = 0\\)\n\n\n\n\nSymétrique par rapport à \\(T/4\\) → \\(b_n = 0\\) pour \\(n\\) pair, et il suffit d’intégrer sur \\([0, T/4]\\), où \\(v_s = E\\)\n\n\n\n\nFondamental\n\n\\[b_1 = \\;\\dots\\]\n\n\n\n\\[\\begin{aligned}\nb_1 &= \\frac8T\\int_0^{T/4}\\! E\\sin(\\omega t)\\,\\mathrm{d}t\n= \\frac{8E}{T}\\left[\\frac{-\\cos\\omega t}{\\omega}\\right]_0^{T/4}\\\\\n&= \\frac{8E}{2\\pi}\\Big(1-\\cos\\frac\\pi2\\Big) = \\frac{4E}{\\pi}\n\\end{aligned}\\]\n\n\nHarmoniques (\\(n\\) impair)\n\n\\[b_n = \\;\\dots\\]\n\n\n\n\\[b_n = \\frac{8E}{2\\pi n}\\Big(1-\\underbrace{\\cos\\frac{n\\pi}{2}}_{=\\,0}\\Big) = \\frac{4E}{n\\pi}\\]\n\n\nCalcul du THD\n\n\\(V_{\\mathrm{eff}} = E\\;\\) et \\(\\;V_1 = \\dfrac{b_1}{\\sqrt2} = \\dfrac{4E}{\\pi\\sqrt2}\\), donc\n\n\\[\\mathrm{THD} = \\;\\dots\\]\n\n\n\\[\\mathrm{THD} = \\sqrt{\\frac{E^2}{V_1^2}-1} = \\sqrt{\\frac{\\pi^2}{8}-1}\\approx 48\\,\\%\\]"
+  },
+  {
+    "objectID": "presentation.html#pleine-onde-récapitulatif",
+    "href": "presentation.html#pleine-onde-récapitulatif",
+    "title": "Électronique de puissance",
+    "section": "Pleine onde : récapitulatif",
+    "text": "Pleine onde : récapitulatif\n\n\n\nTension\n\\(V_{\\mathrm{eff}} = E\\), \\(\\;\\hat V_n = \\dfrac{4E}{n\\pi}\\) (\\(n\\) impair)\nDécroît en \\(1/n\\)\n\nCourant\n\\(\\hat I_n = \\dfrac{\\hat V_n}{\\sqrt{R^2+(nL\\omega)^2}}\\)\nLa charge R-L filtre : décroît asymptotiquement en \\(1/n^2\\)"
+  },
+  {
+    "objectID": "presentation.html#modulation-de-largeur-dimpulsion",
+    "href": "presentation.html#modulation-de-largeur-dimpulsion",
+    "title": "Électronique de puissance",
+    "section": "Modulation de largeur d’impulsion",
+    "text": "Modulation de largeur d’impulsion"
+  },
+  {
+    "objectID": "presentation.html#réduire-le-thd-du-courant-la-mli",
+    "href": "presentation.html#réduire-le-thd-du-courant-la-mli",
+    "title": "Électronique de puissance",
+    "section": "Réduire le THD du courant : la MLI",
+    "text": "Réduire le THD du courant : la MLI\n\n\n  \n  \n  \n\n\n\n\nEn pleine onde, les harmoniques 3, 5, 7 de \\(v_s\\) sont proches du fondamental : la charge R-L les filtre mal\nAugmenter \\(L\\) ? Plus lourd, plus cher, et le fondamental du courant diminue aussi\n\n\n\nModulation de Largeur d’Impulsion (MLI, Pulse Width Modulation) : commuter à \\(f_p \\gg f\\) → les harmoniques sont repoussés autour de \\(f_p\\) et de ses multiples, où la charge les filtre bien\nEn prime, l’amplitude du fondamental devient réglable. En contrepartie, plus de pertes par commutation"
+  },
+  {
+    "objectID": "presentation.html#mli-intersective",
+    "href": "presentation.html#mli-intersective",
+    "title": "Électronique de puissance",
+    "section": "MLI intersective",
+    "text": "MLI intersective\n\n\n\nModulante \\(m\\cos\\omega t\\), fréquence \\(f_m\\) : c’est l’image de la tension voulue\nPorteuse \\(p\\), fréquence \\(f_p \\gg f_m\\)\n\n\n\n  \n  modulante\n  porteuse\n  \n  +−&gt;\n  \n  non\n  K1, K2 (+E)K3, K4 (−E)\n\n\n\n\n\n\n\nTHD de la tension très mauvais… mais ce n’est pas grave : c’est celui du courant qui compte !\nPertes Joule : \\(P_J = R\\,I_{\\mathrm{eff}}^2 = R\\,(1+\\mathrm{THD}_i^2)\\,I_1^2\\), et \\(\\mathrm{THD}_i\\) diminue quand \\(f_p\\) augmente\n\n\n\nMLI bipolaire : les deux bras commutent ensemble, comme en pleine onde. En commandant les deux bras avec des modulantes opposées (MLI unipolaire), \\(v_s\\) prend aussi la valeur 0 et les harmoniques sont repoussés autour de \\(2f_p\\).\nLe bouton permet de comparer directement avec la pleine onde, pour la même charge. À faire remarquer : pour un rapport \\(f_p/f\\) faible, la MLI fait moins bien que la pleine onde."
+  },
+  {
+    "objectID": "presentation.html#modele-moyen",
+    "href": "presentation.html#modele-moyen",
+    "title": "Électronique de puissance",
+    "section": "Modèle moyen de l’onduleur MLI",
+    "text": "Modèle moyen de l’onduleur MLI\n\n\n\nModèle exact : on suit chaque commutation. Lourd à manipuler et long à simuler\nModèle moyen : on moyenne sur une période de porteuse. Suffisant pour le contrôle\n\n\n\nSur une période \\(T_p\\) : onduleur = hacheur (cf. cours précédent), \\(v_s=+E\\) pendant \\(\\alpha T_p\\), \\(-E\\) sinon\n\\[\\langle v_s\\rangle_{T_p} = \\alpha E - (1-\\alpha)E = (2\\alpha-1)E\\]\n\n\nModulante \\(m\\cos\\omega t\\), porteuse triangulaire d’amplitude 1 : \\(\\alpha = \\dfrac{1+m\\cos\\omega t}{2}\\), d’où\n\\[\\langle v_s\\rangle_{T_p} = mE\\cos\\omega t \\qquad (0\\le m\\le1)\\]\n\n\nÀ l’échelle de \\(T\\), l’onduleur MLI est une source de tension sinusoïdale réglable en amplitude, fréquence et phase. Harmoniques rejetés autour de \\(f_p\\) et de ses multiples.\n\n\nPour aller plus loin : si \\(m&gt;1\\) (surmodulation), des commutations disparaissent, le fondamental n’est plus proportionnel à \\(m\\) et des harmoniques de rang faible réapparaissent. En pratique, une bande morte sépare les commutations des deux interrupteurs d’un bras : voir l’annexe."
+  },
+  {
+    "objectID": "presentation.html#demi-pont-et-onduleur-triphasé",
+    "href": "presentation.html#demi-pont-et-onduleur-triphasé",
+    "title": "Électronique de puissance",
+    "section": "Demi-pont et onduleur triphasé",
+    "text": "Demi-pont et onduleur triphasé"
+  },
+  {
+    "objectID": "presentation.html#variante-le-demi-pont",
+    "href": "presentation.html#variante-le-demi-pont",
+    "title": "Électronique de puissance",
+    "section": "Variante : le demi-pont",
+    "text": "Variante : le demi-pont\n\n\n\nUn seul bras (\\(K_1 = \\overline{K_4}\\)) et deux sources \\(E/2\\) de point milieu M : deux fois moins d’interrupteurs, mais deux fois moins de tension (\\(\\hat V_1 = \\frac{2E}{\\pi}\\))\nM n’est pas forcément relié physiquement à la terre : c’est notre référence de potentiel pour les calculs\nIl ne reste que 2 états possibles : \\(v_s\\in\\{+E/2,\\,-E/2\\}\\). On ne peut plus obtenir \\(v_s=0\\) sans ouvrir la charge, souvent inductive (source de courant) : interdit\n\n\n\nEn pratique, le point milieu est souvent obtenu avec deux condensateurs en série sur le bus continu, qui jouent le rôle des deux sources \\(E/2\\)."
+  },
+  {
+    "objectID": "presentation.html#onduleur-triphasé-pleine-onde---tension-de-bras",
+    "href": "presentation.html#onduleur-triphasé-pleine-onde---tension-de-bras",
+    "title": "Électronique de puissance",
+    "section": "Onduleur triphasé pleine onde - tension de bras",
+    "text": "Onduleur triphasé pleine onde - tension de bras\n\n\nTrois demi-ponts sur la source à point milieu M : bras A (\\(K_1, K_4\\)), B (\\(K_2, K_5\\)), C (\\(K_3, K_6\\))\n\n\n\n\n\nCharge équilibrée en étoile, neutre N non relié à M : trois sources de courant sinusoïdales\n\n\n\nCalage : \\(K_1\\) fermé quand \\(i_A&gt;0\\), \\(K_4\\) quand \\(i_A&lt;0\\)\n\n\n\n\nD’où \\(v_{AM}=\\pm\\frac E2\\). \\(v_{BM}\\), \\(v_{CM}\\) : même créneau, décalé de \\(\\frac{2\\pi}3\\) et \\(\\frac{4\\pi}3\\)"
+  },
+  {
+    "objectID": "presentation.html#onduleur-triphasé-tensions-composées",
+    "href": "presentation.html#onduleur-triphasé-tensions-composées",
+    "title": "Électronique de puissance",
+    "section": "Onduleur triphasé : tensions composées",
+    "text": "Onduleur triphasé : tensions composées\n\n\n\n\\(u_{AB} = v_{AM}-v_{BM} \\in \\{-E,\\,0,\\,+E\\}\\) : la tension composée a trois niveaux, avec des paliers nuls de largeur \\(\\pi/3\\)\n\n\n\nDifférence avec le demi-pont monophasé, qui n’a que 2 états (\\(\\pm E/2\\)) : entre deux bras, on retrouve l’état \\(u_{AB}=0\\), comme avec le pont en H"
+  },
+  {
+    "objectID": "presentation.html#fondamental-u",
+    "href": "presentation.html#fondamental-u",
+    "title": "Électronique de puissance",
+    "section": "Fondamental de la tension composée",
+    "text": "Fondamental de la tension composée\n\n\n\n  \n  \n  \n  \n  \n  +E−EuABfondamental\n  T/6T/4T/2Tt\n\n\n\nChangement d’origine au centre du palier (simple décalage : mêmes amplitudes)\nAvec cette origine, \\(u_{AB}\\) est paire → \\(b_n = 0\\)\n\n\n\n\nGlissement de \\(T/2\\) : \\(u(t+\\frac T2) = -u(t)\\) → \\(a_n = 0\\) pour \\(n\\) pair, et il suffit d’intégrer sur \\([0, T/4]\\), où \\(u = E\\) jusqu’à \\(T/6\\), puis \\(0\\)\n\n\n\n\nFondamental\n\n\\[a_1 = \\;\\dots\\]\n\n\n\n\\[\\begin{aligned}\na_1 &= \\frac8T\\int_0^{T/6}\\! E\\cos(\\omega t)\\,\\mathrm{d}t\n= \\frac{8E}{T}\\left[\\frac{\\sin\\omega t}{\\omega}\\right]_0^{T/6}\\\\\n&= \\frac{8E}{2\\pi}\\,\\sin\\frac\\pi3 = \\frac{2\\sqrt3\\,E}{\\pi} \\approx 1{,}10\\,E\n\\end{aligned}\\]\n\n\nHarmoniques (\\(n\\) impair)\n\n\\[a_n = \\;\\dots\\]\n\n\n\n\\[a_n = \\frac{4E}{n\\pi}\\,\\sin\\frac{n\\pi}{3} \\quad\\text{: nuls pour } n \\text{ multiple de } 3\\]\n\n\nCalcul du THD\n\\(U_{\\mathrm{eff}} = E\\sqrt{2/3}\\) (\\(\\pm E\\) pendant \\(2T/3\\)), \\(\\;U_1 = a_1/\\sqrt2 = \\sqrt6\\,E/\\pi\\), donc\n\\[\\mathrm{THD} = \\sqrt{\\frac{U_{\\mathrm{eff}}^2}{U_1^2}-1} = \\sqrt{\\frac{\\pi^2}{9}-1}\\approx 31\\,\\%\\]\n\n\nCe qui compte : le THD de \\(v_{AN}\\), qui impose le courant de ligne"
+  },
+  {
+    "objectID": "presentation.html#onduleur-triphasé-tension-de-neutre",
+    "href": "presentation.html#onduleur-triphasé-tension-de-neutre",
+    "title": "Électronique de puissance",
+    "section": "Onduleur triphasé : tension de neutre",
+    "text": "Onduleur triphasé : tension de neutre\n\n\n\nRéférence de potentiel : M. Le neutre N n’est relié à rien : son potentiel flotte\nComment déterminer \\(v_{NM}\\) ?\n\n\n\n\n\n\n\nTrois lois des mailles : \\(v_{NM} = v_{NA}+v_{AM}\\), \\(\\;v_{NM} = v_{NB}+v_{BM}\\), \\(\\;v_{NM} = v_{NC}+v_{CM}\\)\n\n\n\n\nOn somme les trois équations : \\(3\\,v_{NM} = \\left(v_{NA}+v_{NB}+v_{NC}\\right) + \\left(v_{AM}+v_{BM}+v_{CM}\\right)\\)\n\n\n\n\nCharge équilibrée et tensions de bras équilibrées : \\(v_{NA}+v_{NB}+v_{NC} = 0\\)\n\n\n\n\\[v_{NM} = \\frac{v_{AM}+v_{BM}+v_{CM}}{3}\\]"
+  },
+  {
+    "objectID": "presentation.html#onduleur-triphasé-forme-de-la-tension-de-neutre",
+    "href": "presentation.html#onduleur-triphasé-forme-de-la-tension-de-neutre",
+    "title": "Électronique de puissance",
+    "section": "Onduleur triphasé : forme de la tension de neutre",
+    "text": "Onduleur triphasé : forme de la tension de neutre\n\n\n\\(v_{NM} = \\dfrac{v_{AM}+v_{BM}+v_{CM}}{3}\\), avec M comme référence de potentiel\n\n\n\n\n\nIl y a toujours deux bras d’un côté et un de l’autre : \\(v_{NM} = \\pm\\dfrac E6\\). Elle n’est pas constante : c’est un créneau de fréquence \\(3f\\)\nElle ne contient que des harmoniques de rang multiple de 3, communs aux trois bras"
+  },
+  {
+    "objectID": "presentation.html#onduleur-triphasé-tension-simple",
+    "href": "presentation.html#onduleur-triphasé-tension-simple",
+    "title": "Électronique de puissance",
+    "section": "Onduleur triphasé : tension simple",
+    "text": "Onduleur triphasé : tension simple\n\n\n\n\\(v_{AN} = v_{AM}-v_{NM}\\) : 4 niveaux (\\(\\pm\\dfrac E3\\), \\(\\pm\\dfrac{2E}3\\), six paliers par période), contre 3 pour la tension composée\nLes harmoniques de rang multiple de 3 ont disparu : elles ont été absorbées par le neutre (\\(v_{NM}\\))\nFondamental \\(\\hat V_1 = \\dfrac{2E}{\\pi}\\) (comme \\(v_{AM}\\)), THD \\(\\approx 31\\,\\%\\) (contre 48 % pour le créneau) : calcul"
+  },
+  {
+    "objectID": "presentation.html#fondamental-v",
+    "href": "presentation.html#fondamental-v",
+    "title": "Électronique de puissance",
+    "section": "Fondamental et THD de la tension simple",
+    "text": "Fondamental et THD de la tension simple\n\n\n\n  \n  \n  \n  \n  \n  2E/3E/3vANfondamental\n  T/12T/4T/2Tt\n\n\n\nChangement d’origine au centre du palier \\(\\frac{2E}3\\), puis \\(v_{AN}\\) paire → \\(b_n = 0\\)\n\n\n\n\nGlissement de \\(T/2\\) → \\(a_n = 0\\) pour \\(n\\) pair ; on intègre sur \\([0, T/4]\\) : \\(\\frac{2E}3\\) jusqu’à \\(T/12\\), puis \\(\\frac E3\\)\n\n\n\n\nMême THD que \\(u_{AB}\\) : \\(v_{AN} = \\frac{u_{AB}-u_{CA}}3\\) a les mêmes harmoniques relatifs (\\(6k\\pm1\\))\n\n\n\n\nFondamental\n\n\\[a_1 = \\;\\dots\\]\n\n\n\n\\[\\begin{aligned}\na_1 &= \\frac8T\\left[\\int_0^{T/12}\\!\\frac{2E}3\\cos\\omega t\\,\\mathrm{d}t + \\int_{T/12}^{T/4}\\!\\frac E3\\cos\\omega t\\,\\mathrm{d}t\\right]\\\\\n&= \\frac4\\pi\\left[\\frac{2E}3\\sin\\frac\\pi6 + \\frac E3\\left(1-\\sin\\frac\\pi6\\right)\\right] = \\frac{2E}{\\pi} \\approx 0{,}64\\,E\n\\end{aligned}\\]\n\n\nHarmoniques (\\(n\\) impair)\n\n\\[a_n = \\;\\dots\\]\n\n\n\n\\[a_n = \\frac{4E}{3n\\pi}\\left(\\sin\\frac{n\\pi}6+\\sin\\frac{n\\pi}2\\right)\\]\nNuls pour \\(n\\) multiple de 3, \\(|a_n| = a_1/n\\) sinon\n\n\nCalcul du THD\n\\(V_{\\mathrm{eff}}^2 = \\frac13\\left(\\frac{2E}3\\right)^2+\\frac23\\left(\\frac E3\\right)^2 = \\frac{2E^2}9\\), \\(\\;V_1 = \\frac{a_1}{\\sqrt2} = \\frac{\\sqrt2\\,E}\\pi\\), donc\n\\[\\mathrm{THD} = \\sqrt{\\frac{V_{\\mathrm{eff}}^2}{V_1^2}-1} = \\sqrt{\\frac{\\pi^2}{9}-1}\\approx 31\\,\\%\\]"
+  },
+  {
+    "objectID": "presentation.html#pour-aller-plus-loin-mli-triphasée",
+    "href": "presentation.html#pour-aller-plus-loin-mli-triphasée",
+    "title": "Électronique de puissance",
+    "section": "Pour aller plus loin : MLI triphasée",
+    "text": "Pour aller plus loin : MLI triphasée\n\n\n\nUne modulante par bras (décalées de \\(2\\pi/3\\)), une porteuse commune : \\(v_{AN}\\) a 5 niveaux (\\(0\\), \\(\\pm\\frac E3\\), \\(\\pm\\frac{2E}3\\)), contre 2 pour la MLI monophasée bipolaire\nZone linéaire (\\(m\\le1\\)) : \\(\\hat V_1 = m\\frac E2\\), au mieux 79 % de la pleine onde\n\n\n\nInjection d’harmonique 3, \\(m\\left(\\cos\\omega t-k\\cos3\\omega t\\right)\\) : modulantes aplaties. Avec \\(k=\\frac16\\), \\(m\\) monte à \\(\\frac2{\\sqrt3}\\approx1{,}15\\) sans surmodulation, et l’harmonique 3 part dans \\(v_{NM}\\) : +15 % de fondamental (\\(k=\\frac14\\) : THD minimal)"
+  },
+  {
+    "objectID": "presentation.html#recap-onduleurs",
+    "href": "presentation.html#recap-onduleurs",
+    "title": "Électronique de puissance",
+    "section": "Onduleurs : récapitulatif",
+    "text": "Onduleurs : récapitulatif\n\n\n\n\n\n\n\n\n\nMonophasé (pont complet)\nTriphasé (3 demi-ponts)\n\n\n\n\nInterrupteurs\n4\n6\n\n\nTension de sortie\ncréneau \\(\\pm E\\) : 2 niveaux\n\\(u_{AB}\\) : 3 niveaux, \\(v_{AN}\\) : 4 niveaux\n\n\nFondamental (pleine onde)\n\\(\\hat V_1 = \\frac{4E}{\\pi}\\)\n\\(\\hat V_1 = \\frac{2E}{\\pi}\\), \\(\\hat U_1 = \\frac{2\\sqrt3\\,E}{\\pi}\\)\n\n\nHarmoniques\ntous les rangs impairs\nrangs \\(6k\\pm1\\) : les multiples de 3 passent dans \\(v_{NM}\\)\n\n\nTHD (pleine onde)\n48 %\n31 %\n\n\nMLI\nharmoniques repoussés autour de \\(f_p\\)\n\\(\\hat V_1 = mE\\), \\(m \\le 1\\)\nidem, \\(\\hat V_1 = m\\frac{E}{2}\\)\n\\(m \\le \\frac{2}{\\sqrt3}\\) avec injection d'harmonique 3\n\n\nPuissance\npulsante à \\(2f\\)\nconstante (charge équilibrée)\n\n\n\n\nPour aller plus loin : les onduleurs multiniveaux (MMC). Chaque bras empile \\(N\\) sous-modules (un demi-pont et son condensateur) : la tension de bras prend \\(N+1\\) niveaux et approche la sinusoïde en escalier. Le THD tombe à quelques %, le filtrage devient presque inutile et chaque interrupteur commute peu. C’est la structure des liaisons HVDC récentes (centaines de sous-modules par bras).\n\nConnexion au réseau : échange de puissances P et Q (annexe)"
+  },
+  {
+    "objectID": "presentation.html#applications-1",
+    "href": "presentation.html#applications-1",
+    "title": "Électronique de puissance",
+    "section": "Applications",
+    "text": "Applications"
+  },
+  {
+    "objectID": "presentation.html#à-lorigine-la-machine-à-courant-continu",
+    "href": "presentation.html#à-lorigine-la-machine-à-courant-continu",
+    "title": "Électronique de puissance",
+    "section": "À l’origine : la machine à courant continu",
+    "text": "À l’origine : la machine à courant continu\n\n\n\n\nChanger une tension DC (aujourd’hui : le hacheur)\n\n\n  \n  Ω\n  DCU1réseau 1MCCmoteurMCCgénératriceDCU2réseau 2\n  électriqueliaison mécaniqueélectrique\n\n\nLongtemps le moteur à vitesse variable, car simple à commander :\n\ncouple \\(C = k\\Phi\\, i\\), réglé par le courant\nvitesse \\(\\Omega \\approx \\dfrac{u}{k\\Phi}\\), réglée par la tension\n\n→ il faut une tension continue réglable\n\nObtenue à partir du réseau alternatif :\n\nd’abord par un groupe tournant : moteur AC + génératrice DC\npuis par des redresseurs : diodes, thyristors\n\n\n\nCollecteur et balais s’usent → aujourd’hui, machine AC + onduleur. Il reste des réseaux continus : 1500 V ferroviaire\n\n\n\nCollecteur et balais : le courant s’inverse dans un conducteur quand il passe la ligne neutre (verticale). La répartition des courants reste donc fixe dans l’espace, et le couple garde toujours le même sens. C’est un onduleur mécanique.\nLe groupe tournant (moteur AC + génératrice DC à excitation réglable) est connu sous le nom de groupe Ward Leonard."
+  },
+  {
+    "objectID": "presentation.html#aujourdhui-le-continu-est-partout",
+    "href": "presentation.html#aujourdhui-le-continu-est-partout",
+    "title": "Électronique de puissance",
+    "section": "Aujourd’hui : le continu est partout",
+    "text": "Aujourd’hui : le continu est partout\n\n  Téléphone5 à 20 V10 à 100 W\n  Ordinateur≈ 20 V50 à 200 W&lt;/&gt;\n  Électrolyseur (hydrogène)jusqu’à ≈ 1 kV, plusieurs kAdu kW à des dizaines de MWH₂ (−)O₂ (+)\n\n\n\nÉlectronique : presque tous les appareils fonctionnent en continu. Redresseur à diodes, puis hacheur pour abaisser et régler la tension\n\n\n\nIndustrie : électrolyse (hydrogène, aluminium), avec des courants très élevés → redresseurs à thyristors\n\n\n\n\nAussi : recharge des véhicules électriques, stations HVDC, traction ferroviaire"
+  },
+  {
+    "objectID": "presentation.html#éolienne-ac-dc-ac",
+    "href": "presentation.html#éolienne-ac-dc-ac",
+    "title": "Électronique de puissance",
+    "section": "Éolienne : AC → DC → AC",
+    "text": "Éolienne : AC → DC → AC\n\n  \n  \n  G~f variableRedresseurAC → DCbus DCOnduleurDC → AC\n  50 Hz, fixe\n  MPPT : règle la vitesse → maximise P\n  contrôle Q et la tension du bus DC\n\n\n\nPresque comme le photovoltaïque, mais la source est alternative → redresseur au lieu du hacheur\nLe bus DC découple deux réseaux de fréquences différentes : la machine tourne à vitesse variable\nMême structure, dans l’autre sens, pour un moteur à vitesse variable : réseau → redresseur → onduleur → moteur"
+  },
+  {
+    "objectID": "presentation.html#éoliennes-électronique-au-rotor-ou-au-stator",
+    "href": "presentation.html#éoliennes-électronique-au-rotor-ou-au-stator",
+    "title": "Électronique de puissance",
+    "section": "Éoliennes : électronique au rotor ou au stator ?",
+    "text": "Éoliennes : électronique au rotor ou au stator ?\n\n\nAsynchrone à double alimentation (MADA)\n\n  ×multiplicateur\n  rotor\n  stator : l’essentiel de P\n  AC/DCDC/ACDC\n  \n  rotor : au plus ≈ 30 % de P\n\n\nConvertisseurs dimensionnés pour ≈ 30 % de la puissance : moins chers\nVitesse variable limitée à ≈ ±30 %\nMultiplicateur, bagues et balais : entretien\n\n\nSynchrone, tout passe par le stator\n\n  \n  N | S\n  AC/DCDC/ACDC\n  aimants ou bobinage\n  stator : 100 % de P\n\n\nConvertisseurs dimensionnés pour 100 % de la puissance\nMachine découplée du réseau : toute la plage de vitesse\nMultiplicateur parfois supprimé (attaque directe), pas de balais avec des aimants\n\n\n\nF. Blaabjerg, F. Iov, Z. Chen, K. Ma, « Power Electronics and Controls for Wind Turbine Systems », IEEE ENERGYCON, 2010, p. 333-344. doi:10.1109/ENERGYCON.2010.5771701\n\n\nMADA : en anglais DFIG (Doubly Fed Induction Generator). Le stator est relié directement au réseau, le rotor est alimenté à la fréquence de glissement. La puissance du rotor vaut environ g fois celle du stator : elle va vers le réseau en hypersynchrone (cas dessiné, à vitesse élevée) et vers le rotor en hyposynchrone. Le convertisseur côté machine doit donc être réversible.\nMachine synchrone : toute la puissance traverse les deux convertisseurs. Cette structure se généralise, en particulier en mer."
+  },
+  {
+    "objectID": "presentation.html#redressement-non-commandé",
+    "href": "presentation.html#redressement-non-commandé",
+    "title": "Électronique de puissance",
+    "section": "Redressement non commandé",
+    "text": "Redressement non commandé"
+  },
+  {
+    "objectID": "presentation.html#redressement-simple-alternance",
+    "href": "presentation.html#redressement-simple-alternance",
+    "title": "Électronique de puissance",
+    "section": "Redressement simple alternance",
+    "text": "Redressement simple alternance\n\nLa diode est le composant de base des redresseurs non commandés. Une seule diode : c’est le redresseur le plus simple qu’on puisse imaginer\n\n\n\nBoutons : charge R, R-L (série) ou R-C (parallèle). La pulsation est normalisée par R/L ou 1/(RC). Toucher le chronogramme place le curseur de temps.\nR-L : à t = π, la tension de la source devient négative, mais l’inductance maintient le courant : la diode conduit encore et u est négative. La tension moyenne diminue donc quand la pulsation augmente. Le courant s’annule toujours avant la fin de la période.\nR-C : le condensateur lisse la tension, mais il se recharge en un temps de plus en plus court, d’où des pics de courant dans la diode. Régime permanent, source et diode idéales."
+  },
+  {
+    "objectID": "presentation.html#pont-de-graetz-monophasé-pd2",
+    "href": "presentation.html#pont-de-graetz-monophasé-pd2",
+    "title": "Électronique de puissance",
+    "section": "Pont de Graetz monophasé (PD2)",
+    "text": "Pont de Graetz monophasé (PD2)\n\n\nComment connaître les diodes qui conduisent ?\n\n\nCathode commune (D1, D3) : la diode qui conduit est celle qui a le potentiel d’anode le plus haut\nAnode commune (D4, D2) : la diode qui conduit est celle qui a le potentiel de cathode le plus bas\n\n\n\n\nLaisser chercher avec l’animation avant d’afficher l’encadré. Les signes + et − indiquent la borne de la source au potentiel le plus haut et le plus bas.\nLa charge est supposée assez inductive pour que son courant soit constant."
+  },
+  {
+    "objectID": "presentation.html#valeur-moyenne",
+    "href": "presentation.html#valeur-moyenne",
+    "title": "Électronique de puissance",
+    "section": "Valeur moyenne",
+    "text": "Valeur moyenne\n\n\nDéfinition, pour un signal de période \\(T\\) :\n\\[\\langle x\\rangle = \\frac{1}{T}\\int_0^T x(t)\\,\\mathrm{d}t\\]\n\n  \n  \n  x(t)⟨x⟩T0t\n\nLes aires au-dessus et au-dessous de la moyenne sont égales.\n\nPont de Graetz monophasé (double alternance)\n\n  \n  \n  V̂u⟨u⟩\n  période : ππ2πθ\n\nPériode \\(\\pi\\), et \\(u = \\hat V\\sin\\theta\\) sur \\([0,\\pi]\\) :\n\n\\[\\langle u\\rangle = \\frac{1}{\\pi}\\int_0^{\\pi}\\hat V\\sin\\theta\\,\\mathrm{d}\\theta = \\frac{\\hat V}{\\pi}\\Big[-\\cos\\theta\\Big]_0^{\\pi}\\]\n\n\n\\(\\langle u\\rangle = \\dfrac{2\\hat V}{\\pi} \\approx 0{,}64\\,\\hat V\\), le double du simple alternance sur charge R"
+  },
+  {
+    "objectID": "presentation.html#courant-dentrée",
+    "href": "presentation.html#courant-dentrée",
+    "title": "Électronique de puissance",
+    "section": "Courant d’entrée",
+    "text": "Courant d’entrée\n\n\n\nCharge assez inductive : le courant de sortie est constant, égal à \\(I_{dc}\\)\nLe courant d’entrée \\(i\\) est un créneau \\(\\pm I_{dc}\\), en phase avec \\(v\\) : il n’est pas sinusoïdal"
+  },
+  {
+    "objectID": "presentation.html#facteur-de-puissance",
+    "href": "presentation.html#facteur-de-puissance",
+    "title": "Électronique de puissance",
+    "section": "Facteur de puissance",
+    "text": "Facteur de puissance\n\n\n1. Fondamental du courant\nCréneau d’amplitude \\(I_{dc}\\) (cf. onduleur) :\n\\[\\hat I_1 = \\frac{4}{\\pi}I_{dc} \\quad\\Rightarrow\\quad I_1 = \\frac{\\hat I_1}{\\sqrt2} = \\frac{2\\sqrt2}{\\pi}I_{dc}\\]\nEn phase avec \\(v\\) : \\(\\varphi_1 = 0\\)\n\n2. Puissance active\n\\(v\\) est sinusoïdale : seul le fondamental de \\(i\\) transporte de la puissance active\n\\[P = V I_1\\cos\\varphi_1 = \\frac{2\\sqrt2}{\\pi}\\,V I_{dc}\\]\nVérification côté continu : \\(\\langle u\\rangle I_{dc} = \\dfrac{2\\hat V}{\\pi}I_{dc}\\), avec \\(\\hat V = \\sqrt2\\,V\\)\n\n\n\n3. Puissance apparente\nValeur efficace du créneau : \\(I = I_{dc}\\)\n\\[S = V I = V I_{dc}\\]\n\n\n4. Facteur de puissance\n\n\\[f_p = \\frac{P}{S} = \\frac{I_1}{I} = \\frac{2\\sqrt2}{\\pi} \\approx 0{,}90\\]\n\nAttention : \\(f_p = \\cos\\varphi\\) seulement si \\(v\\) et \\(i\\) sont sinusoïdaux. Ici \\(\\cos\\varphi_1 = 1\\), et pourtant \\(f_p &lt; 1\\)\n\n\n5. Puissance déformante \\(D\\)\n\\[S^2 = P^2 + Q^2 + D^2\\]\nSi \\(v\\) est sinusoïdale : \\(D = V\\sqrt{I^2 - I_1^2}\\), due aux harmoniques du courant. Ici \\(Q = 0\\) et \\(D \\approx 0{,}44\\,S\\)"
+  },
+  {
+    "objectID": "presentation.html#pont-triphasé-pd3",
+    "href": "presentation.html#pont-triphasé-pd3",
+    "title": "Électronique de puissance",
+    "section": "Pont triphasé (PD3)",
+    "text": "Pont triphasé (PD3)\n\n\n\nMêmes règles que le pont monophasé : potentiel le plus haut en haut, le plus bas en bas\nEntre tensions simples (\\(V\\)) et composées (\\(U\\)) : \\(\\boldsymbol{U = \\sqrt3\\,V}\\)\n\n\n\nPour tracer au tableau : mettre en pause, masquer la sortie u, puis la faire réapparaître. Faire glisser le curseur sur le chronogramme pour passer d’un intervalle à l’autre.\nCouleurs : une couleur par phase. Les tensions composées prennent la couleur de leur première lettre, donc celle de la phase dont la diode du haut conduit. Les points sur le curseur marquent la phase la plus haute, la plus basse, et la tension de sortie, qui est leur écart.\nLa charge est supposée assez inductive pour que son courant soit constant."
+  },
+  {
+    "objectID": "presentation.html#pont-triphasé-tension-moyenne",
+    "href": "presentation.html#pont-triphasé-tension-moyenne",
+    "title": "Électronique de puissance",
+    "section": "Pont triphasé : tension moyenne",
+    "text": "Pont triphasé : tension moyenne\n\n\n\n  \n  0π/32π/3π4π/35π/32π\n  θ0V̂−V̂Û−Û\n  uABuACuBAuBCuCAuCB\n  période π/3\n  −π/60π/6α\n  ⟨u⟩\n\n\n\n1. Périodicité : six arcs identiques, donc une période de \\(\\pi/3\\) suffit\n\n\n2. Origine sur une crête : \\(\\alpha = \\theta - \\frac{\\pi}{3}\\)\n\\[u = u_{AB} = \\hat U\\cos\\alpha, \\quad \\alpha\\in\\left[-\\tfrac{\\pi}{6},\\tfrac{\\pi}{6}\\right]\\]\n\n\n3. Parité : les deux moitiés sont égales\n\\[\\langle u\\rangle = \\frac{1}{\\pi/3}\\times 2\\int_0^{\\pi/6}\\hat U\\cos\\alpha\\,\\mathrm{d}\\alpha\\]\n\\[\\langle u\\rangle = \\frac{6\\hat U}{\\pi}\\sin\\frac{\\pi}{6}, \\quad \\sin\\frac{\\pi}{6} = \\frac12\\]\n\n\n\\[\\langle u\\rangle = \\frac{3\\hat U}{\\pi} = \\frac{3\\sqrt2}{\\pi}\\,U \\approx 1{,}35\\,U\\]\n\n\n\nLe calcul sera refait en TD. Ondulation : u varie entre 0,87 Û (= Û cos π/6) et Û, contre 0 à V̂ en monophasé.\nDiodes : tension inverse maximale U√2, conduction pendant 1/3 du temps."
+  },
+  {
+    "objectID": "presentation.html#pd3-courant",
+    "href": "presentation.html#pd3-courant",
+    "title": "Électronique de puissance",
+    "section": "Pont triphasé : courant d’entrée",
+    "text": "Pont triphasé : courant d’entrée\n\n\nMême forme que les tensions composées de l’onduleur triphasé, donc même calcul (voir le calcul) : \\(\\hat I_1 = \\frac{2\\sqrt3}{\\pi}\\,I_{dc}\\)\n\n\n\nCourant efficace\n\\(\\pm I_{dc}\\) pendant \\(2/3\\) du temps :\n\\[I = \\sqrt{\\tfrac{2}{3}}\\,I_{dc}\\]\n\nPuissances\n\\[P = \\langle u\\rangle I_{dc} = \\tfrac{3\\sqrt2}{\\pi}\\,U I_{dc}\\]\n\\[S = \\sqrt3\\,U I = \\sqrt2\\,U I_{dc}\\]\n\nFacteur de puissance\n\n\\[f_p = \\frac{P}{S} = \\frac{3}{\\pi} \\approx 0{,}955\\]\n\nPD2 : 0,90 · dodécaphasé : 0,99\n\n\nLe courant d’une ligne vaut + I_dc quand sa diode du haut conduit, − I_dc quand celle du bas conduit, et 0 le reste du temps. Les boutons A, B, C montrent que les trois courants sont identiques, décalés de 2π/3.\nAnalogie avec l’onduleur triphasé en pleine onde : la tension composée vaut aussi + E, 0 ou − E, avec des paliers de 2π/3, et son fondamental est 2√3/π E. Il suffit de remplacer E par I_dc. (Les tensions simples, elles, ont quatre niveaux : ± E/3 et ± 2E/3.)\nLe fondamental est en phase avec la tension simple : cos φ₁ = 1. Amplitude 2√3/π I_dc, soit I₁ = √6/π I_dc. On retrouve f_p = I₁/I = 3/π. Les harmoniques 3 et multiples de 3 sont nuls.\nSource et diodes idéales, courant de charge constant."
+  },
+  {
+    "objectID": "presentation.html#redressement-commandé",
+    "href": "presentation.html#redressement-commandé",
+    "title": "Électronique de puissance",
+    "section": "Redressement commandé",
+    "text": "Redressement commandé"
+  },
+  {
+    "objectID": "presentation.html#rappel-le-thyristor",
+    "href": "presentation.html#rappel-le-thyristor",
+    "title": "Électronique de puissance",
+    "section": "Rappel : le thyristor",
+    "text": "Rappel : le thyristor\n\n\n\n\n\n  \n    \n    \n  \n  \n  \n    \n    \n  \n  AK\n  i\n  v\n  \n  \n  G\n  A : anode · K : cathode · G : gâchette\n  \n  v\n  i\n  \n  ouvert\n  fermé\n  \n  \n    \n    impulsion iG\n  \n  −VRRM\n  VDRM\n\n\n\n\nCommande : à l’amorçage seulement\n\namorçage : \\(v&gt;0\\) et impulsion de courant \\(i_G\\) sur la gâchette\nblocage : spontané, quand \\(i\\) s’annule\n\n\n\nValeurs maximales à respecter\n\n\n\nGrandeur\nSymbole\nDéfinition\nExemple\n\n\n\n\nTension\nVRRM\ninverse répétitive\n—\n\n\nVDRM\ndirecte répétitive (bloqué)\n—\n\n\nCourant direct\nIT(AV)\nmoyen (demi-onde, charge R)\n1045 A\n\n\nIT(RMS)\nefficace\n1641 A\n\n\nIT\ncontinu permanent\n1450 A\n\n\nTempérature\nTj\nde jonction, en fonctionnement\n—\n\n\n\n\nExemple : thyristor de puissance, Tcase = 60 °C, refroidi sur les deux faces. Sur une seule face : 675 A, 1060 A et 862 A. Le refroidissement fixe le courant admissible."
+  },
+  {
+    "objectID": "presentation.html#pont-triphasé-à-thyristors-pd3",
+    "href": "presentation.html#pont-triphasé-à-thyristors-pd3",
+    "title": "Électronique de puissance",
+    "section": "Pont triphasé à thyristors (PD3)",
+    "text": "Pont triphasé à thyristors (PD3)\n\n\nAngle de retard à l’amorçage \\(\\psi\\) : compté depuis la commutation naturelle, celle des diodes\n\n\nPour faire définir ψ : mettre en pause, afficher « Pont à diodes et ψ », puis déplacer le curseur du retard. Avec ψ = 0, on retrouve exactement le pont à diodes.\nLe thyristor qu’on amorce prend le courant, et celui qui conduisait dans le même groupe se bloque.\nLa gâchette Gₙ commande le thyristor Tₙ, une impulsion tous les π/3, dans l’ordre T₁, T₂, …, T₆. En pratique, on envoie aussi une impulsion de confirmation sur le thyristor précédent, pour que deux thyristors soient amorcés au démarrage.\nRéseau et thyristors idéaux, courant de charge constant. Dans la réalité, ψ reste inférieur à 180° pour laisser au thyristor le temps de se bloquer."
+  },
+  {
+    "objectID": "presentation.html#pont-à-thyristors-tension-moyenne",
+    "href": "presentation.html#pont-à-thyristors-tension-moyenne",
+    "title": "Électronique de puissance",
+    "section": "Pont à thyristors : tension moyenne",
+    "text": "Pont à thyristors : tension moyenne\n\n\n\n  \n\n\n\n1. Périodicité : un arc de \\(u_{AB}\\) suffit, celui où \\(T_1\\) et \\(T_6\\) conduisent\n\n\n2. Origine sur la crête de \\(u_{AB}\\)\n\\[u = \\hat U\\cos\\alpha, \\quad \\alpha\\in\\left[\\psi-\\tfrac{\\pi}{6},\\ \\psi+\\tfrac{\\pi}{6}\\right]\\]\n\n\n3. Intégration : plus de parité ici\n\\[\\langle u\\rangle = \\frac{1}{\\pi/3}\\int_{\\psi-\\pi/6}^{\\psi+\\pi/6}\\hat U\\cos\\alpha\\,\\mathrm{d}\\alpha\\]\n\\[= \\tfrac{3\\hat U}{\\pi}\\left[\\sin\\!\\left(\\psi+\\tfrac{\\pi}{6}\\right)-\\sin\\!\\left(\\psi-\\tfrac{\\pi}{6}\\right)\\right]\\]\n\\[= \\tfrac{3\\hat U}{\\pi}\\times 2\\sin\\tfrac{\\pi}{6}\\,\\cos\\psi\\]\n\n\n\\[\\langle u\\rangle = \\frac{3\\hat U}{\\pi}\\cos\\psi \\approx 1{,}35\\,U\\cos\\psi\\]\n\n\n\nFormule utilisée : sin(a+b) − sin(a−b) = 2 sin b cos a, avec a = ψ et b = π/6.\nLe bouton « Pont à diodes et ψ » superpose la tension du pont à diodes et montre ψ, compté depuis la commutation naturelle (θ = π/6), comme sur la diapo de l’animation.\nAvec ψ = 0, on retrouve le pont à diodes. Déplacer le curseur : à 60°, u touche zéro ; à 90°, les deux aires se compensent et la moyenne est nulle ; au-delà, elle est négative.\nOn suppose la conduction continue (courant de charge constant)."
+  },
+  {
+    "objectID": "presentation.html#pont-à-thyristors-courant-dentrée",
+    "href": "presentation.html#pont-à-thyristors-courant-dentrée",
+    "title": "Électronique de puissance",
+    "section": "Pont à thyristors : courant d’entrée",
+    "text": "Pont à thyristors : courant d’entrée\n\n\nMême courant qu’avec les diodes, retardé de \\(\\psi\\) : déphasage du fondamental \\(\\varphi_1 = \\psi\\)\n\n\nAfficher « Fondamental » : les repères orange montrent le déphasage entre la crête de v et celle du fondamental de i. Les boutons A, B, C montrent les trois phases."
+  },
+  {
+    "objectID": "presentation.html#pont-à-thyristors-facteur-de-puissance",
+    "href": "presentation.html#pont-à-thyristors-facteur-de-puissance",
+    "title": "Électronique de puissance",
+    "section": "Pont à thyristors : facteur de puissance",
+    "text": "Pont à thyristors : facteur de puissance\n\n\n\n1. Fondamental du courant\nOrigine au milieu du palier \\(+I_{dc}\\) :\n\\[\\hat I_1 = \\frac{2}{\\pi}\\int_{-\\pi/3}^{\\pi/3} I_{dc}\\cos\\alpha\\,\\mathrm{d}\\alpha = \\frac{2\\sqrt3}{\\pi}\\,I_{dc}\\]\n\\[I_1 = \\frac{\\hat I_1}{\\sqrt2} = \\frac{\\sqrt6}{\\pi}\\,I_{dc}, \\qquad \\varphi_1 = \\psi\\]\n\n\n2. Puissance active : seul \\(i_1\\) y contribue\n\\[P = \\sqrt3\\,U I_1\\cos\\varphi_1 = \\frac{3\\sqrt2}{\\pi}\\,U I_{dc}\\cos\\psi\\]\nVérification côté continu : \\(P = \\langle u\\rangle I_{dc}\\)\n\n\n3. Puissance apparente\n\\[I = \\sqrt{\\tfrac{2}{3}}\\,I_{dc} \\quad\\Rightarrow\\quad S = \\sqrt3\\,U I = \\sqrt2\\,U I_{dc}\\]\n\n\n\n4. Facteur de puissance\n\n\\[f_p = \\frac{P}{S} = \\underbrace{\\frac{3}{\\pi}}_{\\text{harmoniques}}\\ \\underbrace{\\cos\\psi}_{\\text{déphasage}} \\approx 0{,}955\\cos\\psi\\]\n\n\n\n5. Puissance réactive : maximale à \\(\\psi = \\pi/2\\)\n\\[Q = \\sqrt3\\,U I_1\\sin\\psi = P\\tan\\psi\\]\n\n\n6. Puissance déformante : \\(S^2 = P^2 + Q^2 + D^2\\)\n\\[D = \\sqrt3\\,U\\sqrt{I^2 - I_1^2} \\approx 0{,}30\\,S\\]\nDue aux harmoniques du courant : elle ne dépend pas de \\(\\psi\\)\n\n\n\nIntégrale : deux alternances identiques, d’où le facteur 2/π ; ∫cos α entre −π/3 et π/3 vaut 2 sin(π/3) = √3.\nI₁/I = 3/π ne dépend pas de ψ : la forme du courant ne change pas, seul le déphasage change.\nQ est maximale à ψ = π/2 pour un courant I_dc donné. Au-delà, P devient négative : f_p &lt; 0 traduit le renvoi de puissance vers le réseau.\nPuissance déformante : D = S √(1 − 9/π²) ≈ 0,30 S. Le retard ψ ne fait que répartir le reste entre P et Q : P² + Q² = (3/π)² S² est constant à I_dc donné. À ψ = π/2, P = 0 : il ne reste que Q et D. Même valeur de D qu’avec les diodes (ψ = 0)."
+  },
+  {
+    "objectID": "presentation.html#onduleur-assiste",
+    "href": "presentation.html#onduleur-assiste",
+    "title": "Électronique de puissance",
+    "section": "Redresseur ou onduleur assisté",
+    "text": "Redresseur ou onduleur assisté\n\n\n\n  \n  redresseurde tensiononduleurde courant\n  \n  01,35 U−1,35 U\n  0π/2πψ⟨u⟩\n\n\n\\[\\langle u\\rangle \\approx 1{,}35\\,U\\cos\\psi, \\qquad I_{dc} &gt; 0\\]\n\n\n\\(\\psi &lt; \\pi/2\\) : redresseur de tension, \\(P&gt;0\\) : le réseau (source de tension) fournit l’énergie\n\\(\\psi &gt; \\pi/2\\) : \\(\\langle u\\rangle&lt;0\\), donc \\(P&lt;0\\) : onduleur de courant, assisté par le réseau : le côté continu (source de courant) fournit l’énergie, le réseau impose les commutations\n\n\n\n\nPont à thyristors : réversible en puissance. \\(\\langle u\\rangle\\) change de signe, \\(I_{dc}\\) garde le même sens.\nPont à diodes : non réversible. \\(\\langle u\\rangle \\approx 1{,}35\\,U\\) et \\(I_{dc}\\) sont toujours positifs, donc \\(P&gt;0\\).\n\nVariante non réversible : le pont mixte (annexe)\n\nOn nomme le convertisseur d’après la source qui fournit l’énergie. Le montage ne change pas et I_dc garde le même sens : seul le signe de ⟨u⟩ change. Il faut côté continu une source capable de fournir l’énergie.\nRéversibilité : le pont à thyristors travaille dans deux quadrants, ⟨u⟩ positif ou négatif avec I_dc &gt; 0. C’est une réversibilité en tension : pour inverser aussi le courant, il faut deux ponts tête-bêche. Le pont à diodes ne travaille que dans un quadrant : freiner une machine à travers lui est impossible, il faut dissiper l’énergie ou changer de redresseur. Le pont mixte (en annexe) n’est pas réversible non plus.\n« Assisté par le réseau », ou non autonome : le réseau impose la fréquence et bloque les thyristors. Un onduleur de courant autonome fixe lui-même sa fréquence."
+  },
+  {
+    "objectID": "presentation.html#à-retenir",
+    "href": "presentation.html#à-retenir",
+    "title": "Électronique de puissance",
+    "section": "À retenir",
+    "text": "À retenir\n\nOnduleurs : DC → ACRedresseurs : AC → DC\n\nMontages\nDemi-pont, pont complet, pont triphaséIGBT ou MOSFET avec diode antiparallèle\nPonts monophasé (PD2) et triphasé (PD3)à diodes, à thyristors ou mixtes\nConcepts clés\nPleine onde ou MLI, modèle moyenFondamental, harmoniques, THDDéphasage δ : puissance échangée avec le réseau\nCathodes / anodes communes, retard ψPuissances P, Q, D et facteur de puissanceRéversible avec des thyristors, pas avec des diodes\nRelations\nPont complet, pleine onde : \\(\\hat V_1 = \\frac{4E}{\\pi}\\)MLI : \\(\\langle v_s\\rangle = mE\\sin\\omega t\\)\nPD3 : \\(\\langle u\\rangle \\approx 1{,}35\\,U\\cos\\psi\\)\\(f_p \\approx 0{,}955\\cos\\psi\\) (diodes : \\(\\psi = 0\\))\nApplications\nVéhicule électrique, variateurs de vitessePhotovoltaïque, éolien, arrivée des liaisons HVDC\nÉlectrolyse, chargeurs, appareils électroniquesÉolien, départ des liaisons HVDC\n\n\n\nUne ligne par clic. On peut demander aux élèves de remplir chaque case avant de l’afficher.\nAutres relations du cours :\n\nPleine onde en monophasé : THD ≈ 48 %.\nTriphasé pleine onde : Û₁ = 2√3 E/π, v_NM = ±E/6.\nRéseau : P = V_ac V_grid sin δ / X.\nPD2 : ⟨u⟩ = 2 V̂/π, f_p = 2√2/π ≈ 0,90.\n\nPour relier les deux parties : le pont à thyristors devient un onduleur assisté par le réseau quand ψ &gt; π/2. Beaucoup d’applications enchaînent un redresseur et un onduleur autour d’un bus continu (éolienne, variateur, HVDC)."
+  },
+  {
+    "objectID": "presentation.html#annexe-reseau",
+    "href": "presentation.html#annexe-reseau",
+    "title": "Électronique de puissance",
+    "section": "Échange de puissance avec le réseau",
+    "text": "Échange de puissance avec le réseau\n\n\n\\[P = \\frac{V_{ac}V_{\\mathrm{grid}}}{X}\\sin\\delta\\] \\[Q = \\frac{V_{\\mathrm{grid}}\\left(V_{ac}\\cos\\delta - V_{\\mathrm{grid}}\\right)}{X}\\]\n\n\n  \n  \n    \n    \n    \n  \n  Vac\n  Vgrid\n  I\n  X = Lω\n  onduleurréseau\n\n\\(P\\) réglé par le déphasage \\(\\delta\\), \\(Q\\) par l’amplitude : comme une machine synchrone\n\n\n↩︎ retour"
+  },
+  {
+    "objectID": "presentation.html#annexe-bandes-mortes",
+    "href": "presentation.html#annexe-bandes-mortes",
+    "title": "Électronique de puissance",
+    "section": "Bandes mortes",
+    "text": "Bandes mortes\n\n\nUn IGBT ne s’ouvre pas instantanément : si \\(K_4\\) se ferme trop tôt, court-circuit transitoire avec \\(K_1\\)\nBande morte \\(t_m\\) : on retarde la fermeture, pas l’ouverture ; seules les diodes peuvent alors conduire\n\n\n\n\n\nComportement non linéaire, parfois difficile à prévoir, notamment en conduction discontinue (\\(i\\) s’annule). Heureusement, les bandes mortes sont en général très courtes devant \\(T\\) : on peut les négliger\n\n\n↩︎ retour\n\nDurées volontairement exagérées : en pratique, la bande morte d’un IGBT est de l’ordre de la microseconde à quelques microsecondes.\nDeux cas à faire découvrir. Charge assez inductive : le courant ne s’annule pas pendant \\(t_m\\), les diodes imposent la tension et la bande morte est sans effet. Charge peu inductive : le courant s’annule avant la fermeture, \\(v_s = 0\\) jusqu’à la fin de \\(t_m\\), et la tension est déformée."
+  },
+  {
+    "objectID": "presentation.html#annexe-dodeca",
+    "href": "presentation.html#annexe-dodeca",
+    "title": "Électronique de puissance",
+    "section": "Redressement dodécaphasé",
+    "text": "Redressement dodécaphasé\n\n\n\nTension moyenne\n\\[\\langle u\\rangle = 2\\times\\frac{3\\sqrt2}{\\pi}\\,U \\approx 2{,}70\\,U\\]\nOndulation : 3,4 % (un pont : 14 %)\n\nCourant d’entrée\nHarmoniques 5 et 7 annulés\nIl reste les rangs 11, 13, 23, 25…\n\nFacteur de puissance\n\n\\[f_p \\approx 0{,}989\\]\n\nUn seul pont : 0,955\n\n↩︎ retour : pont triphasé, courant d’entrée\n\nIdée : deux ponts triphasés en série, alimentés par deux transformateurs d’indices horaires décalés de 30° (Yy0 et Yd11). Les arcs de u₁ tombent dans les creux de u₂ : la somme a douze arcs par période.\nU est la tension composée au secondaire, la même pour les deux transformateurs. Le courant i_A est tracé pour un rapport de transformation de 1 ; transformateurs parfaits, courant de charge constant.\nOndulation crête à crête rapportée à la moyenne. Maximum 2 Û cos(π/12) = 1,93 Û, minimum 2 Û cos²(π/12) = 1,87 Û.\nHarmoniques 5 et 7 : présents dans chaque transformateur, en opposition entre les deux, donc absents du courant de réseau. Valeur exacte : f_p = 6√2 / (π(1+√3)).\nLes deux ponts peuvent aussi être mis en parallèle (forts courants), avec une bobine entre les ponts."
+  },
+  {
+    "objectID": "presentation.html#annexe-pont-mixte",
+    "href": "presentation.html#annexe-pont-mixte",
+    "title": "Électronique de puissance",
+    "section": "Pont mixte (thyristors et diodes)",
+    "text": "Pont mixte (thyristors et diodes)\n\n\n\nTension moyenne\n\\[\\langle u\\rangle \\approx 1{,}35\\,U\\;\\frac{1+\\cos\\psi}{2}\\]\nToujours \\(\\geq 0\\) : pas d’onduleur\n\nRoue libre si \\(\\psi &gt; \\pi/3\\)\n\\(T\\) et \\(D\\) du même bras : \\(u = 0\\)\nOndulation de période \\(2\\pi/3\\)\n\nFacteur de puissance\n\n\\[f_p \\approx 0{,}955\\;\\frac{1+\\cos\\psi}{2}\\]\n\nHarmoniques pairs si \\(\\psi\\neq 0\\)\n\n↩︎ retour\n\nMontage étudié dans le TD 4 : donner seulement les résultats. Le TD prend ψ = 30° puis ψ = 75° : les deux valeurs montrent les régimes sans et avec roue libre. Dans le TD, u s’appelle v_red et I_dc s’appelle I_red.\nLe groupe du haut (thyristors, cathodes communes) est retardé de ψ. Le groupe du bas (diodes, anodes communes) commute naturellement. D’où la moyenne : une moitié en cos ψ, une moitié fixe.\nAu-delà de 60°, la diode du même bras conduit avant l’amorçage du thyristor suivant : u = 0 au lieu de devenir négative, et le courant ne passe plus par le réseau.\nOndulation de période 2π/3 (T/3 dans le TD), contre π/3 pour le pont à diodes ou le pont tout thyristors : le lissage demande une inductance plus grande.\nFacteur de puissance à ψ = 30° : 0,89 contre 0,83 avec six thyristors. Au-delà de 60°, les paliers du courant raccourcissent : I = I_dc √((π − ψ)/π), la formule de f_p change.\nLe courant perd sa symétrie de demi-onde pour ψ ≠ 0 : harmoniques pairs. C’est le défaut du pont mixte face au pont tout thyristors.\nCourant de charge constant, réseau et composants idéaux."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Électronique de puissance",
+    "section": "",
+    "text": "Ouvrir la présentation"
+  },
+  {
+    "objectID": "cours.html",
+    "href": "cours.html",
+    "title": "Électronique de puissance",
+    "section": "",
+    "text": "PI = Math.PI\nlinspace = (a, b, n) =&gt; Array.from({length: n}, (_, i) =&gt; a + (b - a) * i / (n - 1))\nwrap2pi = (x) =&gt; ((x % (2 * PI)) + 2 * PI) % (2 * PI)\ncolE = \"#1F5FA8\"\ncolI = \"#C0392B\"\ncolF = \"#2E8B57\"\ncolG = \"#A0A0A0\"\nfmt = (x, d = 2) =&gt; x.toLocaleString(\"fr-FR\", {minimumFractionDigits: d, maximumFractionDigits: d})\npiTicks = [0, 0.5, 1, 1.5, 2]\nisSlides = document.querySelector(\".reveal\") !== null\nhs = isSlides ? 1.3 : 1\nmaxW = isSlides ? 1180 : 900\npstyle = isSlides ? {fontSize: \"15px\"} : {fontSize: \"11px\"}\npiFormat = (t) =&gt; ({0: \"0\", 0.5: \"π/2\", 1: \"π\", 1.5: \"3π/2\", 2: \"2π\"})[t] ?? \"\""
+  },
+  {
+    "objectID": "cours.html#sources-et-interrupteurs",
+    "href": "cours.html#sources-et-interrupteurs",
+    "title": "Électronique de puissance",
+    "section": "Sources et interrupteurs",
+    "text": "Sources et interrupteurs\nSources. On distingue deux natures de sources (ou de charges), selon la grandeur qui ne peut pas varier instantanément :\n\nune source de tension impose une tension continue dans le temps : batterie, condensateur de forte valeur, réseau vu à travers un condensateur. Elle ne doit jamais être court-circuitée ;\nune source de courant impose un courant continu dans le temps : inductance de forte valeur, charge très inductive (enroulement de machine). Elle ne doit jamais être ouverte.\n\nUn convertisseur direct ne relie que des sources de natures différentes (tension \\(\\leftrightarrow\\) courant). Une charge R-L alimentée par un onduleur se comporte, à l’échelle de la commutation, comme une source de courant.\nInterrupteurs. Un interrupteur idéal est soit fermé (\\(v_K = 0\\), \\(i_K\\) quelconque), soit ouvert (\\(i_K=0\\), \\(v_K\\) quelconque) ; il ne dissipe aucune puissance. Les composants réels se distinguent par :\n\nles quadrants de la caractéristique \\((v_K,i_K)\\) dans lesquels ils fonctionnent ;\nla nature des commutations : spontanée (imposée par le circuit) ou commandée (par une électrode de commande).\n\n\n\n\nComposant\nQuadrants\nAmorçage\nBlocage\n\n\n\n\nDiode\n\\(i&gt;0\\), \\(v&lt;0\\)\nspontané\nspontané\n\n\nThyristor\n\\(i&gt;0\\), \\(v\\gtrless 0\\)\ncommandé\nspontané\n\n\nTransistor (IGBT, MOSFET)\n\\(i&gt;0\\), \\(v&gt;0\\)\ncommandé\ncommandé\n\n\nTransistor + diode antiparallèle\n\\(i\\gtrless 0\\), \\(v&gt;0\\)\ncommandé\ncommandé\n\n\n\nHypothèses d’étude. Sauf mention contraire : sources parfaites, interrupteurs idéaux (commutations instantanées, sans pertes), régime permanent périodique. On note \\(T\\) la période de la grandeur alternative, \\(\\omega = 2\\pi/T\\) sa pulsation et \\(\\theta=\\omega t\\)."
+  },
+  {
+    "objectID": "cours.html#applications-typiques",
+    "href": "cours.html#applications-typiques",
+    "title": "Électronique de puissance",
+    "section": "1.1 Applications typiques",
+    "text": "1.1 Applications typiques\n\n1.1.1 Applications embarquées : le véhicule électrique\nLa chaîne de traction d’un véhicule électrique comporte une batterie haute tension (typiquement 400 V, voire 800 V sur les modèles récents), un éventuel hacheur élévateur (étage DC/DC), puis un onduleur triphasé qui alimente la machine de traction (synchrone ou asynchrone) à fréquence variable. Un second hacheur abaisseur alimente le réseau de bord basse tension (12–14 V) pour les équipements.\n\n\n\n\n\n\n\n1.1.2 Applications stationnaires\nÉnergies renouvelables. Un panneau photovoltaïque produit un courant continu ; un hacheur réalise la recherche du point de puissance maximale (MPPT), puis un onduleur injecte la puissance sur le réseau alternatif.\nLiaisons HVDC (High Voltage Direct Current). Pour les grandes distances, et surtout pour les liaisons en câble (sous-marines ou souterraines, au-delà d’une centaine de kilomètres), le transport en continu est plus avantageux : pas de courant capacitif dans le câble, donc pas de pertes liées à la puissance réactive, et contrôle direct de la puissance transmise. Exemples : IFA 2000 (France–Angleterre, \\(\\pm270\\,\\mathrm{kV}\\), 2 GW), INELFE (France–Espagne, \\(\\pm320\\,\\mathrm{kV}\\)). Les stations de conversion à chaque extrémité sont des onduleurs/redresseurs qui permettent de contrôler indépendamment les puissances active \\(P\\) et réactive \\(Q\\) échangées avec chaque réseau."
+  },
+  {
+    "objectID": "cours.html#onduleur-de-tension-monophasé",
+    "href": "cours.html#onduleur-de-tension-monophasé",
+    "title": "Électronique de puissance",
+    "section": "1.2 Onduleur de tension monophasé",
+    "text": "1.2 Onduleur de tension monophasé\n\n1.2.1 Structure en pont complet\n\n\n\n\n\n\nFigure 1: Onduleur monophasé en pont complet (pont en H, full bridge) alimentant une charge R-L.\n\n\n\nLe pont complet (figure 1) comporte deux bras (\\(K_1\\)–\\(K_4\\) et \\(K_3\\)–\\(K_2\\)) branchés aux bornes d’une source de tension continue \\(E\\). La charge est connectée entre les points milieux A et B. Selon la nature de la source continue, on parle :\n\nd’onduleur de tension : source \\(E\\) de tension (cas étudié ici, de loin le plus répandu) ; la charge doit alors se comporter comme une source de courant ;\nd’onduleur de courant : source de courant continu (inductance en série), la charge se comportant comme une source de tension.\n\n\n\n1.2.2 Règles de conduction\nLes deux règles d’interconnexion des sources imposent :\n\nne pas court-circuiter la source de tension : les deux interrupteurs d’un même bras ne sont jamais fermés simultanément ;\nne pas ouvrir la source de courant (la charge inductive) : les deux interrupteurs d’un même bras ne sont jamais ouverts simultanément.\n\nLes interrupteurs d’un même bras fonctionnent donc de manière complémentaire :\n\n\n\n\n\n\nRègles de conduction du pont complet\n\n\n\n\\[K_1 = \\overline{K_4}, \\qquad K_2 = \\overline{K_3}.\\]\n\n\nSeules quatre configurations sont possibles, qui donnent \\(v_s \\in\\{+E, -E, 0\\}\\) :\n\n\n\nInterrupteurs fermés\n\\(v_A\\)\n\\(v_B\\)\n\\(v_s\\)\n\n\n\n\n\\(K_1, K_2\\)\n\\(E\\)\n\\(0\\)\n\\(+E\\)\n\n\n\\(K_3, K_4\\)\n\\(0\\)\n\\(E\\)\n\\(-E\\)\n\n\n\\(K_1, K_3\\)\n\\(E\\)\n\\(E\\)\n\\(0\\)\n\n\n\\(K_4, K_2\\)\n\\(0\\)\n\\(0\\)\n\\(0\\)\n\n\n\n(Les potentiels sont repérés par rapport à la borne négative de la source.)\n\n\n1.2.3 Commande pleine onde\nLa commande la plus simple consiste à fermer \\(K_1,K_2\\) pendant la première demi-période, puis \\(K_3,K_4\\) pendant la seconde (rapport cyclique \\(1/2\\)). La tension de sortie est un créneau d’amplitude \\(E\\) (figure 2).\n\n\n\n\n\n\nFigure 2: Commande pleine onde : tension de sortie, son fondamental et courant (approximé par son fondamental) dans une charge inductive.\n\n\n\nFormes d’onde selon la charge. Approximons d’abord le courant par son fondamental, déphasé de \\(\\varphi = (\\underline{i}, \\underline{v})\\) par rapport au fondamental de la tension :\n\ncharge résistive : \\(\\varphi = 0\\), le courant change de signe en même temps que la tension ;\ncharge inductive : \\(\\varphi &gt; 0\\), le courant est en retard sur la tension (cas le plus fréquent : moteurs, filtres) ;\ncharge capacitive : \\(\\varphi &lt; 0\\), le courant est en avance.\n\nDès que \\(\\varphi\\neq 0\\), il existe des intervalles où \\(v_s\\) et \\(i\\) sont de signes opposés : la puissance instantanée \\(p = v_s\\, i\\) est alors négative, et l’énergie retourne vers la source continue. Pendant ces intervalles, le courant traverse les interrupteurs commandés à la fermeture dans le sens négatif.\nChoix des composants. Considérons l’interrupteur \\(K_1\\), fermé pendant \\([0, T/2]\\) : il voit \\(i_{K_1} = i\\), positif ou négatif. Ouvert, il supporte \\(v_{K_1} = E &gt; 0\\). Il doit donc être bidirectionnel en courant et unidirectionnel en tension. On l’obtient en associant :\n\nun transistor (IGBT, MOSFET), commandé à la fermeture et à l’ouverture, qui conduit le courant positif ;\nune diode en antiparallèle (dite diode de roue libre), qui conduit le courant négatif.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 3: Interrupteur bidirectionnel en courant : transistor et diode antiparallèle, et sa caractéristique statique.\n\n\n\nOn peut préciser les commutations selon le signe de \\(\\varphi\\) :\n\npour \\(\\varphi &gt; 0\\) : à l’instant où l’on commande la fermeture de \\(K_1\\), le courant est encore négatif : c’est la diode \\(D_1\\) qui conduit d’abord. Le transistor \\(T_1\\) prend le relais spontanément au passage par zéro du courant. Seule l’ouverture du transistor doit être commandée ;\npour \\(\\varphi &lt; 0\\) : c’est l’inverse, le transistor s’amorce sur commande et se bloque spontanément au zéro de courant (un thyristor suffirait) ;\npour \\(\\varphi = 0\\) : les diodes ne conduisent jamais.\n\nVraie charge R-L. Avec une charge R-L, le courant n’est pas sinusoïdal : sur chaque demi-période, il évolue de manière exponentielle (constante de temps \\(\\tau = L/R\\)) vers \\(\\pm E/R\\). En régime permanent, par symétrie de demi-onde, \\(i(T/2) = -i(0) = I_0\\) avec \\[i(t) = \\frac{E}{R} - \\left(\\frac{E}{R} + I_0\\right) e^{-t/\\tau} \\quad\\text{pour } 0&lt;t&lt;\\frac{T}{2}, \\qquad I_0 = \\frac{E}{R}\\tanh\\!\\left(\\frac{T}{4\\tau}\\right).\\]\n\n\n\n\n\n\nFigure 4: Commande pleine onde sur charge R-L (\\(\\omega\\tau = 1\\), courant normalisé par \\(E/R\\)) : séquence de conduction des composants.\n\n\n\nLa décomposition en série de Fourier du créneau donne (voir l’annexe) : \\[v_s(\\theta) = \\sum_{n \\text{ impair}} \\frac{4E}{n\\pi}\\sin(n\\theta).\\] Le courant contient les mêmes harmoniques, mais filtrés par l’impédance \\(\\underline{Z}_n = R + jn L\\omega\\) : \\[\\hat I_n = \\frac{4E}{n\\pi\\sqrt{R^2 + (nL\\omega)^2}} \\underset{n\\to\\infty}{\\sim} \\frac{4E}{\\pi L\\omega}\\,\\frac{1}{n^2}.\\] Les harmoniques de courant décroissent en \\(1/n^2\\) au lieu de \\(1/n\\) : la charge inductive agit comme un filtre passe-bas. À la limite d’une charge purement inductive, le courant est triangulaire, intégrale du créneau (dont le spectre décroît effectivement en \\(1/n^2\\)).\n\n\n\n\n\n\nExpérimenter : courant dans une charge R-L\n\n\n\n\nviewof wtau = Inputs.range([0.05, 10], {value: 1, step: 0.05, label: \"ωτ = Lω/R\"})\n\n\n\n\n\n\n\n{\n  const I0 = Math.tanh(PI / (2 * wtau));\n  const th0 = wtau * Math.log(1 + I0);           // passage par zéro du courant\n  const cur = (x) =&gt; { const y = wrap2pi(x); const s = y &lt; PI ? 1 : -1; const h = y &lt; PI ? y : y - PI;\n                       return s * (1 - (1 + I0) * Math.exp(-h / wtau)); };\n  const xs = linspace(0, 2 * PI, 1201);\n  const data = xs.map(x =&gt; ({t: x / PI, v: wrap2pi(x) &lt; PI ? 1 : -1, i: cur(x)}));\n  const zones = [\n    {a: 0, b: th0 / PI, lab: \"D₁D₂\", c: colF}, {a: th0 / PI, b: 1, lab: \"T₁T₂\", c: colI},\n    {a: 1, b: 1 + th0 / PI, lab: \"D₃D₄\", c: colF}, {a: 1 + th0 / PI, b: 2, lab: \"T₃T₄\", c: colI}];\n  const phi = Math.atan(wtau) * 180 / PI;\n  return html`${Plot.plot({style: pstyle, width: Math.min(width, maxW), height: 280 * hs, marginLeft: 50 * (isSlides ? 1.4 : 1),\n    x: {label: \"θ\", ticks: piTicks, tickFormat: piFormat}, y: {domain: [-1.45, 1.45], label: \"vₛ/E,  i/(E/R)\", grid: true},\n    marks: [\n      Plot.rectY(zones, {x1: \"a\", x2: \"b\", y1: -1.45, y2: 1.45, fill: \"c\", fillOpacity: 0.08}),\n      Plot.text(zones, {x: d =&gt; (d.a + d.b) / 2, y: 1.32, text: \"lab\", fill: \"c\", fontSize: 13}),\n      Plot.ruleY([0]),\n      Plot.line(data, {x: \"t\", y: \"v\", stroke: colE, strokeWidth: 2.5}),\n      Plot.line(data, {x: \"t\", y: \"i\", stroke: colI, strokeWidth: 2.5})]})}\n  &lt;div style=\"font-size:0.9em\"&gt;I₀ = ${fmt(I0)} E/R &nbsp;·&nbsp; les diodes conduisent pendant ${fmt(th0 * 180 / PI, 0)}° par demi-période &nbsp;·&nbsp; déphasage du fondamental φ = ${fmt(phi, 0)}°&lt;/div&gt;`;\n}\n\n\n\n\n\n\n\n\n\n\n1.2.4 Harmoniques et taux de distorsion\n\n\n\n\n\n\nDéfinition THD\n\n\n\nPour un signal périodique \\(s\\) de valeur moyenne nulle, d’harmoniques de valeurs efficaces \\(S_n\\), le taux de distorsion harmonique est \\[\\mathrm{THD}(s) = \\frac{\\sqrt{\\sum_{n\\geq 2} S_n^2}}{S_1}.\\]\n\n\nD’après l’égalité de Parseval, \\(S_{\\mathrm{eff}}^2 = \\sum_{n\\geq1} S_n^2\\), d’où\n\n\n\n\n\n\nValeur efficace et THD\n\n\n\n\\[S_{\\mathrm{eff}}^2 = \\left(1+\\mathrm{THD}^2(s)\\right) S_1^2.\\]\n\n\nPour le créneau pleine onde : \\(V_{s,\\mathrm{eff}} = E\\) et \\(V_{1} = \\frac{4E}{\\pi\\sqrt2}\\), donc \\(\\mathrm{THD}= \\sqrt{\\pi^2/8 - 1} \\approx 48\\,\\%\\).\nPourquoi limiter les harmoniques ? - Les pertes (Joule dans une ligne monophasée, dans les enroulements d’une machine) dépendent de la valeur efficace totale : \\(P_J = R I_{\\mathrm{eff}}^2 = R\\,(1+\\mathrm{THD}_i^2)\\, I_1^2\\).\n\nLa puissance active transmise à une source sinusoïdale (réseau, f.é.m. d’une machine) ne dépend que du fondamental : \\(P = V I_1 \\cos\\varphi_1\\).\n\nLes harmoniques créent donc des pertes (et des ondulations de couple dans une machine) sans contribuer à la puissance utile : on cherche un THD du courant le plus proche possible de zéro. Deux leviers : le filtrage (inductances, filtres LC), et la commande de l’onduleur (commande décalée, MLI).\n\n\n1.2.5 Autres commandes\nCommande à trois niveaux (pleine onde décalée). Les configurations \\(K_1K_3\\) ou \\(K_4K_2\\) donnent \\(v_s=0\\) en respectant les règles de conduction. On peut donc décaler la commande des deux bras d’un angle \\(\\beta\\) : la tension de sortie prend trois niveaux \\(+E\\), \\(0\\), \\(-E\\), avec un palier nul de largeur \\(\\beta\\) autour de chaque passage par zéro (figure 5).\n\n\n\n\n\n\nFigure 5: Commande décalée (trois niveaux) avec \\(\\beta = \\pi/3\\) et son fondamental.\n\n\n\nLe développement en série de Fourier devient \\[v_s(\\theta) = \\sum_{n \\text{ impair}} \\frac{4E}{n\\pi}\\cos\\!\\left(\\frac{n\\beta}{2}\\right)\\sin(n\\theta).\\]\n\nL’amplitude du fondamental \\(\\frac{4E}{\\pi}\\cos\\frac{\\beta}{2}\\) est réglable par \\(\\beta\\) ;\nl’harmonique \\(n\\) est supprimé si \\(\\cos(n\\beta/2)=0\\). En particulier, \\(\\beta = \\pi/3\\) supprime l’harmonique 3, ce qui ramène le THD de 48 % à environ 31 %.\n\n\n\n\n\n\n\nExpérimenter : commande décalée et spectre\n\n\n\n\nviewof beta_deg = Inputs.range([0, 170], {value: 60, step: 1, label: \"Décalage β (°)\"})\n\n\n\n\n\n\n\n{\n  const b = beta_deg * PI / 180;\n  const v = (x) =&gt; { const y = wrap2pi(x); const h = y &lt; PI ? y : y - PI; const s = y &lt; PI ? 1 : -1;\n                     return (h &gt; b / 2 && h &lt; PI - b / 2) ? s : 0; };\n  const xs = linspace(0, 2 * PI, 1601);\n  const data = xs.map(x =&gt; ({t: x / PI, v: v(x), f: 4 / PI * Math.cos(b / 2) * Math.sin(x)}));\n  const harm = d3.range(1, 30, 2).map(n =&gt; ({n, a: Math.abs(4 / (n * PI) * Math.cos(n * b / 2))}));\n  const V1 = 4 / PI * Math.cos(b / 2);\n  const thd = Math.sqrt((1 - b / PI) / (V1 * V1 / 2) - 1);\n  const w = Math.min(width, maxW);\n  const p1 = Plot.plot({style: pstyle, width: w * 0.56, height: 240 * hs, marginLeft: 45 * (isSlides ? 1.4 : 1),\n    x: {label: \"θ\", ticks: piTicks, tickFormat: piFormat}, y: {domain: [-1.4, 1.4], label: \"vₛ / E\", grid: true},\n    marks: [Plot.ruleY([0]),\n      Plot.line(data, {x: \"t\", y: \"v\", stroke: colE, strokeWidth: 2.5}),\n      Plot.line(data, {x: \"t\", y: \"f\", stroke: colF, strokeWidth: 1.5, strokeDasharray: \"6,4\"})]});\n  const p2 = Plot.plot({style: pstyle, width: w * 0.38, height: 240 * hs, marginLeft: 45 * (isSlides ? 1.4 : 1),\n    x: {label: \"rang n\", type: \"band\"}, y: {domain: [0, 1.35], label: \"V̂ₙ / E\", grid: true},\n    marks: [Plot.barY(harm, {x: \"n\", y: \"a\", fill: d =&gt; d.n === 1 ? colF : colE}), Plot.ruleY([0])]});\n  return html`&lt;div style=\"display:flex;flex-wrap:wrap;gap:0.5em;align-items:flex-end\"&gt;${p1}${p2}&lt;/div&gt;\n  &lt;div style=\"font-size:0.9em\"&gt;Fondamental : &lt;b&gt;V̂₁ = ${fmt(V1)} E&lt;/b&gt; &nbsp;·&nbsp; THD = &lt;b&gt;${fmt(100 * thd, 1)} %&lt;/b&gt;\n  ${Math.abs(beta_deg - 60) &lt; 0.5 ? html`&nbsp;·&nbsp; &lt;span style=\"color:${colI}\"&gt;harmonique 3 supprimé !&lt;/span&gt;` : \"\"}&lt;/div&gt;`;\n}\n\n\n\n\n\n\n\n\nModulation de largeur d’impulsion (MLI). En commutant beaucoup plus vite que la période \\(T\\), on repousse les harmoniques vers les hautes fréquences, où ils sont facilement filtrés par la charge inductive, tout en contrôlant l’amplitude du fondamental. C’est la commande utilisée en pratique, détaillée à la section 1.4.\n\n\n1.2.6 Autre structure : le demi-pont\n\n\n\nOnduleur en demi-pont (half bridge) à point milieu capacitif.\n\n\nUn seul bras commandé, l’autre étant remplacé par deux condensateurs qui créent un point milieu O. La tension de sortie vaut \\(\\pm E/2\\), d’amplitude fondamentale \\(\\frac{2E}{\\pi}\\) en pleine onde. Les condensateurs fixent le potentiel du point milieu et bloquent toute composante continue dans la charge. On divise par deux le nombre d’interrupteurs, au prix d’une tension de sortie deux fois plus faible."
+  },
+  {
+    "objectID": "cours.html#onduleur-de-tension-triphasé",
+    "href": "cours.html#onduleur-de-tension-triphasé",
+    "title": "Électronique de puissance",
+    "section": "1.3 Onduleur de tension triphasé",
+    "text": "1.3 Onduleur de tension triphasé\n\n1.3.1 Structure\nL’onduleur triphasé est formé de trois bras (trois demi-ponts) en parallèle sur la source continue. On note M le point milieu (fictif) de la source : les tensions de bras \\(v_{AM}, v_{BM}, v_{CM}\\) valent \\(\\pm E/2\\). La charge triphasée équilibrée est couplée en étoile, de neutre N non relié.\n\n\n\nOnduleur triphasé à trois bras et charge équilibrée couplée en étoile.\n\n\nChaque bras obéit à la règle de complémentarité : \\(K_1=\\overline{K_4}\\), \\(K_3=\\overline{K_6}\\), \\(K_5=\\overline{K_2}\\).\n\n\n1.3.2 Commande pleine onde et tensions composées\nEn commande pleine onde, chaque bras est commandé en créneau de rapport cyclique \\(1/2\\), les trois commandes étant décalées de \\(2\\pi/3\\) (soit \\(T/3\\)). Les tensions composées \\(u_{AB} = v_{AM} - v_{BM}\\), etc., prennent trois niveaux \\(\\{-E, 0, E\\}\\) : ce sont des créneaux décalés avec un palier nul de largeur \\(\\pi/3\\) (figure 6).\nLe calcul du fondamental de \\(u_{AB}\\) se fait en plaçant l’origine des angles de sorte que le palier positif occupe \\([\\pi/6, 5\\pi/6]\\) (symétrie de quart d’onde) : \\[\\hat U_1 = \\frac{4}{\\pi}\\int_{\\pi/6}^{\\pi/2} E\\sin\\theta\\,\\mathrm{d}\\theta = \\frac{4E}{\\pi}\\Big[-\\cos\\theta\\Big]_{\\pi/6}^{\\pi/2} = \\frac{4E}{\\pi}\\cos\\frac{\\pi}{6} = \\frac{2\\sqrt3\\,E}{\\pi}.\\] On retrouve la commande décalée de \\(\\beta=\\pi/3\\) : l’harmonique 3 est absent des tensions composées (et plus généralement tous les multiples de 3). Ne restent que les rangs \\(n = 6k\\pm1\\) (5, 7, 11, 13, …), d’amplitude \\(\\hat U_1/n\\).\n\n\n\n\n\n\nOnduleur triphasé, pleine onde\n\n\n\n\\[\\hat U_1 = \\frac{2\\sqrt3\\,E}{\\pi}, \\qquad U_{1,\\mathrm{eff}} = \\frac{\\sqrt6\\,E}{\\pi} \\approx 0{,}78\\,E.\\]\n\n\n\n\n1.3.3 Tension du neutre\nLa charge étant équilibrée, \\(v_{AN} + v_{BN} + v_{CN} = 0\\). Le théorème de Millman appliqué au point N donne : \\[v_{NM} = \\frac{v_{AM}+v_{BM}+v_{CM}}{3}.\\] À chaque instant, deux bras sont dans un état et le troisième dans l’autre : \\(v_{NM} = \\pm E/6\\). C’est un créneau de fréquence \\(3f\\) : le neutre « contient » l’harmonique 3 (et ses multiples) des tensions de bras.\n\n\n1.3.4 Tensions simples\nLes tensions aux bornes des phases de la charge se déduisent par \\(v_{AN} = v_{AM} - v_{NM}\\). Elles prennent quatre niveaux \\(\\pm E/3\\), \\(\\pm 2E/3\\) (onde « en marches d’escalier » à six paliers par période). L’harmonique 3, parti dans le neutre, n’y figure plus.\n\n\n\n\n\n\nFigure 6: Onduleur triphasé en commande pleine onde : tensions de bras (A en trait plein, B et C en pointillés), tension composée \\(u_{AB}\\), tension du neutre \\(v_{NM}\\), tension simple \\(v_{AN}\\) (avec leurs fondamentaux en tirets) et chronogramme de commande.\n\n\n\n\n\n\n\n\n\nBilan pleine onde triphasée\n\n\n\n\ntensions composées à 3 niveaux, tensions simples à 4 niveaux ;\nfondamental de \\(v_{AN}\\) : \\(\\hat V_1 = \\frac{2E}{\\pi} = \\hat U_1/\\sqrt3\\) ;\nharmoniques de rangs \\(6k\\pm1\\) seulement, \\(\\mathrm{THD}\\approx 31\\,\\%\\) ;\namplitude non réglable (seulement la fréquence) : on lui préfère la MLI.\n\n\n\n\n\n\n\n\n\nExpérimenter : onduleur triphasé en pleine onde\n\n\n\n\nviewof th3_deg = Inputs.range([0, 360], {value: 30, step: 1, label: \"Angle θ (°)\"})\nviewof play3 = Inputs.toggle({label: \"Animer\", value: false})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ntheta3 = {\n  let t = th3_deg * PI / 180;\n  if (!play3) { yield t; return; }\n  while (true) { t = (t + 0.015) % (2 * PI); yield t; await Promises.delay(30); }\n}\n\n\n\n\n\n\n\n{\n  const leg = (x, k) =&gt; wrap2pi(x - 2 * PI * k / 3) &lt; PI ? 0.5 : -0.5;   // v_kM / E\n  const xs = linspace(0, 2 * PI, 1441);\n  const rows = xs.map(x =&gt; { const a = leg(x, 0), b = leg(x, 1), c = leg(x, 2); const n = (a + b + c) / 3;\n    return {t: x / PI, a, b, c, uab: a - b, vnm: n, van: a - n}; });\n  const cur = theta3 / PI;\n  const a = leg(theta3, 0), b = leg(theta3, 1), c = leg(theta3, 2);\n  const w = Math.min(width, maxW);\n  const common = (h, lab, dom) =&gt; ({width: w * 0.6, height: h, marginLeft: 50 * (isSlides ? 1.4 : 1), marginBottom: 22,\n    x: {ticks: piTicks, tickFormat: piFormat, label: null}, y: {label: lab, domain: dom, grid: true}});\n  const cursor = Plot.ruleX([cur], {stroke: \"black\", strokeDasharray: \"3,3\"});\n  const p1 = Plot.plot({style: pstyle, ...common(120, \"v_kM / E\", [-0.7, 0.7]), marks: [Plot.ruleY([0]),\n    Plot.line(rows, {x: \"t\", y: \"c\", stroke: colG, strokeDasharray: \"2,3\"}),\n    Plot.line(rows, {x: \"t\", y: \"b\", stroke: colG, strokeDasharray: \"6,3\"}),\n    Plot.line(rows, {x: \"t\", y: \"a\", stroke: colE, strokeWidth: 2}), cursor]});\n  const p2 = Plot.plot({style: pstyle, ...common(110, \"u_AB / E\", [-1.2, 1.2]), marks: [Plot.ruleY([0]),\n    Plot.line(rows, {x: \"t\", y: \"uab\", stroke: colE, strokeWidth: 2}), cursor]});\n  const p3 = Plot.plot({style: pstyle, ...common(90, \"v_NM / E\", [-0.3, 0.3]), y: {label: \"v_NM / E\", domain: [-0.3, 0.3], ticks: [-1/6, 0, 1/6], tickFormat: d =&gt; d === 0 ? \"0\" : (d &gt; 0 ? \"E/6\" : \"−E/6\"), grid: true}, marks: [Plot.ruleY([0]),\n    Plot.line(rows, {x: \"t\", y: \"vnm\", stroke: colI, strokeWidth: 2}), cursor]});\n  const p4 = Plot.plot({style: pstyle, ...common(120, \"v_AN / E\", [-0.8, 0.8]), marks: [Plot.ruleY([0]),\n    Plot.line(rows, {x: \"t\", y: \"van\", stroke: colE, strokeWidth: 2}),\n    Plot.line(xs.map(x =&gt; ({t: x / PI, f: 2 / PI * Math.sin(x)})), {x: \"t\", y: \"f\", stroke: colF, strokeDasharray: \"6,4\"}), cursor]});\n  // schéma du pont avec l'état des interrupteurs\n  const on = [a &gt; 0, b &gt; 0, c &gt; 0];\n  const names = [[\"K₁\", \"K₄\"], [\"K₃\", \"K₆\"], [\"K₅\", \"K₂\"]];\n  const sw = (x, y, closed, name) =&gt; `&lt;rect x=\"${x - 14}\" y=\"${y}\" width=\"28\" height=\"44\" rx=\"4\"\n     fill=\"${closed ? colI : \"white\"}\" stroke=\"#333\"/&gt;&lt;text x=\"${x}\" y=\"${y + 27}\" text-anchor=\"middle\"\n     font-size=\"14\" fill=\"${closed ? \"white\" : \"#333\"}\"&gt;${name}&lt;/text&gt;`;\n  let svg = `&lt;svg width=\"${Math.min(w * 0.32, 280)}\" viewBox=\"0 0 260 230\" style=\"max-width:300px\"&gt;\n     &lt;line x1=\"30\" y1=\"20\" x2=\"230\" y2=\"20\" stroke=\"#333\" stroke-width=\"2\"/&gt;\n     &lt;line x1=\"30\" y1=\"190\" x2=\"230\" y2=\"190\" stroke=\"#333\" stroke-width=\"2\"/&gt;\n     &lt;text x=\"8\" y=\"25\" font-size=\"13\"&gt;+&lt;/text&gt;&lt;text x=\"8\" y=\"195\" font-size=\"13\"&gt;−&lt;/text&gt;`;\n  [0, 1, 2].forEach(k =&gt; { const x = 70 + 70 * k;\n    svg += `&lt;line x1=\"${x}\" y1=\"20\" x2=\"${x}\" y2=\"190\" stroke=\"#333\"/&gt;` + sw(x, 35, on[k], names[k][0]) + sw(x, 131, !on[k], names[k][1]) +\n      `&lt;circle cx=\"${x}\" cy=\"105\" r=\"4\" fill=\"#333\"/&gt;&lt;text x=\"${x + 8}\" y=\"110\" font-size=\"14\" font-weight=\"bold\"&gt;${\"ABC\"[k]}&lt;/text&gt;`; });\n  svg += `&lt;text x=\"130\" y=\"220\" text-anchor=\"middle\" font-size=\"13\"&gt;θ = ${Math.round(theta3 * 180 / PI)}°&lt;/text&gt;&lt;/svg&gt;`;\n  const right = html`&lt;div style=\"text-align:center\"&gt;${html([svg])}\n     &lt;div style=\"font-size:0.85em\"&gt;v&lt;sub&gt;NM&lt;/sub&gt; = ${fmt((a + b + c) / 3, 3)} E&lt;br&gt;v&lt;sub&gt;AN&lt;/sub&gt; = ${fmt(a - (a + b + c) / 3, 3)} E&lt;/div&gt;&lt;/div&gt;`;\n  return html`&lt;div style=\"display:flex;flex-wrap:wrap;gap:0.5em;align-items:center\"&gt;&lt;div&gt;${p1}${p2}${p3}${p4}&lt;/div&gt;${right}&lt;/div&gt;`;\n}"
+  },
+  {
+    "objectID": "cours.html#sec-mli",
+    "href": "cours.html#sec-mli",
+    "title": "Électronique de puissance",
+    "section": "1.4 Modulation de largeur d’impulsion (MLI)",
+    "text": "1.4 Modulation de largeur d’impulsion (MLI)\n\n1.4.1 Principe de la MLI intersective\nChaque bras est commandé comme un hacheur, avec un rapport cyclique qui varie lentement au rythme de la sinusoïde souhaitée. En MLI intersective, on compare :\n\nune modulante (référence) sinusoïdale \\(m\\sin(\\omega t)\\), de fréquence \\(f\\), avec un indice de modulation \\(m\\in[0,1]\\) ;\nune porteuse triangulaire d’amplitude 1 et de fréquence \\(f_p \\gg f\\).\n\nPour le bras A : \\(K_1\\) est fermé (et donc \\(v_{AM}=+E/2\\)) quand la modulante est supérieure à la porteuse, \\(K_4\\) sinon.\n\n\n\nMLI intersective (\\(m=0{,}8\\), \\(f_p = 15 f\\)) : porteuse et modulante (haut), tension de bras et sa valeur moyenne glissante (bas).\n\n\nAnalogie avec le hacheur. Sur une période de porteuse \\(T_p\\), le bras se comporte comme un hacheur de rapport cyclique \\(\\alpha\\) ; la comparaison avec une porteuse triangulaire donne \\(\\alpha = \\frac{1 + m\\sin\\omega t}{2}\\), d’où \\[\\left\\langle v_{AM} \\right\\rangle_{T_p} = (2\\alpha-1)\\frac{E}{2} = m\\,\\frac{E}{2}\\sin\\omega t.\\]\nSpectre. Le fondamental a une amplitude proportionnelle à \\(m\\) ; les harmoniques sont rejetés autour de la fréquence de porteuse et de ses multiples (\\(f_p \\pm 2f\\), \\(2f_p\\pm f\\), …). Ils sont d’autant plus faciles à filtrer que \\(f_p\\) est élevée, au prix de pertes par commutation accrues.\n\n\n\n\n\n\nExpérimenter : MLI intersective\n\n\n\n\nviewof m_mli = Inputs.range([0, 1.2], {value: 0.8, step: 0.01, label: \"Indice de modulation m\"})\nviewof mf_mli = Inputs.range([3, 45], {value: 15, step: 1, label: \"f_p / f\"})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n{\n  const N = 4096;\n  const xs = d3.range(N).map(i =&gt; 2 * PI * i / N);\n  const carrier = (x) =&gt; 2 / PI * Math.asin(Math.sin(mf_mli * x + PI / 2));\n  const v = xs.map(x =&gt; (m_mli * Math.sin(x) &gt; carrier(x) ? 0.5 : -0.5));\n  // valeur moyenne glissante sur une période de porteuse\n  const win = Math.round(N / mf_mli); const half = Math.floor(win / 2);\n  const pre = [0]; for (let i = 0; i &lt; 3 * N; i++) pre.push(pre[i] + v[i % N]);\n  const avg = xs.map((x, i) =&gt; (pre[i + N + half] - pre[i + N - half]) / (2 * half));\n  const rows = xs.map((x, i) =&gt; ({t: x / PI, p: carrier(x), mod: m_mli * Math.sin(x), v: v[i], avg: avg[i]}));\n  // spectre (DFT directe sur les rangs utiles)\n  const Hmax = Math.min(3 * mf_mli + 6, 140);\n  const spec = d3.range(1, Hmax + 1).map(n =&gt; { let re = 0, im = 0;\n    for (let i = 0; i &lt; N; i++) { re += v[i] * Math.cos(n * xs[i]); im += v[i] * Math.sin(n * xs[i]); }\n    return {n, a: 2 * Math.hypot(re, im) / N}; });\n  const w = Math.min(width, maxW);\n  const ax = {ticks: piTicks, tickFormat: piFormat, label: null};\n  const p1 = Plot.plot({style: pstyle, width: w, height: 150 * (isSlides ? 1.08 : 1), marginLeft: 50 * (isSlides ? 1.4 : 1), x: ax, y: {domain: [-1.25, 1.25], label: \"porteuse, modulante\"},\n    marks: [Plot.line(rows, {x: \"t\", y: \"p\", stroke: colG, strokeWidth: 1}), Plot.line(rows, {x: \"t\", y: \"mod\", stroke: colF, strokeWidth: 2.5})]});\n  const p2 = Plot.plot({style: pstyle, width: w, height: 150 * (isSlides ? 1.08 : 1), marginLeft: 50 * (isSlides ? 1.4 : 1), x: ax, y: {domain: [-0.65, 0.65], label: \"v_AM / E\"},\n    marks: [Plot.line(rows, {x: \"t\", y: \"v\", stroke: colE, strokeWidth: 1, curve: \"step-after\"}),\n            Plot.line(rows, {x: \"t\", y: \"avg\", stroke: colI, strokeWidth: 2.5})]});\n  const p3 = Plot.plot({style: pstyle, width: w, height: 150 * (isSlides ? 1.08 : 1), marginLeft: 50 * (isSlides ? 1.4 : 1), x: {label: \"rang n (multiple de f)\"}, y: {label: \"V̂ₙ / E\", domain: [0, 0.7]},\n    marks: [Plot.ruleX(spec, {x: \"n\", y: \"a\", stroke: d =&gt; d.n === 1 ? colF : colE, strokeWidth: 3}), Plot.ruleY([0])]});\n  const V1 = spec[0].a;\n  return html`${p1}${p2}${p3}&lt;div style=\"font-size:0.9em\"&gt;Fondamental : V̂₁ = ${fmt(V1, 3)} E &nbsp;(modèle moyen : m·E/2 = ${fmt(m_mli / 2, 3)} E)\n     ${m_mli &gt; 1 ? html`&nbsp;·&nbsp;&lt;span style=\"color:${colI}\"&gt;surmodulation : relation non linéaire&lt;/span&gt;` : \"\"}&lt;/div&gt;`;\n}\n\n\n\n\n\n\n\n\n\n\n1.4.2 Modèle moyen\nPour le pont complet, on commande le bras B avec la modulante opposée : \\[\\left\\langle v_{s} \\right\\rangle = \\left\\langle v_{AM} \\right\\rangle - \\left\\langle v_{BM} \\right\\rangle = m E \\sin\\omega t = \\frac{mE}{\\sqrt2}\\,\\sqrt2\\sin\\omega t,\\] soit une valeur efficace du fondamental \\(mE/\\sqrt2\\), réglable continûment. En triphasé, on obtient de même \\(\\left\\langle v_{AM} \\right\\rangle = m\\frac{E}{2}\\sin(\\omega t - k\\frac{2\\pi}{3})\\) pour chaque bras.\n\n\n\n\n\n\nModèle moyen de l’onduleur MLI\n\n\n\nÀ l’échelle de la période de la grandeur alternative, l’onduleur MLI est équivalent à une source de tension sinusoïdale d’amplitude \\(mE\\) (monophasé) ou \\(mE/2\\) par phase (triphasé), de fréquence et de phase réglables. Sa composante continue est nulle.\n\n\n\n\n\n\n\n\nPour aller plus loin\n\n\n\n\n\nMLI vectorielle, injection d’harmonique 3. En triphasé, on peut ajouter à toutes les modulantes une même composante (par exemple un harmonique 3) : elle disparaît des tensions simples (elle « part dans le neutre », comme en pleine onde). On repousse ainsi la limite de linéarité de \\(m=1\\) à \\(m = 2/\\sqrt3\\), soit 15 % de tension en plus. La MLI vectorielle (space vector modulation) aboutit au même résultat en raisonnant directement sur les huit états possibles des trois bras.\n\n\n\n\n\n1.4.3 Échange de puissance avec le réseau\nLe modèle moyen permet de représenter un onduleur connecté au réseau par une source sinusoïdale \\(\\underline V_{ac}\\) reliée à la tension du réseau \\(\\underline V_{\\mathrm{grid}}\\) à travers une réactance \\(X\\) (inductance de filtrage ou de liaison). On note \\(\\delta\\) le déphasage de \\(\\underline V_{ac}\\) sur \\(\\underline V_{\\mathrm{grid}}\\) et \\(\\varphi\\) celui du courant.\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 7: Onduleur connecté au réseau : schéma équivalent au fondamental et diagramme de Fresnel.\n\n\n\nLa loi des mailles s’écrit \\(\\underline V_{ac} = \\underline V_{\\mathrm{grid}} + jX\\underline I\\). En projetant sur la direction perpendiculaire à \\(\\underline V_{\\mathrm{grid}}\\) : \\(V_{ac}\\sin\\delta = X I\\cos\\varphi\\). La puissance active fournie au réseau est \\(P = V_{\\mathrm{grid}} I \\cos\\varphi\\) (par phase), d’où :\n\n\n\n\n\n\nPuissances échangées avec le réseau (par phase)\n\n\n\n\\[P = \\frac{V_{ac} V_{\\mathrm{grid}}}{X}\\sin\\delta, \\qquad Q = V_{\\mathrm{grid}} I\\sin\\varphi = \\frac{V_{\\mathrm{grid}}\\left(V_{ac}\\cos\\delta - V_{\\mathrm{grid}}\\right)}{X}.\\]\n\n\n\nla puissance active est réglée par le déphasage \\(\\delta\\) ;\nla puissance réactive est réglée essentiellement par l’amplitude \\(V_{ac}\\) (donc par \\(m\\)). Par exemple, si \\(\\underline V_{ac}\\) est en phase avec \\(\\underline V_{\\mathrm{grid}}\\) (\\(\\delta=0\\)) et plus grande, le courant est en quadrature : \\(P=0\\) et \\(Q&gt;0\\) (l’onduleur fournit du réactif, comme une machine synchrone surexcitée).\n\n\n\n\n\n\n\nExpérimenter : puissances échangées avec le réseau\n\n\n\n\nviewof delta_deg = Inputs.range([-40, 40], {value: 20, step: 1, label: \"Déphasage δ (°)\"})\nviewof vac_ratio = Inputs.range([0.6, 1.3], {value: 1.1, step: 0.01, label: \"V_ac / V_grid\"})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n{\n  const X = 0.5, Vg = 1, d = delta_deg * PI / 180, Va = vac_ratio;\n  const vac = [Va * Math.cos(d), Va * Math.sin(d)];\n  // I = (Vac - Vg) / (jX)\n  const dr = vac[0] - Vg, di = vac[1];\n  const I = [di / X, -dr / X];\n  const P = Va * Vg * Math.sin(d) / X, Q = Vg * (Va * Math.cos(d) - Vg) / X;\n  const s = 0.4; // échelle d'affichage du courant\n  const arrows = [\n    {x1: 0, y1: 0, x2: Vg, y2: 0, c: colE, lab: \"V_grid\"},\n    {x1: 0, y1: 0, x2: vac[0], y2: vac[1], c: colE, lab: \"V_ac\"},\n    {x1: Vg, y1: 0, x2: vac[0], y2: vac[1], c: \"#333\", lab: \"jX·I\"},\n    {x1: 0, y1: 0, x2: s * I[0], y2: s * I[1], c: colI, lab: \"I\"}];\n  const w = isSlides ? 470 : Math.min(width, 520);\n  const plot = Plot.plot({style: pstyle, width: w, height: w * 0.8, marginLeft: 30 * (isSlides ? 1.4 : 1), x: {domain: [-0.6, 1.6], label: null}, y: {domain: [-0.88, 0.88], label: null},\n    marks: [Plot.ruleX([0], {stroke: \"#ddd\"}), Plot.ruleY([0], {stroke: \"#ddd\"}),\n      Plot.arrow(arrows, {x1: \"x1\", y1: \"y1\", x2: \"x2\", y2: \"y2\", stroke: \"c\", strokeWidth: 2.5, headLength: 10}),\n      Plot.text(arrows, {x: d =&gt; d.lab === \"jX·I\" ? (d.x1 + d.x2) / 2 : d.x2, y: d =&gt; d.lab === \"jX·I\" ? (d.y1 + d.y2) / 2 : d.y2, text: \"lab\", fill: \"c\", dx: d =&gt; d.lab === \"jX·I\" ? 28 : 0, dy: d =&gt; d.lab === \"V_ac\" ? -12 : (d.lab === \"jX·I\" ? 0 : 14), fontSize: 14, fontWeight: \"bold\"})]});\n  const mode = P &gt;= 0 ? \"onduleur : l'énergie va du bus continu vers le réseau\" : \"redresseur : l'énergie va du réseau vers le bus continu\";\n  const qmode = Q &gt;= 0 ? \"fournit de la puissance réactive au réseau\" : \"absorbe de la puissance réactive\";\n  return html`&lt;div style=\"display:flex;flex-wrap:wrap;gap:1em;align-items:center\"&gt;${plot}\n  &lt;div style=\"font-size:0.95em;max-width:330px\"&gt;\n   &lt;p&gt;&lt;b&gt;P = ${fmt(P)}&lt;/b&gt; &nbsp; &lt;b&gt;Q = ${fmt(Q)}&lt;/b&gt;&lt;br&gt;&lt;span style=\"font-size:0.8em\"&gt;(grandeurs réduites : V&lt;sub&gt;grid&lt;/sub&gt; = 1, X = 0,5)&lt;/span&gt;&lt;/p&gt;\n   &lt;p&gt;• ${mode}&lt;br&gt;• le convertisseur ${qmode}&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;`;\n}\n\n\n\n\n\n\n\n\nL’analogie avec la machine synchrone est complète : comme dans le repère de Park, où le couple \\(\\Gamma = \\frac{3}{2}p(\\Phi_d i_q - \\Phi_q i_d)\\) est piloté par une composante du courant, on pilote \\(P\\) et \\(Q\\) de façon découplée en régulant les deux composantes du courant (en phase et en quadrature avec la tension du réseau). C’est ce principe qui est mis en œuvre dans les stations de conversion HVDC et les onduleurs photovoltaïques."
+  },
+  {
+    "objectID": "cours.html#applications",
+    "href": "cours.html#applications",
+    "title": "Électronique de puissance",
+    "section": "2.1 Applications",
+    "text": "2.1 Applications\n\nQuasiment toute l’électronique fonctionne en continu : chargeurs, alimentations d’ordinateurs, éclairage LED… sont précédés d’un redresseur.\nÉtage intermédiaire de conversion AC/DC/AC : variateurs de vitesse industriels, éoliennes (la machine synchrone tourne à vitesse variable, le réseau est à 50 Hz), recharge de véhicules électriques.\nStations de conversion HVDC (côté émetteur).\nTraction ferroviaire : caténaires en 1500 V continu, alimentées par des sous-stations à redresseurs.\n\nHistoriquement, ces conversions étaient réalisées par des convertisseurs tournants (groupe moteur alternatif + génératrice à courant continu). Elles sont aujourd’hui entièrement assurées par l’électronique de puissance."
+  },
+  {
+    "objectID": "cours.html#redressement-non-commandé",
+    "href": "cours.html#redressement-non-commandé",
+    "title": "Électronique de puissance",
+    "section": "2.2 Redressement non commandé",
+    "text": "2.2 Redressement non commandé\n\n2.2.1 Composant : la diode\n\n\nLa diode idéale est non commandable : elle se ferme spontanément quand la tension \\(v_D\\) tend à devenir positive, et s’ouvre spontanément quand le courant \\(i_D\\) s’annule. Ainsi :\n\n\n\n\n\n\nDiode idéale\n\n\n\n\nfermée : \\(v_D = 0\\) et \\(i_D \\geq 0\\) ;\nouverte : \\(i_D = 0\\) et \\(v_D \\leq 0\\).\n\nLe courant ne peut pas être négatif ; la tension ne peut pas être positive.\n\n\n\n\n2.2.2 Redressement simple alternance\nUne diode en série entre une source sinusoïdale \\(v = \\hat V\\sin\\theta\\) et une charge.\n\n\n\nRedresseur simple alternance sur charge résistive.\n\n\nCharge résistive. La diode conduit lorsque \\(v&gt;0\\) : \\(u = \\max(v, 0)\\), de valeur moyenne \\(\\left\\langle u \\right\\rangle = \\hat V/\\pi\\).\nCharge R-L. L’inductance retarde l’annulation du courant : la diode reste passante au-delà de \\(\\theta=\\pi\\), jusqu’à l’angle d’extinction \\(\\theta_e\\) où \\(i\\) s’annule ; la tension \\(u\\) devient négative sur \\([\\pi,\\theta_e]\\) et la valeur moyenne diminue. Une diode de roue libre en parallèle sur la charge supprime ces portions négatives.\nCharge R-C (filtrage capacitif). Le condensateur se charge au voisinage de la crête, puis se décharge dans la résistance quand la diode est bloquée : la tension est lissée, et d’autant plus que \\(RC\\omega\\) est grand. En contrepartie, le courant n’est prélevé que par impulsions brèves et intenses.\n\n\n\nRedressement simple alternance : tension de sortie \\(u\\) (bleu) et, pour la charge R-L, courant \\(i\\) (rouge, normalisé par \\(\\hat V/Z\\)).\n\n\n\n\n2.2.3 Redressement double alternance : pont de Graetz monophasé (PD2)\n\n\n\n\n\n\nFigure 8: Pont de Graetz monophasé débitant un courant continu \\(I_{dc}\\) (charge fortement inductive).\n\n\n\nLe pont comporte un groupe de diodes à cathode commune (\\(D_1\\), \\(D_3\\)) et un groupe à anode commune (\\(D_4\\), \\(D_2\\)). Les règles de conduction se déduisent du comportement de la diode :\n\n\n\n\n\n\nRègles de conduction d’un pont de diodes\n\n\n\n\ndans le groupe à cathode commune, conduit la diode dont l’anode est au potentiel le plus élevé ;\ndans le groupe à anode commune, conduit la diode dont la cathode est au potentiel le plus bas.\n\n\n\nOn en déduit \\(u = |v|\\), de valeur moyenne \\(\\left\\langle u \\right\\rangle = 2\\hat V/\\pi\\).\nCourant absorbé et facteur de puissance. On suppose la charge suffisamment inductive pour que \\(I_{dc}\\) soit constant. Le courant prélevé sur le réseau est alors un créneau \\(\\pm I_{dc}\\) en phase avec \\(v\\) : il n’est pas sinusoïdal ! On définit le facteur de puissance \\[f_p = \\frac{P}{S}, \\qquad P = \\left\\langle v\\,i \\right\\rangle, \\qquad S = V_{\\mathrm{eff}}\\, I_{\\mathrm{eff}}.\\] Ici \\(I_{\\mathrm{eff}} = I_{dc}\\), \\(V_{\\mathrm{eff}} = \\hat V/\\sqrt2\\) et \\(P = \\left\\langle u \\right\\rangle I_{dc} = \\frac{2}{\\pi}\\hat V I_{dc}\\), donc\n\n\n\n\n\n\nFacteur de puissance du PD2 (courant lissé)\n\n\n\n\\[f_p = \\frac{\\frac{2}{\\pi}\\hat V I_{dc}}{\\frac{\\hat V}{\\sqrt2} I_{dc}} = \\frac{2\\sqrt2}{\\pi} \\approx 0{,}90 &lt; 1.\\]\n\n\nBien que le courant soit en phase avec la tension (\\(\\cos\\varphi_1 = 1\\)), le facteur de puissance est inférieur à 1 à cause des harmoniques de courant. On introduit pour cela la puissance déformante \\(D\\) : \\(S^2 = P^2 + Q^2 + D^2\\). En régime sinusoïdal \\(D=0\\) ; plus généralement \\(f_p = \\cos\\varphi_1/\\sqrt{1+\\mathrm{THD}_i^2}\\).\n\n\n2.2.4 Redressement triphasé : pont PD3\n\n\n\nPont de Graetz triphasé (PD3).\n\n\nLes règles de conduction sont les mêmes : la diode du haut conduit sur la phase de tension simple la plus élevée, celle du bas sur la phase la plus basse. La tension redressée est donc \\[u = \\max(v_A, v_B, v_C) - \\min(v_A,v_B,v_C),\\] c’est-à-dire l’enveloppe supérieure des six tensions composées \\(\\pm u_{AB}, \\pm u_{BC}, \\pm u_{CA}\\). Chaque tension composée est « sélectionnée » pendant \\(\\pi/3\\), autour de sa crête.\n\n\n\n\n\n\nFigure 9: PD3 à diodes : les six tensions composées (gris) et la tension redressée \\(u\\) (bleu).\n\n\n\nTension moyenne. En notant \\(U\\) la valeur efficace des tensions composées (\\(\\hat U = U\\sqrt2\\)), et en centrant l’origine sur une crête : \\[\\left\\langle u \\right\\rangle = \\frac{3}{\\pi}\\int_{-\\pi/6}^{\\pi/6}\\hat U\\cos\\theta\\,\\mathrm{d}\\theta = \\frac{3\\hat U}{\\pi}\\Big[\\sin\\theta\\Big]_{-\\pi/6}^{\\pi/6} = \\frac{3\\hat U}{\\pi}\\cdot 2\\sin\\frac{\\pi}{6}.\\]\n\n\n\n\n\n\nPD3 à diodes\n\n\n\n\\[\\left\\langle u \\right\\rangle = \\frac{3\\hat U}{\\pi} = \\frac{3\\sqrt2}{\\pi}U \\approx 1{,}35\\, U.\\]\n\n\nL’ondulation est faible (six « bosses » par période, d’où l’appellation redresseur hexaphasé).\nContraintes sur les diodes. - tension inverse maximale : la tension composée maximale, \\(\\hat U = U\\sqrt2\\) (à identifier sur le schéma : une diode bloquée du groupe haut est soumise à la différence entre son anode et la cathode commune) ;\n\ncourant : chaque diode conduit \\(I_{dc}\\) pendant un tiers de la période, soit un courant moyen \\(I_{dc}/3\\) et efficace \\(I_{dc}/\\sqrt3\\).\n\nCourants de ligne. Le courant dans la phase A vaut \\(+I_{dc}\\) quand \\(D_1\\) conduit, \\(-I_{dc}\\) quand \\(D_4\\) conduit, 0 sinon : créneaux de largeur \\(2\\pi/3\\). On en déduit \\(I_{\\mathrm{eff}} = I_{dc}\\sqrt{2/3}\\) et un facteur de puissance \\(f_p = 3/\\pi \\approx 0{,}955\\)."
+  },
+  {
+    "objectID": "cours.html#redressement-commandé",
+    "href": "cours.html#redressement-commandé",
+    "title": "Électronique de puissance",
+    "section": "2.3 Redressement commandé",
+    "text": "2.3 Redressement commandé\n\n2.3.1 Principe\nOn remplace les diodes par des composants dont on peut retarder la fermeture par rapport à l’instant de conduction naturelle (celui où une diode s’amorcerait). Ce retard est l’angle de retard à l’amorçage \\(\\psi\\). On retrouve l’idée de la commande décalée des onduleurs : on décale le chronogramme de conduction pour régler la valeur moyenne.\n\n\n2.3.2 Composant : le thyristor\n\n\nLe thyristor est une « diode commandée à la fermeture » :\n\nil bloque les tensions positives et négatives ;\nil s’amorce lorsque \\(v_T &gt; 0\\) et qu’une impulsion de courant est envoyée sur sa gâchette ;\nil se bloque spontanément, comme une diode, lorsque son courant s’annule.\n\n\n\n\n\n\n\nRègle de conduction\n\n\n\nUn thyristor non commandé est un interrupteur ouvert. Une fois sa gâchette activée (et tant que \\(v_T&gt;0\\) à cet instant), il se comporte comme une diode : on applique les mêmes règles que pour les ponts de diodes.\n\n\n\n\n2.3.3 Pont PD3 à thyristors\nOn reprend le pont PD3 en remplaçant les six diodes par des thyristors \\(T_1\\) à \\(T_6\\), chacun amorcé avec le retard \\(\\psi\\) par rapport à sa commutation naturelle. Avec \\(I_{dc}\\) constant, chaque tension composée reste appliquée pendant \\(\\pi/3\\), mais sur l’intervalle \\([-\\pi/6+\\psi, \\pi/6+\\psi]\\) (origine sur sa crête).\n\n\n\n\n\n\nFigure 10: PD3 à thyristors, retard à l’amorçage \\(\\psi = \\pi/4\\) : tension redressée et sa valeur moyenne.\n\n\n\nTension moyenne. \\[\\left\\langle u \\right\\rangle = \\frac{3}{\\pi}\\int_{-\\pi/6+\\psi}^{\\pi/6+\\psi}\\hat U\\cos\\theta\\,\\mathrm{d}\\theta = \\frac{3\\hat U}{\\pi}\\left[\\sin\\!\\left(\\frac{\\pi}{6}+\\psi\\right) - \\sin\\!\\left(-\\frac{\\pi}{6}+\\psi\\right)\\right] = \\frac{3\\hat U}{\\pi}\\cdot 2\\sin\\frac{\\pi}{6}\\cos\\psi,\\] en utilisant \\(\\sin a - \\sin b = 2\\cos\\frac{a+b}{2}\\sin\\frac{a-b}{2}\\).\n\n\n\n\n\n\nPD3 à thyristors\n\n\n\n\\[\\left\\langle u \\right\\rangle = \\frac{3\\hat U}{\\pi}\\cos\\psi \\approx 1{,}35\\, U\\cos\\psi.\\]\n\n\n\n\n\n\n\n\nExpérimenter : pont PD3 à thyristors\n\n\n\n\nviewof psi_deg = Inputs.range([0, 180], {value: 30, step: 1, label: \"Retard à l'amorçage ψ (°)\"})\n\n\n\n\n\n\n\n{\n  const psi = psi_deg * PI / 180;\n  const vk = (x, k) =&gt; Math.sin(x - 2 * PI * k / 3);          // tensions simples / V̂\n  const sel = (x) =&gt; { const y = x - psi; const v = [0, 1, 2].map(k =&gt; vk(y, k));\n    return [v.indexOf(Math.max(...v)), v.indexOf(Math.min(...v))]; };\n  const xs = linspace(0, 2 * PI, 1441);\n  const rows = xs.map(x =&gt; { const [h, l] = sel(x); return {t: x / PI, u: vk(x, h) - vk(x, l),\n     iA: h === 0 ? 1 : (l === 0 ? -1 : 0), vA: vk(x, 0)}; });\n  const lines = [];\n  for (let k = 0; k &lt; 6; k++) xs.forEach(x =&gt; lines.push({t: x / PI, k, y: Math.sqrt(3) * Math.cos(x - k * PI / 3)}));\n  const mean = 3 * Math.sqrt(3) / PI * Math.cos(psi);\n  const w = Math.min(width, maxW);\n  const ax = {ticks: piTicks, tickFormat: piFormat, label: null};\n  const p1 = Plot.plot({style: pstyle, width: w * 0.62, height: 230 * hs, marginLeft: 50 * (isSlides ? 1.4 : 1), x: ax, y: {domain: [-1.9, 1.9], label: \"u / V̂\", grid: true},\n    marks: [Plot.line(lines, {x: \"t\", y: \"y\", z: \"k\", stroke: colG, strokeOpacity: 0.5}), Plot.ruleY([0]),\n      Plot.line(rows, {x: \"t\", y: \"u\", stroke: colE, strokeWidth: 2.5}),\n      Plot.ruleY([mean], {stroke: colI, strokeDasharray: \"6,4\", strokeWidth: 2})]});\n  const p2 = Plot.plot({style: pstyle, width: w * 0.62, height: 140 * hs, marginLeft: 50 * (isSlides ? 1.4 : 1), x: ax, y: {domain: [-1.3, 1.3], label: \"v_A, i_A\"},\n    marks: [Plot.ruleY([0]), Plot.line(rows, {x: \"t\", y: \"vA\", stroke: colE, strokeWidth: 1.5}),\n      Plot.line(rows, {x: \"t\", y: \"iA\", stroke: colI, strokeWidth: 2.5, curve: \"step-after\"})]});\n  const cosc = linspace(0, PI, 181).map(p =&gt; ({p: p * 180 / PI, c: Math.cos(p)}));\n  const p3 = Plot.plot({style: pstyle, width: w * 0.33, height: 230 * hs, marginLeft: 45 * (isSlides ? 1.4 : 1), x: {label: \"ψ (°)\", ticks: [0, 90, 180]}, y: {label: \"⟨u⟩ / (1,35 U)\", domain: [-1.05, 1.05], grid: true},\n    marks: [Plot.rectY([{a: 0, b: 90, c: colE}, {a: 90, b: 180, c: colI}], {x1: \"a\", x2: \"b\", y1: -1.05, y2: 1.05, fill: \"c\", fillOpacity: 0.07}),\n      Plot.ruleY([0]), Plot.line(cosc, {x: \"p\", y: \"c\", stroke: colE}),\n      Plot.dot([{p: psi_deg, c: Math.cos(psi)}], {x: \"p\", y: \"c\", r: 6, fill: colI}),\n      Plot.text([{p: 45, c: -0.5, t: \"redresseur\"}, {p: 135, c: 0.5, t: \"onduleur\"}], {x: \"p\", y: \"c\", text: \"t\", fontSize: 11, fill: \"#555\"})]});\n  return html`&lt;div style=\"display:flex;flex-wrap:wrap;gap:0.5em;align-items:flex-start\"&gt;&lt;div&gt;${p1}${p2}&lt;/div&gt;${p3}&lt;/div&gt;\n   &lt;div style=\"font-size:0.9em\"&gt;⟨u⟩ = 1,35 U cos ψ = &lt;b&gt;${fmt(Math.cos(psi) * 1.35)} U&lt;/b&gt; &nbsp;·&nbsp;\n   ${psi_deg &gt; 90 ? html`&lt;span style=\"color:${colI}\"&gt;ψ &gt; 90° : P &lt; 0, fonctionnement en onduleur assisté&lt;/span&gt;` : \"P &gt; 0 : fonctionnement en redresseur\"}&lt;/div&gt;`;\n}\n\n\n\n\n\n\n\n\nFonctionnement en onduleur assisté. Pour \\(\\psi &gt; \\pi/2\\), \\(\\left\\langle u \\right\\rangle &lt; 0\\) alors que \\(I_{dc} &gt; 0\\) : la puissance \\(P = \\left\\langle u \\right\\rangle I_{dc}\\) est négative, l’énergie passe du côté continu vers le réseau alternatif. Ce fonctionnement exige une source continue capable de fournir de la puissance (machine à courant continu en freinage, autre station HVDC) ; il est dit « assisté » (ou « non autonome ») car les commutations restent imposées par les tensions du réseau. En pratique, on limite \\(\\psi\\) à environ 150° pour laisser aux thyristors le temps de se bloquer.\n\n\n\n\n\n\nPour aller plus loin\n\n\n\n\n\nPuissance réactive et empiètement. Le fondamental du courant de ligne est déphasé de \\(\\psi\\) par rapport à la tension simple correspondante : le redresseur commandé consomme de la puissance réactive \\(Q = P\\tan\\psi\\), d’autant plus que \\(\\psi\\) est grand ; son facteur de puissance vaut \\(f_p = \\frac{3}{\\pi}\\cos\\psi\\).\nPar ailleurs, les inductances de ligne \\(L\\) empêchent le courant de passer instantanément d’un thyristor à l’autre : pendant un intervalle d’empiètement, deux thyristors d’un même groupe conduisent simultanément. Il en résulte une chute de tension moyenne \\(\\Delta U = \\frac{3L\\omega}{\\pi}I_{dc}\\), qui s’ajoute à l’expression précédente."
+  },
+  {
+    "objectID": "cours.html#sec-fourier",
+    "href": "cours.html#sec-fourier",
+    "title": "Électronique de puissance",
+    "section": "Rappels sur les séries de Fourier",
+    "text": "Rappels sur les séries de Fourier\nUn signal \\(s(\\theta)\\) périodique de période \\(2\\pi\\) se décompose en \\[s(\\theta) = a_0 + \\sum_{n\\geq1}\\left(a_n\\cos n\\theta + b_n\\sin n\\theta\\right), \\quad a_n = \\frac{1}{\\pi}\\int_0^{2\\pi}s\\cos n\\theta\\,\\mathrm{d}\\theta,\\quad b_n = \\frac{1}{\\pi}\\int_0^{2\\pi}s\\sin n\\theta\\,\\mathrm{d}\\theta.\\]\nSymétries utiles. - signal impair : \\(a_n = 0\\) ;\n\nsymétrie de demi-onde, \\(s(\\theta+\\pi) = -s(\\theta)\\) : seuls les harmoniques impairs existent ;\nles deux à la fois (symétrie de quart d’onde) : \\(b_n = \\frac{4}{\\pi}\\int_0^{\\pi/2}s(\\theta)\\sin n\\theta\\,\\mathrm{d}\\theta\\) pour \\(n\\) impair.\n\nCréneau d’amplitude \\(E\\). \\[b_n = \\frac{4}{\\pi}\\int_0^{\\pi/2}E\\sin n\\theta\\,\\mathrm{d}\\theta = \\frac{4E}{n\\pi}\\quad (n\\text{ impair}).\\]\nCréneau décalé (palier nul de largeur \\(\\beta\\)). \\[b_n = \\frac{4}{\\pi}\\int_{\\beta/2}^{\\pi/2}E\\sin n\\theta\\,\\mathrm{d}\\theta = \\frac{4E}{n\\pi}\\cos\\frac{n\\beta}{2}\\quad (n\\text{ impair}).\\]\n\n\n\nSpectres comparés du créneau pleine onde et du créneau décalé de \\(\\beta=\\pi/3\\).\n\n\nValeur efficace. Égalité de Parseval : \\(S_{\\mathrm{eff}}^2 = a_0^2 + \\frac12\\sum_{n\\geq1}\\left(a_n^2+b_n^2\\right)\\)."
+  },
+  {
+    "objectID": "cours.html#formulaire",
+    "href": "cours.html#formulaire",
+    "title": "Électronique de puissance",
+    "section": "Formulaire",
+    "text": "Formulaire\n\n\n\nGrandeur\nExpression\n\n\n\n\nPont complet, pleine onde\n\\(\\hat V_1 = \\frac{4E}{\\pi}\\), \\(\\mathrm{THD}\\approx48\\,\\%\\)\n\n\nPont complet, commande décalée\n\\(\\hat V_n = \\frac{4E}{n\\pi}\\cos\\frac{n\\beta}{2}\\)\n\n\nDemi-pont, pleine onde\n\\(\\hat V_1 = \\frac{2E}{\\pi}\\)\n\n\nTriphasé pleine onde\n\\(\\hat U_1 = \\frac{2\\sqrt3E}{\\pi}\\), \\(\\hat V_1 = \\frac{2E}{\\pi}\\), \\(v_{NM} = \\pm\\frac{E}{6}\\)\n\n\nMLI (monophasé / par bras)\n\\(\\left\\langle v_s \\right\\rangle = mE\\sin\\omega t\\) / \\(\\left\\langle v_{AM} \\right\\rangle = m\\frac{E}{2}\\sin\\omega t\\)\n\n\nÉchange réseau\n\\(P = \\frac{V_{ac}V_{\\mathrm{grid}}}{X}\\sin\\delta\\)\n\n\nTHD\n\\(S_{\\mathrm{eff}}^2 = (1+\\mathrm{THD}^2)S_1^2\\)\n\n\nPD2\n\\(\\left\\langle u \\right\\rangle = \\frac{2\\hat V}{\\pi}\\), \\(f_p = \\frac{2\\sqrt2}{\\pi}\\)\n\n\nPD3 à diodes\n\\(\\left\\langle u \\right\\rangle = \\frac{3\\sqrt2}{\\pi}U\\approx1{,}35\\,U\\), \\(f_p = \\frac{3}{\\pi}\\)\n\n\nPD3 à thyristors\n\\(\\left\\langle u \\right\\rangle = 1{,}35\\,U\\cos\\psi\\)"
+  },
+  {
+    "objectID": "presentation-en.html#credits",
+    "href": "presentation-en.html#credits",
+    "title": "Power electronics",
+    "section": "Credits",
+    "text": "Credits\n\nAuthor: T. Cherrière, with extensive help from Claude (Anthropic)\nBased on handwritten lecture notes and on the course by Marc Petit\nAnimations and interactive widgets inspired by Paul Falstad’s simulators: falstad.com"
+  },
+  {
+    "objectID": "presentation-en.html#outline",
+    "href": "presentation-en.html#outline",
+    "title": "Power electronics",
+    "section": "Outline",
+    "text": "Outline\n\nPI = Math.PI\nlinspace = (a, b, n) =&gt; Array.from({length: n}, (_, i) =&gt; a + (b - a) * i / (n - 1))\nwrap2pi = (x) =&gt; ((x % (2 * PI)) + 2 * PI) % (2 * PI)\ncolE = \"#1F5FA8\"\ncolI = \"#C0392B\"\ncolF = \"#2E8B57\"\ncolG = \"#A0A0A0\"\nfmt = (x, d = 2) =&gt; x.toLocaleString(\"fr-FR\", {minimumFractionDigits: d, maximumFractionDigits: d})\npiTicks = [0, 0.5, 1, 1.5, 2]\nisSlides = document.querySelector(\".reveal\") !== null\nhs = isSlides ? 1.3 : 1\nmaxW = isSlides ? 1180 : 900\npstyle = isSlides ? {fontSize: \"15px\"} : {fontSize: \"11px\"}\npiFormat = (t) =&gt; ({0: \"0\", 0.5: \"π/2\", 1: \"π\", 1.5: \"3π/2\", 2: \"2π\"})[t] ?? \"\"\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  ≈ 10 min\n  DC → AC · ≈ 1 h 30 + break\n  AC → DC · ≈ 1 h 05"
+  },
+  {
+    "objectID": "presentation-en.html#static-converters",
+    "href": "presentation-en.html#static-converters",
+    "title": "Power electronics",
+    "section": "Static converters",
+    "text": "Static converters"
+  },
+  {
+    "objectID": "presentation-en.html#static-converters-1",
+    "href": "presentation-en.html#static-converters-1",
+    "title": "Power electronics",
+    "section": "Static converters",
+    "text": "Static converters\n\n\n  \n  \n    \n  \n\n  \n  \n    \n    DC=\n    U₁\n    \n    DC=\n    U₂ ≠ U₁\n    \n    DC-DC converter\n    previous lecture\n  \n\n  \n  \n    \n    AC~\n    V₂, f₂\n    \n    Inverter\n  \n\n  \n  \n    \n    AC~\n    V₁, f₁\n    \n    Rectifier\n  \n\n  \n  \n    AC controller: f₁ = f₂\n    \n    \n    Cycloconverter:\n    f₁ ≠ f₂\n  \n\n\n\nSemiconductor switches + passive components, no moving parts\n\n\nGoal: shape the electrical energy with the highest efficiency\n\n\n\nAC → AC at variable frequency: in practice we almost always go through a DC bus (rectifier + inverter), for example in variable speed drives. On the figure: the two bottom arrows (AC voltage controller, cycloconverter) and the rectifier-then-inverter path both go from the same grid 1 to the same grid 2; the latter therefore replaces the former.\nAC voltage controller: same frequency at input and output, only the RMS value changes. Still common for heating, lighting, soft starters and reactive power compensation.\nCycloconverter: niche use, very high power at very low speed (gearless mining mills)."
+  },
+  {
+    "objectID": "presentation-en.html#sources",
+    "href": "presentation-en.html#sources",
+    "title": "Power electronics",
+    "section": "Sources",
+    "text": "Sources"
+  },
+  {
+    "objectID": "presentation-en.html#electrical-sources",
+    "href": "presentation-en.html#electrical-sources",
+    "title": "Power electronics",
+    "section": "Electrical sources",
+    "text": "Electrical sources\n\n\nVoltage source (DC or AC)\n\n  \n    \n    \n  \n  \n    \n    \n    \n    \n    \n    \n    \n    \n  \n  v\n  v\n  v\n  v\n  +C\n  idealbatterycapacitorgrid (AC)\n\n\nthe voltage is imposed, whatever the current\nin practice: capacitor in parallel\nnever short-circuit it\n\n\n\nCurrent source\n\n  \n    \n    \n  \n  \n    \n    \n    \n    \n    \n    \n  \n  i\n  i\n  i\n  LRL\n  idealinductormachine (R-L)\n\n\nthe current cannot change abruptly\nin practice: inductor in series\nnever open it"
+  },
+  {
+    "objectID": "presentation-en.html#switches",
+    "href": "presentation-en.html#switches",
+    "title": "Power electronics",
+    "section": "Switches",
+    "text": "Switches"
+  },
+  {
+    "objectID": "presentation-en.html#switches-the-diode",
+    "href": "presentation-en.html#switches-the-diode",
+    "title": "Power electronics",
+    "section": "Switches: the diode",
+    "text": "Switches: the diode\n\n\n\n\n  \n    \n    \n  \n  \n  \n    \n    \n  \n  AK\n  i\n  v\n  \n  \n  A: anode · K: cathode\n  \n  v\n  i\n  \n  off\n  on\n  −VRRM\n\n\n\nControl: none\n\nturns on by itself as soon as \\(v\\) tends to become positive\nturns off by itself when \\(i\\) falls to zero\n\n\nMaximum ratings\n\n\n\nQuantity\nSymbol\nDefinition\n\n\n\n\nReverse voltage\nVR, VRRM\nmaximum between cathode and anode\n\n\nForward current\nIF\nmaximum continuous\n\n\nIF(pulse), IFSM\nmaximum pulsed\n\n\nThermal resistance\nRth(j-c)\njunction to case\n\n\nJunction temperature\nTj\nmaximum in operation\n\n\nStorage temperature\nTstg\nallowed range, unpowered"
+  },
+  {
+    "objectID": "presentation-en.html#switches-the-thyristor",
+    "href": "presentation-en.html#switches-the-thyristor",
+    "title": "Power electronics",
+    "section": "Switches: the thyristor",
+    "text": "Switches: the thyristor\n\n\n\n\n  \n    \n    \n  \n  \n  \n    \n    \n  \n  AK\n  i\n  v\n  \n  \n  G\n  A: anode · K: cathode · G: gate\n  \n  v\n  i\n  \n  off\n  on\n  \n  \n    \n    pulse iG\n  \n  −VRRM\n  VDRM\n\n\n\n\nControl: turn-on only\n\nturn-on: \\(v&gt;0\\) and a current pulse \\(i_G\\) on the gate\nturn-off: spontaneous, when \\(i\\) falls to zero\n\n\n\nMaximum ratings\n\n\n\nQuantity\nSymbol\nDefinition\nExample\n\n\n\n\nVoltage\nVRRM\nrepetitive reverse\n—\n\n\nVDRM\nrepetitive forward (off-state)\n—\n\n\nForward current\nIT(AV)\naverage (half-wave, R load)\n1045 A\n\n\nIT(RMS)\nRMS\n1641 A\n\n\nIT\ncontinuous DC\n1450 A\n\n\nTemperature\nTj\njunction, in operation\n—\n\n\n\n\nExample: power thyristor, Tcase = 60 °C, double-side cooled. Single-side cooled: 675 A, 1060 A and 862 A. Cooling sets the allowed current."
+  },
+  {
+    "objectID": "presentation-en.html#switches-the-igbt",
+    "href": "presentation-en.html#switches-the-igbt",
+    "title": "Power electronics",
+    "section": "Switches: the IGBT",
+    "text": "Switches: the IGBT\n\n\n\n\n  \n    \n    \n  \n  \n  \n    \n    \n    \n  \n  CE\n  i\n  v\n  \n  \n  G\n  C: collector · E: emitter · G: gate\n  \n  v\n  i\n  off\n  on\n  \n  \n    \n    \n    turn-on\n    turn-off\n  \n  VCES\n  reverse breakdown\n\n\n\n\nControl: turn-on and turn-off\n\ninsulated gate, voltage-controlled\non: \\(v_{GE} \\approx 15\\) V · off: \\(v_{GE} \\leq 0\\)\n\n\n\nMaximum ratings\n\n\n\nQuantity\nSymbol\nDefinition\nExample\n\n\n\n\nVoltage\nVCES\ncollector-emitter, off-state\n600 V\n\n\nCurrent\nIC\ncontinuous DC\n250 A\n\n\nIC(PK)\npeak\n500 A\n\n\nThermal resistance\nRth(j-c)\njunction to case (IGBT / diode)\n108 / 203 °C/kW\n\n\nRth(c-h)\ncase to heatsink, with grease\n15 °C/kW\n\n\nTemperature\nTj\njunction (IGBT / diode)\n150 / 125 °C\n\n\n\n\nExample: 600 V / 250 A IGBT module, with its diode. On-state voltage drop: VCE(sat) ≈ 2.1 V.\n\n\n\nIf \\(v_{CE} &lt; 0\\): no conduction, breakdown at a few tens of volts → antiparallel diode\n\n\nReverse voltage: the collector-side junction (P+ / N−) becomes reverse-biased. It is not designed to block: its withstand voltage is far below V_CES and is usually not given in datasheets. Beyond it, avalanche breakdown, destructive if the energy is not limited.\nDifference with the MOSFET (next slide): the MOSFET conducts in reverse, through its channel or its body diode. The IGBT has no body diode.\nAnimation: moving the « Source » slider below −30 V (order of magnitude) blows up the IGBT. « Replace the IGBT » restores everything. The staging is deliberately exaggerated: in practice the device often ends up short-circuited, sometimes with a ruptured package. Reverse-blocking IGBTs (RB-IGBT) exist, designed to withstand voltage in both directions."
+  },
+  {
+    "objectID": "presentation-en.html#switches-the-mosfet",
+    "href": "presentation-en.html#switches-the-mosfet",
+    "title": "Power electronics",
+    "section": "Switches: the MOSFET",
+    "text": "Switches: the MOSFET\n\n\n\n\n  \n    \n    \n  \n  \n  \n    \n    \n    \n    \n    \n  \n  DS\n  i\n  v\n  \n  \n  \n  G\n  D: drain · S: source · G: gatebody diode\n  \n  v\n  i\n  off\n  on\n  channel orbody diode\n  \n  \n    \n    \n    turn-on\n    turn-off\n  \n  VDSS\n\n\n\n\nControl: turn-on and turn-off\n\ninsulated gate, voltage-controlled\non: \\(v_{GS} \\approx 10\\) to \\(15\\) V · off: \\(v_{GS} = 0\\)\nparasitic body diode, poor performance: high voltage drop, slow turn-off\n\n\n\nKey ratings\n\n\\(V_{DSS}\\): maximum drain-source voltage\n\\(I_D\\): maximum continuous drain current\n\\(R_{DS(on)}\\): on-state resistance"
+  },
+  {
+    "objectID": "presentation-en.html#switches-igbt-with-antiparallel-diode",
+    "href": "presentation-en.html#switches-igbt-with-antiparallel-diode",
+    "title": "Power electronics",
+    "section": "Switches: IGBT with antiparallel diode",
+    "text": "Switches: IGBT with antiparallel diode\n\n\n\n\n  \n    \n    \n  \n  \n  \n    \n    \n    \n    \n  \n  CE\n  i\n  v\n  \n  \n  \n  G\n  C: collector · E: emitter · G: gate\n  \n  v\n  i\n  off\n  diode\n  IGBT\n  \n  \n    \n    \n    turn-on\n    turn-off\n  \n  VCES\n\n\n\n\nControl\n\n\\(i&gt;0\\): the IGBT conducts, controlled\n\\(i&lt;0\\): the diode conducts by itself\n\n\n\nKey ratings\n\nIGBT: \\(V_{CES}\\), \\(I_C\\), \\(V_{CE(sat)}\\)\nfast diode: \\(I_F\\), low \\(Q_{rr}\\)\n\n\n\\(i\\gtrless 0\\), \\(v&gt;0\\): this is the switch of voltage source inverters"
+  },
+  {
+    "objectID": "presentation-en.html#switches-summary",
+    "href": "presentation-en.html#switches-summary",
+    "title": "Power electronics",
+    "section": "Switches: summary",
+    "text": "Switches: summary\n\n\n\n\n\n\n\n\n\n\nDevice\nSymbol\nQuadrants\nTurn-on\nTurn-off\n\n\n\n\nDiode\n\n\n\ni &gt; 0, v &lt; 0\nspontaneous\nspontaneous\n\n\nThyristor\n\n\n\ni &gt; 0, v ≷ 0\ncontrolled\nspontaneous\n\n\nIGBT alone\n\n\n\ni &gt; 0, v &gt; 0\ncontrolled\ncontrolled\n\n\nMOSFET\n\n\n\ni ≷ 0, v &gt; 0\ncontrolled\ncontrolled\n\n\nIGBT + antiparallel diode\n\n\n\ni ≷ 0, v &gt; 0\ncontrolled\ncontrolled\n\n\n\n\nThe choice of device follows from the signs of \\(v\\) and \\(i\\) that the switch must handle."
+  },
+  {
+    "objectID": "presentation-en.html#applications",
+    "href": "presentation-en.html#applications",
+    "title": "Power electronics",
+    "section": "Applications",
+    "text": "Applications"
+  },
+  {
+    "objectID": "presentation-en.html#embedded-applications-the-electric-vehicle",
+    "href": "presentation-en.html#embedded-applications-the-electric-vehicle",
+    "title": "Power electronics",
+    "section": "Embedded applications: the electric vehicle",
+    "text": "Embedded applications: the electric vehicle\n\n\n\n  DC bus\n  Battery400 V\n  DC-DC\n  Three-phaseinverter\n  M3 ~\n  \n  \n  \n\n\n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n  battery (floor)inverter + machine\n\n\n\n\n400 V battery (or even 800 V), DC-DC converter, three-phase inverter → synchronous (common) or induction (rare) traction machine\nReversible converters: when braking, the machine recharges the battery"
+  },
+  {
+    "objectID": "presentation-en.html#stationary-applications-photovoltaics",
+    "href": "presentation-en.html#stationary-applications-photovoltaics",
+    "title": "Power electronics",
+    "section": "Stationary applications: photovoltaics",
+    "text": "Stationary applications: photovoltaics\n\n  \n    \n    \n  \n  \n  \n  \n  \n  panels (DC)\n  \n  \n    \n    DC-DCMPPT\n    measure v and i → maximize P\n    \n  \n  \n  \n    DC bus\n    InverterDC → AC\n    \n    \n    grid (AC)\n    \n    \n  \n  \n  \n    \n    \n    measure grid v and i→ controls Q and the DC bus voltage\n  \n\n\nPanel: direct current, power varies with sunlight\nMPPT DC-DC converter (Maximum Power Point Tracking): keeps the panel at its maximum power point\nInverter: injects a sinusoidal current synchronized with the grid; it controls \\(Q\\) and the DC bus voltage"
+  },
+  {
+    "objectID": "presentation-en.html#stationary-applications-hvdc-links",
+    "href": "presentation-en.html#stationary-applications-hvdc-links",
+    "title": "Power electronics",
+    "section": "Stationary applications: HVDC links",
+    "text": "Stationary applications: HVDC links\n\n  \n  \n  \n  \n    \n    \n    grid 1\n    \n    \n    rectifierthyristor bridge\n  \n  \n  DC cablesIFA 2000: ±270 kV\n  \n  \n    \n    \n    line-commutated inverterthyristor bridge\n    \n    grid 2\n  \n  \n\n\n\n\n\n  \n    \n    \n  \n  \n  \n  costdistance\n  \n  ACDC\n  break-even distance\n  converter stations\n  DC cheaper\n\n\n\n\nMore expensive stations, but lower cost per km: DC wins beyond ≈ 600 to 800 km for overhead lines, ≈ 50 to 100 km for cables\nNo capacitive current in the cable, asynchronous grids\nIFA 2000 (France–England): 2 GW, 70 km including 45 km undersea, thyristors\nINELFE (France–Spain): 2 × 1 GW, ±320 kV, 64.5 km underground, IGBT → \\(Q\\) adjustable independently of \\(P\\)\n\n\n\n\nSources: IFA 2000, RTE and GE Vernova · INELFE, REE and Siemens, T&D World 2015 · break-even distances, Alassi et al., 2019\n\n\nThe chart shows the trend, not actual costs. Orders of magnitude of break-even distances: Alassi et al., HVDC transmission technology review, market trends and future outlook, Renewable and Sustainable Energy Reviews, 2019.\nIFA 2000: https://www.rte-france.com/projets/nos-projets/ifa-1\nWith thyristor bridges, the DC current always keeps the same direction: to reverse the power flow, the voltage is reversed."
+  },
+  {
+    "objectID": "presentation-en.html#single-phase-inverter",
+    "href": "presentation-en.html#single-phase-inverter",
+    "title": "Power electronics",
+    "section": "Single-phase inverter",
+    "text": "Single-phase inverter"
+  },
+  {
+    "objectID": "presentation-en.html#single-phase-full-bridge-inverter",
+    "href": "presentation-en.html#single-phase-full-bridge-inverter",
+    "title": "Power electronics",
+    "section": "Single-phase full-bridge inverter",
+    "text": "Single-phase full-bridge inverter\n\n\nConduction rules\n\nvoltage source \\(E\\): never short-circuit it\nload, current source: never open it\n\n\nIn each leg, one switch on, and only one: \\[K_1 = \\overline{K_4}, \\qquad K_2 = \\overline{K_3}\\]\n\n\n\n\n  \n    \n    \n  \n  \n  \n  E\n  \n  \n  AB\n  \n  load\n  vs\n  i\n  \n  K1\n  K4\n  K3\n  K2\n  \n\n\n\n3 possible states: \\(v_s\\in\\{+E,\\,-E,\\,0\\}\\)"
+  },
+  {
+    "objectID": "presentation-en.html#full-wave-control",
+    "href": "presentation-en.html#full-wave-control",
+    "title": "Power electronics",
+    "section": "Full-wave control",
+    "text": "Full-wave control\n\n\n\nWhich switches?\n\nIn general: IGBT + antiparallel diode (\\(i\\gtrless 0\\), \\(v&gt;0\\))\n\n\nWhich control?\n\n\\(\\beta = 0\\) or \\(\\beta\\neq0\\): the harmonics are not the same → computed below for \\(\\beta=0\\)\n\n\n\nAngle origin: zero crossing of the fundamental of \\(v_s\\). Switching signals shifted by \\(\\pm\\beta/2\\). The harmonic calculation for \\(\\beta\\neq0\\) is deliberately not detailed. The current or the K2/K3 line can also be dragged directly on the timing diagram.\nQuestions to ask: for which values of \\(\\varphi\\) and \\(\\beta\\) does the current in a switch change sign while it is on? With \\(\\beta=0\\) and \\(\\varphi=0\\), it does not change sign."
+  },
+  {
+    "objectID": "presentation-en.html#real-r-l-load",
+    "href": "presentation-en.html#real-r-l-load",
+    "title": "Power electronics",
+    "section": "Real R-L load",
+    "text": "Real R-L load\n\n\n\nFreewheeling phase (\\(D_1D_2\\) or \\(D_3D_4\\)): \\(v_s\\) changes sign, but \\(L\\) imposes continuity of \\(i\\). Transistors conduct in one direction only: the current flows through the diodes and the energy stored in \\(L\\) returns to the source\nWithout diodes: \\(i\\) cut abruptly → large \\(L\\,\\dfrac{\\mathrm{d}i}{\\mathrm{d}t}\\) → destructive overvoltage. Antiparallel diodes are essential\nWhen \\(i\\) crosses zero, the transistors, already gated on, take over spontaneously"
+  },
+  {
+    "objectID": "presentation-en.html#total-harmonic-distortion-thd",
+    "href": "presentation-en.html#total-harmonic-distortion-thd",
+    "title": "Power electronics",
+    "section": "Total Harmonic Distortion (THD)",
+    "text": "Total Harmonic Distortion (THD)\n\nIn French: Taux de Distorsion Harmonique\n\n\\[\\mathrm{THD}(s) = \\frac{\\sqrt{\\sum_{n\\geq2} S_n^2}}{S_1}\n\\qquad\\xrightarrow{\\text{Parseval}}\\qquad\nS_{\\mathrm{eff}}^2 = \\left(1 + \\mathrm{THD}^2\\right) S_1^2\\]\n\n\nJoule losses: \\(P_J = R\\,I_{\\mathrm{eff}}^2 = R\\,(1+\\mathrm{THD}_i^2)\\,I_1^2\\)\nActive power on a sinusoidal source: \\(P = V I_1\\cos\\varphi_1\\) → only the fundamental is useful\n\n\n\n\nWe want the current THD to be as low as possible: filtering, and above all inverter control."
+  },
+  {
+    "objectID": "presentation-en.html#rms-value",
+    "href": "presentation-en.html#rms-value",
+    "title": "Power electronics",
+    "section": "RMS value",
+    "text": "RMS value\n\n\nDefinition (signal \\(s\\) of period \\(T\\))\n\\[S_{\\mathrm{eff}} = \\sqrt{\\frac1T\\int_0^T s^2(t)\\,\\mathrm{d}t}\\]\n\nSquare wave \\(\\pm E\\)\n\\[V_{\\mathrm{eff}}^2 = \\frac1T\\left[\\int_0^{T/2}\\! E^2\\,\\mathrm{d}t + \\int_{T/2}^{T}\\!(-E)^2\\,\\mathrm{d}t\\right]\\]\n\n\n\\[V_{\\mathrm{eff}}^2 = \\frac1T\\left[E^2\\,\\frac T2 + E^2\\,\\frac T2\\right] = E^2\n\\;\\Rightarrow\\; \\boxed{V_{\\mathrm{eff}} = E}\\]\n\n\n\n  \n  \n  +E−Evs\n  T/2Tt\n  \n    \n    E²vs²area = E² × T\n  \n\n\n\nLink with the THD (Parseval)\n\\[S_{\\mathrm{eff}}^2 = S_1^2 + \\sum_{n\\ge2} S_n^2\n\\quad\\Rightarrow\\quad\n\\mathrm{THD} = \\sqrt{\\frac{S_{\\mathrm{eff}}^2}{S_1^2}-1}\\]\nThe fundamental \\(V_1\\) remains to be computed."
+  },
+  {
+    "objectID": "presentation-en.html#fourier-series-decomposition",
+    "href": "presentation-en.html#fourier-series-decomposition",
+    "title": "Power electronics",
+    "section": "Fourier series decomposition",
+    "text": "Fourier series decomposition\n\n\nZero-mean signal\n\\[s(t) = \\sum_{n\\ge1}\\big(a_n\\cos n\\omega t + b_n\\sin n\\omega t\\big)\\]\n\\[a_n = \\frac2T\\int_0^T\\! s(t)\\cos(n\\omega t)\\,\\mathrm{d}t\\]\n\\[b_n = \\frac2T\\int_0^T\\! s(t)\\sin(n\\omega t)\\,\\mathrm{d}t\\]\nRMS value of harmonic \\(n\\)\n\\[S_n = \\sqrt{\\frac{a_n^2+b_n^2}{2}}\\]\n(\\(n=1\\): fundamental)\n\nTricks for computing Fourier coefficients\nOverlay:\nnonesin ωtcos ωtsin 2ωtcos 2ωt\n\n\n\nSymmetry\n\n\nShape\n\n\nCoefficients\n\n\n\n\nOdd\\(s(-t)=-s(t)\\)\n\n\n−T/2T/2\n\n\n\\(a_n=0\\)\\(b_n=\\dfrac4T\\displaystyle\\int_0^{T/2}\\! s\\,\\sin(n\\omega t)\\,\\mathrm{d}t\\)\n\n\n\n\n\nEven\\(s(-t)=s(t)\\)\n\n\n−T/2T/2\n\n\n\\(b_n=0\\)\\(a_n=\\dfrac4T\\displaystyle\\int_0^{T/2}\\! s\\,\\cos(n\\omega t)\\,\\mathrm{d}t\\)\n\n\n\n\n\nHalf-wave symmetry\\(s(t+\\frac T2)=-s(t)\\)\n\n\nT/2Ttt\n\n\n\\(a_n=b_n=0\\) for even \\(n\\)\n\n\n\n\n\nOdd and symmetric about \\(\\frac T4\\)\n\n\nT/4T\n\n\n\\(a_n=0\\); \\(b_n=0\\) for even \\(n\\)odd \\(n\\): \\(b_n=\\dfrac8T\\displaystyle\\int_0^{T/4}\\! s\\,\\sin(n\\omega t)\\,\\mathrm{d}t\\)\n\n\n\n\n\n\n\nShaded areas: interval over which it is enough to integrate. Last case: the even-order \\(b_n\\) are zero, because odd and symmetric about \\(T/4\\) implies half-wave symmetry."
+  },
+  {
+    "objectID": "presentation-en.html#fourier-series-of-the-square-wave",
+    "href": "presentation-en.html#fourier-series-of-the-square-wave",
+    "title": "Power electronics",
+    "section": "Fourier series of the square wave",
+    "text": "Fourier series of the square wave\n\n\n\n  \n  \n  \n  \n  \n  +E−Evsfundamental\n  T/4T/2Tt\n\n\n\n\\(v_s\\) odd → \\(a_n = 0\\)\n\n\n\n\nSymmetric about \\(T/4\\) → \\(b_n = 0\\) for even \\(n\\), and it is enough to integrate over \\([0, T/4]\\), where \\(v_s = E\\)\n\n\n\n\nFundamental\n\n\\[b_1 = \\;\\dots\\]\n\n\n\n\\[\\begin{aligned}\nb_1 &= \\frac8T\\int_0^{T/4}\\! E\\sin(\\omega t)\\,\\mathrm{d}t\n= \\frac{8E}{T}\\left[\\frac{-\\cos\\omega t}{\\omega}\\right]_0^{T/4}\\\\\n&= \\frac{8E}{2\\pi}\\Big(1-\\cos\\frac\\pi2\\Big) = \\frac{4E}{\\pi}\n\\end{aligned}\\]\n\n\nHarmonics (odd \\(n\\))\n\n\\[b_n = \\;\\dots\\]\n\n\n\n\\[b_n = \\frac{8E}{2\\pi n}\\Big(1-\\underbrace{\\cos\\frac{n\\pi}{2}}_{=\\,0}\\Big) = \\frac{4E}{n\\pi}\\]\n\n\nTHD calculation\n\n\\(V_{\\mathrm{eff}} = E\\;\\) and \\(\\;V_1 = \\dfrac{b_1}{\\sqrt2} = \\dfrac{4E}{\\pi\\sqrt2}\\), hence\n\n\\[\\mathrm{THD} = \\;\\dots\\]\n\n\n\\[\\mathrm{THD} = \\sqrt{\\frac{E^2}{V_1^2}-1} = \\sqrt{\\frac{\\pi^2}{8}-1}\\approx 48\\,\\%\\]"
+  },
+  {
+    "objectID": "presentation-en.html#full-wave-summary",
+    "href": "presentation-en.html#full-wave-summary",
+    "title": "Power electronics",
+    "section": "Full-wave: summary",
+    "text": "Full-wave: summary\n\n\n\nVoltage\n\\(V_{\\mathrm{eff}} = E\\), \\(\\;\\hat V_n = \\dfrac{4E}{n\\pi}\\) (odd \\(n\\))\nDecreases as \\(1/n\\)\n\nCurrent\n\\(\\hat I_n = \\dfrac{\\hat V_n}{\\sqrt{R^2+(nL\\omega)^2}}\\)\nThe R-L load filters: decreases asymptotically as \\(1/n^2\\)"
+  },
+  {
+    "objectID": "presentation-en.html#pulse-width-modulation",
+    "href": "presentation-en.html#pulse-width-modulation",
+    "title": "Power electronics",
+    "section": "Pulse width modulation",
+    "text": "Pulse width modulation"
+  },
+  {
+    "objectID": "presentation-en.html#reducing-the-current-thd-pwm",
+    "href": "presentation-en.html#reducing-the-current-thd-pwm",
+    "title": "Power electronics",
+    "section": "Reducing the current THD: PWM",
+    "text": "Reducing the current THD: PWM\n\n\n  \n  \n  \n\n\n\n\nIn full-wave, harmonics 3, 5, 7 of \\(v_s\\) are close to the fundamental: the R-L load filters them poorly\nIncrease \\(L\\)? Heavier, more expensive, and the fundamental of the current decreases too\n\n\n\nPulse Width Modulation (PWM, in French MLI): switch at \\(f_p \\gg f\\) → harmonics are pushed around \\(f_p\\) and its multiples, where the load filters them well\nAs a bonus, the amplitude of the fundamental becomes adjustable. The price: more switching losses"
+  },
+  {
+    "objectID": "presentation-en.html#carrier-based-pwm",
+    "href": "presentation-en.html#carrier-based-pwm",
+    "title": "Power electronics",
+    "section": "Carrier-based PWM",
+    "text": "Carrier-based PWM\n\n\n\nModulating wave \\(m\\cos\\omega t\\), frequency \\(f_m\\): the image of the desired voltage\nCarrier \\(p\\), frequency \\(f_p \\gg f_m\\)\n\n\n\n  \n  modulating\n  carrier\n  \n  +−&gt;\n  \n  not\n  K1, K2 (+E)K3, K4 (−E)\n\n\n\n\n\n\n\nVoltage THD is very poor… but that does not matter: the current THD is what counts!\nJoule losses: \\(P_J = R\\,I_{\\mathrm{eff}}^2 = R\\,(1+\\mathrm{THD}_i^2)\\,I_1^2\\), and \\(\\mathrm{THD}_i\\) decreases as \\(f_p\\) increases\n\n\n\nBipolar PWM: both legs switch together, as in full-wave. Driving the two legs with opposite modulating waves (unipolar PWM), \\(v_s\\) also takes the value 0 and harmonics are pushed around \\(2f_p\\).\nThe button allows a direct comparison with full-wave, for the same load. Point out: for a low \\(f_p/f\\) ratio, PWM does worse than full-wave."
+  },
+  {
+    "objectID": "presentation-en.html#modele-moyen",
+    "href": "presentation-en.html#modele-moyen",
+    "title": "Power electronics",
+    "section": "Average model of the PWM inverter",
+    "text": "Average model of the PWM inverter\n\n\n\nExact model: every switching event is followed. Cumbersome to handle and slow to simulate\nAverage model: averaged over one carrier period. Enough for control\n\n\n\nOver one period \\(T_p\\): inverter = DC-DC converter (see previous lecture), \\(v_s=+E\\) during \\(\\alpha T_p\\), \\(-E\\) otherwise\n\\[\\langle v_s\\rangle_{T_p} = \\alpha E - (1-\\alpha)E = (2\\alpha-1)E\\]\n\n\nModulating wave \\(m\\cos\\omega t\\), triangular carrier of amplitude 1: \\(\\alpha = \\dfrac{1+m\\cos\\omega t}{2}\\), hence\n\\[\\langle v_s\\rangle_{T_p} = mE\\cos\\omega t \\qquad (0\\le m\\le1)\\]\n\n\nOn the scale of \\(T\\), the PWM inverter is a sinusoidal voltage source with adjustable amplitude, frequency and phase. Harmonics are pushed around \\(f_p\\) and its multiples.\n\n\nGoing further: if \\(m&gt;1\\) (overmodulation), switching events disappear, the fundamental is no longer proportional to \\(m\\) and low-order harmonics reappear. In practice, a dead time separates the switching of the two switches of a leg: see the appendix."
+  },
+  {
+    "objectID": "presentation-en.html#half-bridge-and-three-phase-inverter",
+    "href": "presentation-en.html#half-bridge-and-three-phase-inverter",
+    "title": "Power electronics",
+    "section": "Half bridge and three-phase inverter",
+    "text": "Half bridge and three-phase inverter"
+  },
+  {
+    "objectID": "presentation-en.html#variant-the-half-bridge",
+    "href": "presentation-en.html#variant-the-half-bridge",
+    "title": "Power electronics",
+    "section": "Variant: the half bridge",
+    "text": "Variant: the half bridge\n\n\n\nA single leg (\\(K_1 = \\overline{K_4}\\)), two \\(E/2\\) sources with midpoint M: half the switches, but half the voltage (\\(\\hat V_1 = \\frac{2E}{\\pi}\\))\nM is not necessarily connected to ground: it is our potential reference for calculations\nOnly 2 states left: \\(v_s\\in\\{+E/2,\\,-E/2\\}\\). \\(v_s=0\\) would require opening the load, often inductive (current source): forbidden\n\n\n\nIn practice, the midpoint is often obtained with two capacitors in series on the DC bus, which play the role of the two \\(E/2\\) sources."
+  },
+  {
+    "objectID": "presentation-en.html#three-phase-full-wave-inverter---leg-voltage",
+    "href": "presentation-en.html#three-phase-full-wave-inverter---leg-voltage",
+    "title": "Power electronics",
+    "section": "Three-phase full-wave inverter - leg voltage",
+    "text": "Three-phase full-wave inverter - leg voltage\n\n\nThree half bridges on the midpoint source M: leg A (\\(K_1, K_4\\)), B (\\(K_2, K_5\\)), C (\\(K_3, K_6\\))\n\n\n\n\n\nBalanced star-connected load, neutral N not connected to M: three sinusoidal current sources\n\n\n\nTiming: \\(K_1\\) on when \\(i_A&gt;0\\), \\(K_4\\) when \\(i_A&lt;0\\)\n\n\n\n\nHence \\(v_{AM}=\\pm\\frac E2\\). \\(v_{BM}\\), \\(v_{CM}\\): same square wave, shifted by \\(\\frac{2\\pi}3\\) and \\(\\frac{4\\pi}3\\)"
+  },
+  {
+    "objectID": "presentation-en.html#three-phase-inverter-line-to-line-voltages",
+    "href": "presentation-en.html#three-phase-inverter-line-to-line-voltages",
+    "title": "Power electronics",
+    "section": "Three-phase inverter: line-to-line voltages",
+    "text": "Three-phase inverter: line-to-line voltages\n\n\n\n\\(u_{AB} = v_{AM}-v_{BM} \\in \\{-E,\\,0,\\,+E\\}\\): the line-to-line voltage has three levels, with zero steps of width \\(\\pi/3\\)\n\n\n\nDifference with the single-phase half bridge, which only has 2 states (\\(\\pm E/2\\)): between two legs, the state \\(u_{AB}=0\\) is back, as with the H bridge"
+  },
+  {
+    "objectID": "presentation-en.html#fondamental-u",
+    "href": "presentation-en.html#fondamental-u",
+    "title": "Power electronics",
+    "section": "Fundamental of the line-to-line voltage",
+    "text": "Fundamental of the line-to-line voltage\n\n\n\n  \n  \n  \n  \n  \n  +E−EuABfundamental\n  T/6T/4T/2Tt\n\n\n\nChange of origin to the centre of the step (a simple shift: same amplitudes)\nWith this origin, \\(u_{AB}\\) is even → \\(b_n = 0\\)\n\n\n\n\nHalf-wave symmetry (shift by \\(T/2\\)): \\(u(t+\\frac T2) = -u(t)\\) → \\(a_n = 0\\) for even \\(n\\), and it is enough to integrate over \\([0, T/4]\\), where \\(u = E\\) up to \\(T/6\\), then \\(0\\)\n\n\n\n\nFundamental\n\n\\[a_1 = \\;\\dots\\]\n\n\n\n\\[\\begin{aligned}\na_1 &= \\frac8T\\int_0^{T/6}\\! E\\cos(\\omega t)\\,\\mathrm{d}t\n= \\frac{8E}{T}\\left[\\frac{\\sin\\omega t}{\\omega}\\right]_0^{T/6}\\\\\n&= \\frac{8E}{2\\pi}\\,\\sin\\frac\\pi3 = \\frac{2\\sqrt3\\,E}{\\pi} \\approx 1.10\\,E\n\\end{aligned}\\]\n\n\nHarmonics (odd \\(n\\))\n\n\\[a_n = \\;\\dots\\]\n\n\n\n\\[a_n = \\frac{4E}{n\\pi}\\,\\sin\\frac{n\\pi}{3} \\quad\\text{: zero for } n \\text{ multiple of } 3\\]\n\n\nTHD calculation\n\\(U_{\\mathrm{eff}} = E\\sqrt{2/3}\\) (\\(\\pm E\\) during \\(2T/3\\)), \\(\\;U_1 = a_1/\\sqrt2 = \\sqrt6\\,E/\\pi\\), hence\n\\[\\mathrm{THD} = \\sqrt{\\frac{U_{\\mathrm{eff}}^2}{U_1^2}-1} = \\sqrt{\\frac{\\pi^2}{9}-1}\\approx 31\\,\\%\\]\n\n\nWhat matters: the THD of \\(v_{AN}\\), which sets the line current"
+  },
+  {
+    "objectID": "presentation-en.html#three-phase-inverter-neutral-voltage",
+    "href": "presentation-en.html#three-phase-inverter-neutral-voltage",
+    "title": "Power electronics",
+    "section": "Three-phase inverter: neutral voltage",
+    "text": "Three-phase inverter: neutral voltage\n\n\n\nPotential reference: M. The neutral N is connected to nothing: its potential floats\nHow to find \\(v_{NM}\\)?\n\n\n\n\n\n\n\nThree loop equations: \\(v_{NM} = v_{NA}+v_{AM}\\), \\(\\;v_{NM} = v_{NB}+v_{BM}\\), \\(\\;v_{NM} = v_{NC}+v_{CM}\\)\n\n\n\n\nAdding the three equations: \\(3\\,v_{NM} = \\left(v_{NA}+v_{NB}+v_{NC}\\right) + \\left(v_{AM}+v_{BM}+v_{CM}\\right)\\)\n\n\n\n\nBalanced load and balanced leg voltages: \\(v_{NA}+v_{NB}+v_{NC} = 0\\)\n\n\n\n\\[v_{NM} = \\frac{v_{AM}+v_{BM}+v_{CM}}{3}\\]"
+  },
+  {
+    "objectID": "presentation-en.html#three-phase-inverter-shape-of-the-neutral-voltage",
+    "href": "presentation-en.html#three-phase-inverter-shape-of-the-neutral-voltage",
+    "title": "Power electronics",
+    "section": "Three-phase inverter: shape of the neutral voltage",
+    "text": "Three-phase inverter: shape of the neutral voltage\n\n\n\\(v_{NM} = \\dfrac{v_{AM}+v_{BM}+v_{CM}}{3}\\), with M as potential reference\n\n\n\n\n\nThere are always two legs on one side and one on the other: \\(v_{NM} = \\pm\\dfrac E6\\). It is not constant: it is a square wave of frequency \\(3f\\)\nIt only contains harmonics of order multiple of 3, common to all three legs"
+  },
+  {
+    "objectID": "presentation-en.html#three-phase-inverter-phase-voltage",
+    "href": "presentation-en.html#three-phase-inverter-phase-voltage",
+    "title": "Power electronics",
+    "section": "Three-phase inverter: phase voltage",
+    "text": "Three-phase inverter: phase voltage\n\n\n\n\\(v_{AN} = v_{AM}-v_{NM}\\): 4 levels (\\(\\pm\\dfrac E3\\), \\(\\pm\\dfrac{2E}3\\), six steps per period), versus 3 for the line-to-line voltage\nHarmonics of order multiple of 3 have disappeared: they have been absorbed by the neutral (\\(v_{NM}\\))\nFundamental \\(\\hat V_1 = \\dfrac{2E}{\\pi}\\) (as \\(v_{AM}\\)), THD \\(\\approx 31\\,\\%\\) (versus 48 % for the square wave): calculation"
+  },
+  {
+    "objectID": "presentation-en.html#fondamental-v",
+    "href": "presentation-en.html#fondamental-v",
+    "title": "Power electronics",
+    "section": "Fundamental and THD of the phase voltage",
+    "text": "Fundamental and THD of the phase voltage\n\n\n\n  \n  \n  \n  \n  \n  2E/3E/3vANfundamental\n  T/12T/4T/2Tt\n\n\n\nChange of origin to the centre of the \\(\\frac{2E}3\\) step, then \\(v_{AN}\\) is even → \\(b_n = 0\\)\n\n\n\n\nHalf-wave symmetry (shift by \\(T/2\\)) → \\(a_n = 0\\) for even \\(n\\); integrate over \\([0, T/4]\\): \\(\\frac{2E}3\\) up to \\(T/12\\), then \\(\\frac E3\\)\n\n\n\n\nSame THD as \\(u_{AB}\\): \\(v_{AN} = \\frac{u_{AB}-u_{CA}}3\\) has the same relative harmonics (\\(6k\\pm1\\))\n\n\n\n\nFundamental\n\n\\[a_1 = \\;\\dots\\]\n\n\n\n\\[\\begin{aligned}\na_1 &= \\frac8T\\left[\\int_0^{T/12}\\!\\frac{2E}3\\cos\\omega t\\,\\mathrm{d}t + \\int_{T/12}^{T/4}\\!\\frac E3\\cos\\omega t\\,\\mathrm{d}t\\right]\\\\\n&= \\frac4\\pi\\left[\\frac{2E}3\\sin\\frac\\pi6 + \\frac E3\\left(1-\\sin\\frac\\pi6\\right)\\right] = \\frac{2E}{\\pi} \\approx 0.64\\,E\n\\end{aligned}\\]\n\n\nHarmonics (odd \\(n\\))\n\n\\[a_n = \\;\\dots\\]\n\n\n\n\\[a_n = \\frac{4E}{3n\\pi}\\left(\\sin\\frac{n\\pi}6+\\sin\\frac{n\\pi}2\\right)\\]\nZero for \\(n\\) multiple of 3, \\(|a_n| = a_1/n\\) otherwise\n\n\nTHD calculation\n\\(V_{\\mathrm{eff}}^2 = \\frac13\\left(\\frac{2E}3\\right)^2+\\frac23\\left(\\frac E3\\right)^2 = \\frac{2E^2}9\\), \\(\\;V_1 = \\frac{a_1}{\\sqrt2} = \\frac{\\sqrt2\\,E}\\pi\\), hence\n\\[\\mathrm{THD} = \\sqrt{\\frac{V_{\\mathrm{eff}}^2}{V_1^2}-1} = \\sqrt{\\frac{\\pi^2}{9}-1}\\approx 31\\,\\%\\]"
+  },
+  {
+    "objectID": "presentation-en.html#going-further-three-phase-pwm",
+    "href": "presentation-en.html#going-further-three-phase-pwm",
+    "title": "Power electronics",
+    "section": "Going further: three-phase PWM",
+    "text": "Going further: three-phase PWM\n\n\n\nOne modulating wave per leg (shifted by \\(2\\pi/3\\)), one carrier: \\(v_{AN}\\) has 5 levels (\\(0\\), \\(\\pm\\frac E3\\), \\(\\pm\\frac{2E}3\\)), vs 2 in bipolar single-phase PWM\nLinear range (\\(m\\le1\\)): \\(\\hat V_1 = m\\frac E2\\), at best 79 % of full-wave\n\n\n\n3rd-harmonic injection, \\(m\\left(\\cos\\omega t-k\\cos3\\omega t\\right)\\): flattened modulating waves. \\(k=\\frac16\\): \\(m\\) up to \\(\\frac2{\\sqrt3}\\approx1.15\\) without overmodulation, 3rd harmonic absorbed by \\(v_{NM}\\): +15 % fundamental (\\(k=\\frac14\\): min. THD)"
+  },
+  {
+    "objectID": "presentation-en.html#recap-onduleurs",
+    "href": "presentation-en.html#recap-onduleurs",
+    "title": "Power electronics",
+    "section": "Inverters: summary",
+    "text": "Inverters: summary\n\n\n\n\n\n\n\n\n\nSingle-phase (full bridge)\nThree-phase (3 half bridges)\n\n\n\n\nSwitches\n4\n6\n\n\nOutput voltage\nsquare wave \\(\\pm E\\): 2 levels\n\\(u_{AB}\\): 3 levels, \\(v_{AN}\\): 4 levels\n\n\nFundamental (full-wave)\n\\(\\hat V_1 = \\frac{4E}{\\pi}\\)\n\\(\\hat V_1 = \\frac{2E}{\\pi}\\), \\(\\hat U_1 = \\frac{2\\sqrt3\\,E}{\\pi}\\)\n\n\nHarmonics\nall odd orders\norders \\(6k\\pm1\\): multiples of 3 go into \\(v_{NM}\\)\n\n\nTHD (full-wave)\n48 %\n31 %\n\n\nPWM\nharmonics pushed around \\(f_p\\)\n\\(\\hat V_1 = mE\\), \\(m \\le 1\\)\nsame, \\(\\hat V_1 = m\\frac{E}{2}\\)\n\\(m \\le \\frac{2}{\\sqrt3}\\) with 3rd-harmonic injection\n\n\nPower\npulsating at \\(2f\\)\nconstant (balanced load)\n\n\n\n\nGoing further: multilevel inverters (MMC). Each leg stacks \\(N\\) submodules (a half bridge and its capacitor): the leg voltage takes \\(N+1\\) levels and approaches the sine wave as a staircase. The THD drops to a few %, filtering becomes almost unnecessary and each switch rarely switches. This is the structure of recent HVDC links (hundreds of submodules per leg).\n\nGrid connection: exchange of active and reactive power P and Q (appendix)"
+  },
+  {
+    "objectID": "presentation-en.html#applications-1",
+    "href": "presentation-en.html#applications-1",
+    "title": "Power electronics",
+    "section": "Applications",
+    "text": "Applications"
+  },
+  {
+    "objectID": "presentation-en.html#origins-the-dc-machine",
+    "href": "presentation-en.html#origins-the-dc-machine",
+    "title": "Power electronics",
+    "section": "Origins: the DC machine",
+    "text": "Origins: the DC machine\n\n\n\n\nChanging a DC voltage (today: the DC-DC converter)\n\n\n  \n  Ω\n  DCU1grid 1MCCmotorMCCgeneratorDCU2grid 2\n  electricalmechanical linkelectrical\n\n\nFor a long time the variable-speed motor, because it is easy to control:\n\ntorque \\(C = k\\Phi\\, i\\), set by the current\nspeed \\(\\Omega \\approx \\dfrac{u}{k\\Phi}\\), set by the voltage\n\n→ an adjustable DC voltage is needed\n\nObtained from the AC grid:\n\nfirst with a motor-generator set: AC motor + DC generator\nthen with rectifiers: diodes, thyristors\n\n\n\nCommutator and brushes wear out → today, AC machine + inverter. DC networks remain: 1500 V railways\n\n\n\nCommutator and brushes: the current reverses in a conductor when it crosses the neutral line (vertical). The current distribution thus stays fixed in space, and the torque always keeps the same direction. It is a mechanical inverter.\nThe motor-generator set (AC motor + DC generator with adjustable excitation) is known as the Ward Leonard system."
+  },
+  {
+    "objectID": "presentation-en.html#today-dc-is-everywhere",
+    "href": "presentation-en.html#today-dc-is-everywhere",
+    "title": "Power electronics",
+    "section": "Today: DC is everywhere",
+    "text": "Today: DC is everywhere\n\n  Phone5 to 20 V10 to 100 W\n  Computer≈ 20 V50 to 200 W&lt;/&gt;\n  Electrolyser (hydrogen)up to ≈ 1 kV, several kAfrom kW to tens of MWH₂ (−)O₂ (+)\n\n\n\nElectronics: almost all devices run on DC. Diode rectifier, then a DC-DC converter to step down and regulate the voltage\n\n\n\nIndustry: electrolysis (hydrogen, aluminium), with very high currents → thyristor rectifiers\n\n\n\n\nAlso: electric vehicle charging, HVDC stations, railway traction"
+  },
+  {
+    "objectID": "presentation-en.html#wind-turbine-ac-dc-ac",
+    "href": "presentation-en.html#wind-turbine-ac-dc-ac",
+    "title": "Power electronics",
+    "section": "Wind turbine: AC → DC → AC",
+    "text": "Wind turbine: AC → DC → AC\n\n  \n  \n  G~variable fRectifierAC → DCDC busInverterDC → AC\n  50 Hz, fixed\n  MPPT: sets the speed → maximizes P\n  controls Q and the DC bus voltage\n\n\n\nAlmost like photovoltaics, but the source is AC → rectifier instead of the DC-DC converter\nThe DC bus decouples two networks with different frequencies: the machine runs at variable speed\nSame structure, in the other direction, for a variable speed motor: grid → rectifier → inverter → motor"
+  },
+  {
+    "objectID": "presentation-en.html#wind-turbines-power-electronics-on-the-rotor-or-on-the-stator",
+    "href": "presentation-en.html#wind-turbines-power-electronics-on-the-rotor-or-on-the-stator",
+    "title": "Power electronics",
+    "section": "Wind turbines: power electronics on the rotor or on the stator?",
+    "text": "Wind turbines: power electronics on the rotor or on the stator?\n\n\nDoubly fed induction generator (DFIG)\n\n  ×gearbox\n  rotor\n  stator: most of P\n  AC/DCDC/ACDC\n  \n  rotor: at most ≈ 30 % of P\n\n\nConverters rated for ≈ 30 % of the power: cheaper\nVariable speed limited to ≈ ±30 %\nGearbox, slip rings and brushes: maintenance\n\n\nSynchronous, everything goes through the stator\n\n  \n  N | S\n  AC/DCDC/ACDC\n  magnets or winding\n  stator: 100 % of P\n\n\nConverters rated for 100 % of the power\nMachine decoupled from the grid: full speed range\nGearbox sometimes removed (direct drive), no brushes with magnets\n\n\n\nF. Blaabjerg, F. Iov, Z. Chen, K. Ma, “Power Electronics and Controls for Wind Turbine Systems”, IEEE ENERGYCON, 2010, pp. 333-344. doi:10.1109/ENERGYCON.2010.5771701\n\n\nDFIG (Doubly Fed Induction Generator, in French MADA). The stator is connected directly to the grid, the rotor is fed at slip frequency. The rotor power is about g times the stator power: it flows to the grid in super-synchronous operation (case drawn, at high speed) and to the rotor in sub-synchronous operation. The machine-side converter must therefore be reversible.\nSynchronous machine: all the power flows through both converters. This structure is becoming widespread, especially offshore."
+  },
+  {
+    "objectID": "presentation-en.html#uncontrolled-rectification",
+    "href": "presentation-en.html#uncontrolled-rectification",
+    "title": "Power electronics",
+    "section": "Uncontrolled rectification",
+    "text": "Uncontrolled rectification"
+  },
+  {
+    "objectID": "presentation-en.html#half-wave-rectifier",
+    "href": "presentation-en.html#half-wave-rectifier",
+    "title": "Power electronics",
+    "section": "Half-wave rectifier",
+    "text": "Half-wave rectifier\n\nThe diode is the basic component of uncontrolled rectifiers. A single diode: the simplest rectifier imaginable\n\n\n\nButtons: R, R-L (series) or R-C (parallel) load. The angular frequency is normalized by R/L or 1/(RC). Touching the timing diagram places the time cursor.\nR-L: at t = π, the source voltage becomes negative, but the inductor maintains the current: the diode still conducts and u is negative. The average voltage therefore decreases as the angular frequency increases. The current always falls to zero before the end of the period.\nR-C: the capacitor smooths the voltage, but it recharges in a shorter and shorter time, hence current peaks in the diode. Steady state, ideal source and diode."
+  },
+  {
+    "objectID": "presentation-en.html#single-phase-graetz-bridge-pd2",
+    "href": "presentation-en.html#single-phase-graetz-bridge-pd2",
+    "title": "Power electronics",
+    "section": "Single-phase Graetz bridge (PD2)",
+    "text": "Single-phase Graetz bridge (PD2)\n\n\nHow to know which diodes conduct?\n\n\nCommon cathode (D1, D3): the conducting diode is the one with the highest anode potential\nCommon anode (D4, D2): the conducting diode is the one with the lowest cathode potential\n\n\n\n\nLet the students search with the animation before showing the box. The + and − signs show the source terminal at the highest and lowest potential.\nThe load is assumed inductive enough for its current to be constant."
+  },
+  {
+    "objectID": "presentation-en.html#average-value",
+    "href": "presentation-en.html#average-value",
+    "title": "Power electronics",
+    "section": "Average value",
+    "text": "Average value\n\n\nDefinition, for a signal of period \\(T\\):\n\\[\\langle x\\rangle = \\frac{1}{T}\\int_0^T x(t)\\,\\mathrm{d}t\\]\n\n  \n  \n  x(t)⟨x⟩T0t\n\nThe areas above and below the average are equal.\n\nSingle-phase Graetz bridge (full-wave)\n\n  \n  \n  V̂u⟨u⟩\n  period: ππ2πθ\n\nPeriod \\(\\pi\\), and \\(u = \\hat V\\sin\\theta\\) over \\([0,\\pi]\\):\n\n\\[\\langle u\\rangle = \\frac{1}{\\pi}\\int_0^{\\pi}\\hat V\\sin\\theta\\,\\mathrm{d}\\theta = \\frac{\\hat V}{\\pi}\\Big[-\\cos\\theta\\Big]_0^{\\pi}\\]\n\n\n\\(\\langle u\\rangle = \\dfrac{2\\hat V}{\\pi} \\approx 0.64\\,\\hat V\\), twice the half-wave rectifier on an R load"
+  },
+  {
+    "objectID": "presentation-en.html#input-current",
+    "href": "presentation-en.html#input-current",
+    "title": "Power electronics",
+    "section": "Input current",
+    "text": "Input current\n\n\n\nInductive enough load: the output current is constant, equal to \\(I_{dc}\\)\nThe input current \\(i\\) is a square wave \\(\\pm I_{dc}\\), in phase with \\(v\\): it is not sinusoidal"
+  },
+  {
+    "objectID": "presentation-en.html#power-factor",
+    "href": "presentation-en.html#power-factor",
+    "title": "Power electronics",
+    "section": "Power factor",
+    "text": "Power factor\n\n\n1. Fundamental of the current\nSquare wave of amplitude \\(I_{dc}\\) (see inverter):\n\\[\\hat I_1 = \\frac{4}{\\pi}I_{dc} \\quad\\Rightarrow\\quad I_1 = \\frac{\\hat I_1}{\\sqrt2} = \\frac{2\\sqrt2}{\\pi}I_{dc}\\]\nIn phase with \\(v\\): \\(\\varphi_1 = 0\\)\n\n2. Active power\n\\(v\\) is sinusoidal: only the fundamental of \\(i\\) carries active power\n\\[P = V I_1\\cos\\varphi_1 = \\frac{2\\sqrt2}{\\pi}\\,V I_{dc}\\]\nCheck on the DC side: \\(\\langle u\\rangle I_{dc} = \\dfrac{2\\hat V}{\\pi}I_{dc}\\), with \\(\\hat V = \\sqrt2\\,V\\)\n\n\n\n3. Apparent power\nRMS value of the square wave: \\(I = I_{dc}\\)\n\\[S = V I = V I_{dc}\\]\n\n\n4. Power factor\n\n\\[f_p = \\frac{P}{S} = \\frac{I_1}{I} = \\frac{2\\sqrt2}{\\pi} \\approx 0.90\\]\n\nWarning: \\(f_p = \\cos\\varphi\\) only if \\(v\\) and \\(i\\) are sinusoidal. Here \\(\\cos\\varphi_1 = 1\\), and yet \\(f_p &lt; 1\\)\n\n\n5. Distortion power \\(D\\)\n\\[S^2 = P^2 + Q^2 + D^2\\]\nIf \\(v\\) is sinusoidal: \\(D = V\\sqrt{I^2 - I_1^2}\\), due to the current harmonics. Here \\(Q = 0\\) and \\(D \\approx 0.44\\,S\\)"
+  },
+  {
+    "objectID": "presentation-en.html#three-phase-bridge-pd3",
+    "href": "presentation-en.html#three-phase-bridge-pd3",
+    "title": "Power electronics",
+    "section": "Three-phase bridge (PD3)",
+    "text": "Three-phase bridge (PD3)\n\n\n\nSame rules as the single-phase bridge: highest potential at the top, lowest at the bottom\nBetween phase (\\(V\\)) and line-to-line (\\(U\\)) voltages: \\(\\boldsymbol{U = \\sqrt3\\,V}\\)\n\n\n\nTo draw on the board: pause, hide the output u, then show it again. Drag the cursor on the timing diagram to move from one interval to the next.\nColours: one colour per phase. Line-to-line voltages take the colour of their first letter, i.e. that of the phase whose top diode conducts. The dots on the cursor mark the highest phase, the lowest phase, and the output voltage, which is their difference.\nThe load is assumed inductive enough for its current to be constant."
+  },
+  {
+    "objectID": "presentation-en.html#three-phase-bridge-average-voltage",
+    "href": "presentation-en.html#three-phase-bridge-average-voltage",
+    "title": "Power electronics",
+    "section": "Three-phase bridge: average voltage",
+    "text": "Three-phase bridge: average voltage\n\n\n\n  \n  0π/32π/3π4π/35π/32π\n  θ0V̂−V̂Û−Û\n  uABuACuBAuBCuCAuCB\n  period π/3\n  −π/60π/6α\n  ⟨u⟩\n\n\n\n1. Periodicity: six identical arcs, so one period of \\(\\pi/3\\) is enough\n\n\n2. Origin on a crest: \\(\\alpha = \\theta - \\frac{\\pi}{3}\\)\n\\[u = u_{AB} = \\hat U\\cos\\alpha, \\quad \\alpha\\in\\left[-\\tfrac{\\pi}{6},\\tfrac{\\pi}{6}\\right]\\]\n\n\n3. Parity: both halves are equal\n\\[\\langle u\\rangle = \\frac{1}{\\pi/3}\\times 2\\int_0^{\\pi/6}\\hat U\\cos\\alpha\\,\\mathrm{d}\\alpha\\]\n\\[\\langle u\\rangle = \\frac{6\\hat U}{\\pi}\\sin\\frac{\\pi}{6}, \\quad \\sin\\frac{\\pi}{6} = \\frac12\\]\n\n\n\\[\\langle u\\rangle = \\frac{3\\hat U}{\\pi} = \\frac{3\\sqrt2}{\\pi}\\,U \\approx 1.35\\,U\\]\n\n\n\nThe calculation will be done again in tutorials. Ripple: u varies between 0.87 Û (= Û cos π/6) and Û, versus 0 to V̂ in single-phase.\nDiodes: maximum reverse voltage U√2, conduction during 1/3 of the time."
+  },
+  {
+    "objectID": "presentation-en.html#pd3-courant",
+    "href": "presentation-en.html#pd3-courant",
+    "title": "Power electronics",
+    "section": "Three-phase bridge: input current",
+    "text": "Three-phase bridge: input current\n\n\nSame shape as the line-to-line voltages of the three-phase inverter, same calculation (details): \\(\\hat I_1 = \\frac{2\\sqrt3}{\\pi}\\,I_{dc}\\)\n\n\n\nRMS current\n\\(\\pm I_{dc}\\) during \\(2/3\\) of the time:\n\\[I = \\sqrt{\\tfrac{2}{3}}\\,I_{dc}\\]\n\nPowers\n\\[P = \\langle u\\rangle I_{dc} = \\tfrac{3\\sqrt2}{\\pi}\\,U I_{dc}\\]\n\\[S = \\sqrt3\\,U I = \\sqrt2\\,U I_{dc}\\]\n\nPower factor\n\n\\[f_p = \\frac{P}{S} = \\frac{3}{\\pi} \\approx 0.955\\]\n\nPD2: 0.90 · 12-pulse: 0.99\n\n\nThe current of a line equals + I_dc when its top diode conducts, − I_dc when the bottom one conducts, and 0 the rest of the time. Buttons A, B, C show that the three currents are identical, shifted by 2π/3.\nAnalogy with the full-wave three-phase inverter: the line-to-line voltage also equals + E, 0 or − E, with steps of 2π/3, and its fundamental is 2√3/π E. Just replace E with I_dc. (The phase voltages, on the other hand, have four levels: ± E/3 and ± 2E/3.)\nThe fundamental is in phase with the phase voltage: cos φ₁ = 1. Amplitude 2√3/π I_dc, i.e. I₁ = √6/π I_dc. We find again f_p = I₁/I = 3/π. Harmonics 3 and multiples of 3 are zero.\nIdeal source and diodes, constant load current."
+  },
+  {
+    "objectID": "presentation-en.html#controlled-rectification",
+    "href": "presentation-en.html#controlled-rectification",
+    "title": "Power electronics",
+    "section": "Controlled rectification",
+    "text": "Controlled rectification"
+  },
+  {
+    "objectID": "presentation-en.html#reminder-the-thyristor",
+    "href": "presentation-en.html#reminder-the-thyristor",
+    "title": "Power electronics",
+    "section": "Reminder: the thyristor",
+    "text": "Reminder: the thyristor\n\n\n\n\n\n  \n    \n    \n  \n  \n  \n    \n    \n  \n  AK\n  i\n  v\n  \n  \n  G\n  A: anode · K: cathode · G: gate\n  \n  v\n  i\n  \n  off\n  on\n  \n  \n    \n    pulse iG\n  \n  −VRRM\n  VDRM\n\n\n\n\nControl: turn-on only\n\nturn-on: \\(v&gt;0\\) and a current pulse \\(i_G\\) on the gate\nturn-off: spontaneous, when \\(i\\) falls to zero\n\n\n\nMaximum ratings\n\n\n\nQuantity\nSymbol\nDefinition\nExample\n\n\n\n\nVoltage\nVRRM\nrepetitive reverse\n—\n\n\nVDRM\nrepetitive forward (off-state)\n—\n\n\nForward current\nIT(AV)\naverage (half-wave, R load)\n1045 A\n\n\nIT(RMS)\nRMS\n1641 A\n\n\nIT\ncontinuous DC\n1450 A\n\n\nTemperature\nTj\njunction, in operation\n—\n\n\n\n\nExample: power thyristor, Tcase = 60 °C, double-side cooled. Single-side cooled: 675 A, 1060 A and 862 A. Cooling sets the allowed current."
+  },
+  {
+    "objectID": "presentation-en.html#three-phase-thyristor-bridge-pd3",
+    "href": "presentation-en.html#three-phase-thyristor-bridge-pd3",
+    "title": "Power electronics",
+    "section": "Three-phase thyristor bridge (PD3)",
+    "text": "Three-phase thyristor bridge (PD3)\n\n\nFiring delay angle \\(\\psi\\): counted from the natural commutation, that of the diodes\n\n\nTo define ψ: pause, show « Diode bridge and ψ », then move the delay slider. With ψ = 0, we get exactly the diode bridge.\nThe thyristor being fired takes over the current, and the one that was conducting in the same group turns off.\nGate Gₙ controls thyristor Tₙ, one pulse every π/3, in the order T₁, T₂, …, T₆. In practice, a confirmation pulse is also sent to the previous thyristor, so that two thyristors are fired at start-up.\nIdeal grid and thyristors, constant load current. In reality, ψ stays below 180° to give the thyristor time to turn off."
+  },
+  {
+    "objectID": "presentation-en.html#thyristor-bridge-average-voltage",
+    "href": "presentation-en.html#thyristor-bridge-average-voltage",
+    "title": "Power electronics",
+    "section": "Thyristor bridge: average voltage",
+    "text": "Thyristor bridge: average voltage\n\n\n\n  \n\n\n\n1. Periodicity: one arc of \\(u_{AB}\\) is enough, the one where \\(T_1\\) and \\(T_6\\) conduct\n\n\n2. Origin on the crest of \\(u_{AB}\\)\n\\[u = \\hat U\\cos\\alpha, \\quad \\alpha\\in\\left[\\psi-\\tfrac{\\pi}{6},\\ \\psi+\\tfrac{\\pi}{6}\\right]\\]\n\n\n3. Integration: no more parity here\n\\[\\langle u\\rangle = \\frac{1}{\\pi/3}\\int_{\\psi-\\pi/6}^{\\psi+\\pi/6}\\hat U\\cos\\alpha\\,\\mathrm{d}\\alpha\\]\n\\[= \\tfrac{3\\hat U}{\\pi}\\left[\\sin\\!\\left(\\psi+\\tfrac{\\pi}{6}\\right)-\\sin\\!\\left(\\psi-\\tfrac{\\pi}{6}\\right)\\right]\\]\n\\[= \\tfrac{3\\hat U}{\\pi}\\times 2\\sin\\tfrac{\\pi}{6}\\,\\cos\\psi\\]\n\n\n\\[\\langle u\\rangle = \\frac{3\\hat U}{\\pi}\\cos\\psi \\approx 1.35\\,U\\cos\\psi\\]\n\n\n\nFormula used: sin(a+b) − sin(a−b) = 2 sin b cos a, with a = ψ and b = π/6.\nThe « Diode bridge and ψ » button overlays the diode bridge voltage and shows ψ, counted from the natural commutation (θ = π/6), as on the animation slide.\nWith ψ = 0, we get the diode bridge back. Move the slider: at 60°, u touches zero; at 90°, the two areas cancel out and the average is zero; beyond, it is negative.\nContinuous conduction is assumed (constant load current)."
+  },
+  {
+    "objectID": "presentation-en.html#thyristor-bridge-input-current",
+    "href": "presentation-en.html#thyristor-bridge-input-current",
+    "title": "Power electronics",
+    "section": "Thyristor bridge: input current",
+    "text": "Thyristor bridge: input current\n\n\nSame current as with diodes, delayed by \\(\\psi\\): phase shift of the fundamental \\(\\varphi_1 = \\psi\\)\n\n\nShow « Fundamental »: the orange marks show the phase shift between the crest of v and that of the fundamental of i. Buttons A, B, C show the three phases."
+  },
+  {
+    "objectID": "presentation-en.html#thyristor-bridge-power-factor",
+    "href": "presentation-en.html#thyristor-bridge-power-factor",
+    "title": "Power electronics",
+    "section": "Thyristor bridge: power factor",
+    "text": "Thyristor bridge: power factor\n\n\n\n1. Fundamental of the current\nOrigin at the middle of the \\(+I_{dc}\\) step:\n\\[\\hat I_1 = \\frac{2}{\\pi}\\int_{-\\pi/3}^{\\pi/3} I_{dc}\\cos\\alpha\\,\\mathrm{d}\\alpha = \\frac{2\\sqrt3}{\\pi}\\,I_{dc}\\]\n\\[I_1 = \\frac{\\hat I_1}{\\sqrt2} = \\frac{\\sqrt6}{\\pi}\\,I_{dc}, \\qquad \\varphi_1 = \\psi\\]\n\n\n2. Active power: only \\(i_1\\) contributes\n\\[P = \\sqrt3\\,U I_1\\cos\\varphi_1 = \\frac{3\\sqrt2}{\\pi}\\,U I_{dc}\\cos\\psi\\]\nCheck on the DC side: \\(P = \\langle u\\rangle I_{dc}\\)\n\n\n3. Apparent power\n\\[I = \\sqrt{\\tfrac{2}{3}}\\,I_{dc} \\quad\\Rightarrow\\quad S = \\sqrt3\\,U I = \\sqrt2\\,U I_{dc}\\]\n\n\n\n4. Power factor\n\n\\[f_p = \\frac{P}{S} = \\underbrace{\\frac{3}{\\pi}}_{\\text{harmonics}}\\ \\underbrace{\\cos\\psi}_{\\text{phase shift}} \\approx 0.955\\cos\\psi\\]\n\n\n\n5. Reactive power: maximum at \\(\\psi = \\pi/2\\)\n\\[Q = \\sqrt3\\,U I_1\\sin\\psi = P\\tan\\psi\\]\n\n\n6. Distortion power: \\(S^2 = P^2 + Q^2 + D^2\\)\n\\[D = \\sqrt3\\,U\\sqrt{I^2 - I_1^2} \\approx 0.30\\,S\\]\nDue to the current harmonics: it does not depend on \\(\\psi\\)\n\n\n\nIntegral: two identical half-cycles, hence the factor 2/π; ∫cos α between −π/3 and π/3 equals 2 sin(π/3) = √3.\nI₁/I = 3/π does not depend on ψ: the shape of the current does not change, only the phase shift does.\nQ is maximum at ψ = π/2 for a given current I_dc. Beyond, P becomes negative: f_p &lt; 0 reflects power being sent back to the grid.\nDistortion power: D = S √(1 − 9/π²) ≈ 0.30 S. The delay ψ only shares the rest between P and Q: P² + Q² = (3/π)² S² is constant for a given I_dc. At ψ = π/2, P = 0: only Q and D remain. Same value of D as with diodes (ψ = 0)."
+  },
+  {
+    "objectID": "presentation-en.html#onduleur-assiste",
+    "href": "presentation-en.html#onduleur-assiste",
+    "title": "Power electronics",
+    "section": "Rectifier or line-commutated inverter",
+    "text": "Rectifier or line-commutated inverter\n\n\n\n  \n  voltagerectifiercurrentinverter\n  \n  01.35 U−1.35 U\n  0π/2πψ⟨u⟩\n\n\n\\[\\langle u\\rangle \\approx 1.35\\,U\\cos\\psi, \\qquad I_{dc} &gt; 0\\]\n\n\n\\(\\psi &lt; \\pi/2\\): voltage rectifier, \\(P&gt;0\\): the grid (voltage source) supplies the energy\n\\(\\psi &gt; \\pi/2\\): \\(\\langle u\\rangle&lt;0\\), so \\(P&lt;0\\): line-commutated current inverter: the DC side (current source) supplies the energy, the grid imposes the commutations\n\n\n\n\nThyristor bridge: power-reversible. \\(\\langle u\\rangle\\) changes sign, \\(I_{dc}\\) keeps the same direction.\nDiode bridge: not reversible. \\(\\langle u\\rangle \\approx 1.35\\,U\\) and \\(I_{dc}\\) are always positive, so \\(P&gt;0\\).\n\nNon-reversible variant: the half-controlled bridge (appendix)\n\nThe converter is named after the source that supplies the energy. The circuit does not change and I_dc keeps the same direction: only the sign of ⟨u⟩ changes. The DC side needs a source able to supply energy.\nReversibility: the thyristor bridge works in two quadrants, ⟨u⟩ positive or negative with I_dc &gt; 0. This is voltage reversibility: to also reverse the current, two antiparallel bridges are needed. The diode bridge only works in one quadrant: braking a machine through it is impossible, the energy must be dissipated or the rectifier changed. The half-controlled bridge (in the appendix) is not reversible either.\n“Line-commutated”, or non-autonomous: the grid imposes the frequency and turns the thyristors off. An autonomous current inverter sets its own frequency."
+  },
+  {
+    "objectID": "presentation-en.html#key-takeaways",
+    "href": "presentation-en.html#key-takeaways",
+    "title": "Power electronics",
+    "section": "Key takeaways",
+    "text": "Key takeaways\n\nInverters: DC → ACRectifiers: AC → DC\n\nCircuits\nHalf bridge, full bridge, three-phase bridgeIGBT or MOSFET with antiparallel diode\nSingle-phase (PD2) and three-phase (PD3) bridgeswith diodes, thyristors or half-controlled\nKey concepts\nFull-wave or PWM, average modelFundamental, harmonics, THDPhase shift δ: power exchanged with the grid\nCommon cathodes / anodes, delay ψPowers P, Q, D and power factorReversible with thyristors, not with diodes\nFormulas\nFull bridge, full-wave: \\(\\hat V_1 = \\frac{4E}{\\pi}\\)PWM: \\(\\langle v_s\\rangle = mE\\sin\\omega t\\)\nPD3: \\(\\langle u\\rangle \\approx 1.35\\,U\\cos\\psi\\)\\(f_p \\approx 0.955\\cos\\psi\\) (diodes: \\(\\psi = 0\\))\nApplications\nElectric vehicle, variable speed drivesPhotovoltaics, wind power, receiving end of HVDC links\nElectrolysis, chargers, electronic devicesWind power, sending end of HVDC links\n\n\n\nOne row per click. Students can be asked to fill in each cell before showing it.\nOther formulas from the lecture:\n\nSingle-phase full-wave: THD ≈ 48 %.\nThree-phase full-wave: Û₁ = 2√3 E/π, v_NM = ±E/6.\nGrid: P = V_ac V_grid sin δ / X.\nPD2 : ⟨u⟩ = 2 V̂/π, f_p = 2√2/π ≈ 0,90.\n\nTo link the two parts: the thyristor bridge becomes a line-commutated inverter when ψ &gt; π/2. Many applications chain a rectifier and an inverter around a DC bus (wind turbine, drive, HVDC)."
+  },
+  {
+    "objectID": "presentation-en.html#annexe-reseau",
+    "href": "presentation-en.html#annexe-reseau",
+    "title": "Power electronics",
+    "section": "Power exchange with the grid",
+    "text": "Power exchange with the grid\n\n\n\\[P = \\frac{V_{ac}V_{\\mathrm{grid}}}{X}\\sin\\delta\\] \\[Q = \\frac{V_{\\mathrm{grid}}\\left(V_{ac}\\cos\\delta - V_{\\mathrm{grid}}\\right)}{X}\\]\n\n\n  \n  \n    \n    \n    \n  \n  Vac\n  Vgrid\n  I\n  X = Lω\n  invertergrid\n\n\\(P\\) set by the phase shift \\(\\delta\\), \\(Q\\) by the amplitude: like a synchronous machine\n\n\n↩︎ back"
+  },
+  {
+    "objectID": "presentation-en.html#annexe-bandes-mortes",
+    "href": "presentation-en.html#annexe-bandes-mortes",
+    "title": "Power electronics",
+    "section": "Dead time",
+    "text": "Dead time\n\n\nAn IGBT does not turn off instantly: if \\(K_4\\) turns on too early, transient short circuit with \\(K_1\\)\nDead time \\(t_m\\): the turn-on is delayed, not the turn-off; only the diodes can conduct meanwhile\n\n\n\n\n\nNonlinear behaviour, sometimes hard to predict, especially in discontinuous conduction (\\(i\\) falls to zero). Fortunately, dead times are usually very short compared to \\(T\\): they can be neglected\n\n\n↩︎ back\n\nDurations deliberately exaggerated: in practice, the dead time of an IGBT is of the order of one to a few microseconds.\nTwo cases to discover. Inductive enough load: the current does not fall to zero during \\(t_m\\), the diodes impose the voltage and the dead time has no effect. Weakly inductive load: the current falls to zero before turn-on, \\(v_s = 0\\) until the end of \\(t_m\\), and the voltage is distorted."
+  },
+  {
+    "objectID": "presentation-en.html#annexe-dodeca",
+    "href": "presentation-en.html#annexe-dodeca",
+    "title": "Power electronics",
+    "section": "12-pulse rectifier",
+    "text": "12-pulse rectifier\n\n\n\nAverage voltage\n\\[\\langle u\\rangle = 2\\times\\frac{3\\sqrt2}{\\pi}\\,U \\approx 2.70\\,U\\]\nRipple: 3.4 % (one bridge: 14 %)\n\nInput current\nHarmonics 5 and 7 cancelled\nOrders 11, 13, 23, 25… remain\n\nPower factor\n\n\\[f_p \\approx 0.989\\]\n\nOne bridge only: 0.955\n\n↩︎ back: three-phase bridge, input current\n\nIdea: two three-phase bridges in series, fed by two transformers with clock numbers shifted by 30° (Yy0 and Yd11). The arcs of u₁ fall in the troughs of u₂: the sum has twelve arcs per period.\nU is the secondary line-to-line voltage, the same for both transformers. The current i_A is drawn for a turns ratio of 1; ideal transformers, constant load current.\nPeak-to-peak ripple relative to the average. Maximum 2 Û cos(π/12) = 1.93 Û, minimum 2 Û cos²(π/12) = 1.87 Û.\nHarmonics 5 and 7: present in each transformer, in opposition between the two, hence absent from the grid current. Exact value: f_p = 6√2 / (π(1+√3)).\nThe two bridges can also be connected in parallel (high currents), with an interphase reactor between the bridges."
+  },
+  {
+    "objectID": "presentation-en.html#annexe-pont-mixte",
+    "href": "presentation-en.html#annexe-pont-mixte",
+    "title": "Power electronics",
+    "section": "Half-controlled bridge",
+    "text": "Half-controlled bridge\n\n\n\nAverage voltage\n\\[\\langle u\\rangle \\approx 1.35\\,U\\;\\frac{1+\\cos\\psi}{2}\\]\nAlways \\(\\geq 0\\): no inverter operation\n\nFreewheeling if \\(\\psi &gt; \\pi/3\\)\n\\(T\\) and \\(D\\) of the same leg: \\(u = 0\\)\nRipple with period \\(2\\pi/3\\)\n\nPower factor\n\n\\[f_p \\approx 0.955\\;\\frac{1+\\cos\\psi}{2}\\]\n\nEven harmonics if \\(\\psi\\neq 0\\)\n\n↩︎ back\n\nCircuit studied in tutorial 4: give only the results. The tutorial takes ψ = 30° then ψ = 75°: the two values show the regimes without and with freewheeling. In the tutorial, u is called v_red and I_dc is called I_red.\nThe top group (thyristors, common cathodes) is delayed by ψ. The bottom group (diodes, common anodes) commutates naturally. Hence the average: one half in cos ψ, one half fixed.\nBeyond 60°, the diode of the same leg conducts before the next thyristor is fired: u = 0 instead of becoming negative, and the current no longer flows through the grid.\nRipple with period 2π/3 (T/3 in the tutorial), versus π/3 for the diode bridge or the fully controlled bridge: smoothing requires a larger inductor.\nPower factor at ψ = 30°: 0.89 versus 0.83 with six thyristors. Beyond 60°, the current steps get shorter: I = I_dc √((π − ψ)/π), and the formula for f_p changes.\nThe current loses its half-wave symmetry for ψ ≠ 0: even harmonics. This is the drawback of the half-controlled bridge compared to the fully controlled bridge.\nConstant load current, ideal grid and components."
+  }
+]

@@ -23,21 +23,21 @@ Tout le contenu source est en **français** ; la version anglaise est **génér�
 | `outils/trad/t1.py … t5.py` | Traductions ligne par ligne de `presentation.qmd` |
 | `outils/trad/source.qmd` | Copie de `presentation.qmd` au moment de la dernière traduction (référence pour les décalages de lignes) |
 | `outils/traduire_animations.py` | Génère `widgets/animations-en.html` (liste de paires fr → en) |
-| `_quarto.yml` | Projet Quarto `type: website` (requis par `quarto publish`) ; sortie dans `_site/` |
+| `_quarto.yml` | Projet Quarto `type: website` ; sortie dans `docs/` |
 | `index.qmd` | Racine du site : redirige vers `presentation.html` (page de garde) |
-| `_site/` | Rendu HTML (ne pas éditer, ne pas versionner) |
+| `docs/` | Rendu HTML publié par GitHub Pages (branche `main`, dossier `/docs`) : **versionné**, ne pas éditer à la main |
 
 ## 2. Rendu
 
 Quarto ≥ 1.6 (testé avec 1.6.39), Python 3 pour les scripts de traduction.
 
 ```bash
-quarto render                          # tout le projet → _site/
+quarto render                          # tout le projet → docs/
 quarto render presentation.qmd         # une seule version
 quarto preview presentation.qmd        # aperçu avec rechargement
 ```
 
-Ouvrir `_site/presentation.html` **via un serveur HTTP** (`python3 -m http.server` dans `_site/`), pas en `file://`
+Ouvrir `docs/presentation.html` **via un serveur HTTP** (`python3 -m http.server` dans `docs/`), pas en `file://`
 (MathJax et les widgets OJS viennent d'un CDN).
 Une erreur console « Cannot read properties of undefined (reading 'Config') » est connue et sans effet.
 
@@ -123,14 +123,15 @@ tant qu'on ne traduit que le texte.
 
 ## 5. Publication
 
-Voir `PUBLIER.md` (dépôt GitHub, `quarto publish gh-pages`).
+Voir `PUBLIER.md` : `quarto render` complet, puis commit et push de `docs/` avec les sources (GitHub Desktop).
+Ne pas utiliser `quarto publish`.
 
 ## 6. Vérifier et pièges connus
 
 - **Débordements** : après rendu, parcourir les diapos dans les deux langues (toutes les étapes de fragments).
   Avec Playwright : `Reveal.getSlides()`, `Reveal.getIndices(s)`, puis `Reveal.slide(h, v, 99)` ; attention,
   les diapos de section forment des **piles verticales** (`v` ≠ 0), il faut passer `v`.
-- Le thème est recompilé à chaque rendu dans `_site/presentation_files/libs/revealjs/dist/theme/quarto-<hash>.css`
+- Le thème est recompilé à chaque rendu dans `docs/site_libs/revealjs/dist/theme/quarto-<hash>.css`
   (le hash change avec le SCSS).
 - `outils/trad/t*.py` : chaînes Python normales, donc **doubler les antislashs** LaTeX (`\\frac`, `\\;`).
 - Les clés de `T` sont des numéros de ligne : ne pas éditer `outils/trad/source.qmd` à la main.

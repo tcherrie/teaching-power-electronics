@@ -1,4 +1,4 @@
-# Rendu Quarto (publié sur la branche gh-pages par quarto publish)
+# Rendu Quarto : docs/ est versionné (GitHub Pages) ; anciens dossiers de rendu ignorés
 /_site/
 /.quarto/
 # Fichiers intermédiaires laissés par un rendu interrompu (quarto preview)

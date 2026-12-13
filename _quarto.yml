@@ -1,12 +1,14 @@
 project:
-  type: website          # nécessaire pour « quarto publish gh-pages »
-  output-dir: _site
+  type: website          # site web (requis pour la publication)
+  output-dir: docs           # publié par GitHub Pages (main, /docs)
   render:
     - index.qmd
     - cours.qmd
     - presentation.qmd
     - presentation-en.qmd
     - animations_reserve.qmd
+  resources:
+    - .nojekyll          # copié dans docs/ : GitHub Pages sert les fichiers tels quels
 
 website:
   title: "Électronique de puissance"

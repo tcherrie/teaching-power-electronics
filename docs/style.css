@@ -1,0 +1,4 @@
+.callout.callout-style-simple.callout-note { border-left-color: #2E8B57; }
+figure img, p > img { max-width: 100%; }
+.quarto-figure-center img { display: block; margin: auto; }
+form label { min-width: 200px; }
